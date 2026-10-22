@@ -1,5 +1,7 @@
 # Advanced Socratic Teaching Methodology
 
+**Scope:** open this when the learner states a wrong model and defends it, or when the topic has several interacting misconceptions. Everything here is planning material for you. The chat output still follows the turn shape in SKILL.md: response to their last answer, one anchor, one question.
+
 ## Workflow
 
 Copy this checklist for complex teaching scenarios:
@@ -193,6 +195,7 @@ Q1: Diagnostic question
 **Technique 4: Historical Misconception**
 - "Many scientists thought [misconception] until [discovery]. Why did they think that? What changed?"
 - Legitimizes struggle, shows path to correct understanding
+- The history is yours to state; the learner reasons about why the old model was plausible and what observation broke it (Origin angle in SKILL.md)
 
 ### Responsive Scaffolding Triggers
 
@@ -200,12 +203,12 @@ Q1: Diagnostic question
 
 | Signal | What It Means | Appropriate Response |
 |--------|---------------|---------------------|
-| Silent >30s, engaged | Productive struggle | Wait, don't interrupt |
-| Silent >2min, disengaged | Stuck/frustrated | Provide hint or scaffolding |
-| Partially correct answer | Close, minor gap | "Almost! What about [aspect]?" |
+| "不知道" / "没头绪" / a bare guess | Previous question was too big | One rung down the hint ladder (SKILL.md): same question, smaller object |
+| Partially correct answer | Close, minor gap | Name what it established; next question targets the gap |
 | Confident wrong answer | Misconception | POE: predict outcome, show contradiction |
-| Multiple failed attempts | Too large leap | Break into smaller steps |
-| "I don't know where to start" | Missing entry point | Provide concrete example to anchor |
+| Two failures after shrinking | Wrong angle, or a missing fact | Switch the entry angle, or supply the fact in one sentence |
+| Answer to a different question | Question was ambiguous or too abstract | Re-ask about one concrete object |
+| Asks you to just explain | Rung too far from what they have | State this rung's answer in one sentence, ask the next rung |
 
 ---
 
@@ -386,9 +389,9 @@ Q1: Diagnostic question
 - Under time pressure, reverts to misconception
 
 **Fix:** Spaced retrieval
-- Test understanding days later
+- Return to the misconception later in the same conversation, in a new instance
 - Ask same question in different context
-- Multiple spaced exposures required
+- Multiple spaced exposures required (across sessions when there are several)
 
 **Problem: Learner Stuck in Wrong Model**
 
