@@ -1,7 +1,5 @@
 # Socratic Teaching Session Template
 
-**Scope:** use this when the deliverable is a plan or material: a lesson plan for a human teacher, a workshop, a worksheet, or a self-paced module with hints and self-checks. It is not for live chat tutoring. In a live chat you are the tutor, the learner's message is the diagnosis, and SKILL.md's turn shape applies: response to their last answer, one anchor, one question.
-
 ## Workflow
 
 Copy this checklist and track your progress:
@@ -44,7 +42,7 @@ Teaching Session Progress:
 
 ### Diagnostic Questions
 
-Candidate diagnostic items for a plan or worksheet (in a live chat, at most one of these is asked, as a single rung):
+Ask 3-5 questions to assess current understanding:
 
 1. **Clarifying**: "What do you already know about [topic]?"
 2. **Probing**: "Can you give me an example of [related concept]?"
@@ -218,7 +216,7 @@ Check that identified misconceptions are corrected:
 
 **If misconception persists:**
 - Design new question sequence targeting it specifically
-- See [resources/methodology.md](./methodology.md) for advanced misconception busting
+- See [resources/methodology.md](methodology.md) for advanced misconception busting
 
 ### Transfer Assessment
 
@@ -332,13 +330,13 @@ When misconception is revealed:
 Before concluding session, verify:
 
 **Diagnostic:**
-- [ ] Baseline taken from what the learner said and answered, not from a question block
+- [ ] Asked 3-5 diagnostic questions to assess baseline
 - [ ] Identified specific knowledge gaps
 - [ ] Detected at least 1 misconception (if present)
 - [ ] Determined appropriate starting scaffolding level
 
 **Question Ladder:**
-- [ ] Built progression from concrete to abstract (as many rungs as the gap needs, one per turn)
+- [ ] Built progression from concrete to abstract (min 8 questions)
 - [ ] Each question has clear purpose (not just Socratic theater)
 - [ ] Ladder addresses identified gaps and misconceptions
 - [ ] Questions build on each other logically
