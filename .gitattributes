@@ -1,0 +1,17 @@
+# 统一行尾：仓库内与所有平台的工作区都用 LF。
+# 不要依赖 core.autocrlf —— 那是每台机器的本地配置，换机器/CI 就不一致。
+* text=auto eol=lf
+
+# Windows 专用脚本保留 CRLF，否则 cmd.exe 解析出错
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+# 二进制文件，不做行尾转换
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.pdf   binary
+*.zip   binary
