@@ -4,7 +4,7 @@
 
 <p>把开发、学习与日常工作的经验，整理成可复用的 Agent 技能。</p>
 
-<p><sub>23 SKILLS &nbsp; / &nbsp; 3 COLLECTIONS</sub></p>
+<p><sub>25 SKILLS &nbsp; / &nbsp; 3 COLLECTIONS</sub></p>
 
 <p>
   <a href="#catalog">技能目录</a> &nbsp;·&nbsp;
@@ -24,7 +24,7 @@
 
 | 分类 | 用途 | 数量 |
 |:-----|:-----|-----:|
-| [coding/](#coding) | 开发工作流、代码审查与前端设计 | 5 |
+| [coding/](#coding) | 开发工作流、代码审查与前端设计 | 7 |
 | [learning/](#learning) | 专注学习、代码库理解、个性化学习与引导教学 | 4 |
 | [tools/](#tools) | 思维追问、文档处理、工程方法与技能管理 | 14 |
 
@@ -36,8 +36,10 @@
 |:------|:-----|
 | [ai-commit](./coding/ai-commit/SKILL.md) | 从暂存的 git 变更自动生成符合 Conventional Commits 规范的提交信息 |
 | [code-flow](./coding/code-flow/SKILL.md) |【企业内部需求开发】结构化开发工作流：Research → Plan（含 Grill 追问）→ Annotate → Todo → Implement →Feedback  |
+| [code-simplification](./coding/code-simplification/SKILL.md) | 行为保持的重构简化：Chesterton's Fence 前置检查、坏味道模式表、多语言 before/after、验收清单。来自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)（MIT） |
 | [diff-review](./coding/diff-review/SKILL.md) | 深度审查暂存区变更，读取完整文件上下文，自适应代码/写作模式 |
 | [frontend-design](./coding/frontend-design/SKILL.md) | 前端设计模式与最佳实践，摆脱千篇一律的 AI 前端 UI |
+| [impeccable](./coding/impeccable/SKILL.md) | 前端设计强化：24 个设计命令、61 条确定性检测规则与 live 浏览器迭代，覆盖审核、排版、动效与设计系统沉淀。来自 [impeccable.style](https://impeccable.style)（Apache 2.0） |
 | [karpathy-guidelines](./coding/karpathy-guidelines/SKILL.md) |【开发一个完整项目】 Karpathy 风格 coding 指南，适合开发完整项目时使用 |
 
 <a id="learning"></a>
