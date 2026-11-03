@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
+description: Use only when the user explicitly asks to build, sharpen, or record the project's domain model — e.g. 「梳理领域模型」「更新 CONTEXT.md」「记一条 ADR」 or a manual /domain-modeling. Not for ordinary terminology discussion, naming suggestions, code review, or merely reading CONTEXT.md for vocabulary; those belong to normal work. When uncertain, do not activate this skill.
 ---
 
 # Domain Modeling
