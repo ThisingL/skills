@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="192" viewBox="0 0 384 192" role="img" aria-label="Tools collection">
+  <rect x="1" y="1" width="382" height="190" rx="15" fill="#15232c" stroke="#3a505d" stroke-width="2"/>
+  <rect x="20" y="14" width="44" height="44" rx="11" fill="#514536"/>
+  <g color="#efd39e" stroke="#efd39e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 26h28M28 35h28M28 44h28"/><circle cx="36" cy="26" r="3" fill="currentColor"/><circle cx="48" cy="35" r="3" fill="currentColor"/><circle cx="39" cy="44" r="3" fill="currentColor"/></g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12"><text x="364" y="31" text-anchor="end" fill="#92a8b1" letter-spacing="1">COLLECTION</text><text x="22" y="164" fill="#efd39e" font-size="14" font-weight="600">EXPLORE COLLECTION</text><path d="M345 159h15m-6-6 6 6-6 6" stroke="#efd39e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"><text x="20" y="91" fill="#f0f4f4" font-size="31" font-weight="700" letter-spacing="-.7">Tools</text><text x="22" y="116" fill="#c5d1d5" font-size="16">Think &amp; organize</text><text x="22" y="137" fill="#91a6af" font-size="13">Decide · Document · Automate</text></g>
+  <path d="M22 149H362" stroke="#344954"/>
+</svg>

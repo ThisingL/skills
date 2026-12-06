@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="344" viewBox="0 0 1200 344" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Skills — a personal library of reusable agent capabilities</title>
+  <desc id="desc">Dark editorial banner with a modular skills diagram and three connected collections.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101820"/><stop offset="1" stop-color="#182932"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8ca4b1" stroke-opacity=".09"/></pattern>
+    <radialGradient id="glow"><stop stop-color="#54b8b1" stop-opacity=".15"/><stop offset="1" stop-color="#54b8b1" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="342" rx="20" fill="url(#bg)" stroke="#33454d" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="340" rx="19" fill="url(#grid)"/>
+  <ellipse cx="935" cy="168" rx="250" ry="166" fill="url(#glow)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+    <circle cx="62" cy="54" r="4" fill="#a6e3b5"/><text x="76" y="59" fill="#a6e3b5" font-size="13" letter-spacing="2.2">PERSONAL TOOLKIT</text>
+    <text x="60" y="270" fill="#a6e3b5" font-size="14" letter-spacing="1.1">BUILD / LEARN / THINK</text>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="56" y="148" fill="#f2f4ee" font-size="78" font-weight="700" letter-spacing="-3.5">Agent Skills</text>
+    <text x="61" y="197" fill="#b2c1c7" font-size="23">Reusable capabilities. Better workflows.</text>
+    <text x="61" y="226" fill="#8599a3" font-size="17">For building, learning, and thinking with agents.</text>
+  </g>
+  <path d="M745 170H780M842 170H881V85H927M881 170H927M881 170V255H927" fill="none" stroke="#617b86" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#7c9aa4" stroke-width="1.5" fill="#1b303a"><rect x="683" y="139" width="62" height="62" rx="13"/><rect x="780" y="139" width="62" height="62" rx="13"/></g>
+  <g stroke="#b6d4d1" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M697 156h34v28h-34zM703 163l6 6-6 6M713 176h11"/><path d="M800 160l11-6 11 6v15l-11 7-11-7zM800 160l11 6 11-6M811 166v16"/></g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" text-anchor="middle" fill="#879ca6"><text x="714" y="220">AGENT</text><text x="811" y="220">SKILLS</text></g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <rect x="927" y="53" width="214" height="64" rx="12" fill="#1b303a" stroke="#41636f"/><rect x="943" y="68" width="34" height="34" rx="8" fill="#2d4651"/><path d="M955 78l-6 7 6 7M965 78l6 7-6 7" stroke="#8dd9ef" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="990" y="83" fill="#eaf0f2" font-size="17" font-weight="600">Coding</text><text x="990" y="101" fill="#93aab4" font-size="12">Build &amp; ship</text>
+    <rect x="927" y="138" width="214" height="64" rx="12" fill="#1b303a" stroke="#41636f"/><rect x="943" y="153" width="34" height="34" rx="8" fill="#344d3e"/><path d="M950 163h8l2 3 2-3h8v16h-8l-2 2-2-2h-8zM960 166v15" stroke="#a6e3b5" stroke-width="1.8" fill="none" stroke-linejoin="round"/><text x="990" y="168" fill="#eaf0f2" font-size="17" font-weight="600">Learning</text><text x="990" y="186" fill="#93aab4" font-size="12">Learn &amp; understand</text>
+    <rect x="927" y="223" width="214" height="64" rx="12" fill="#1b303a" stroke="#41636f"/><rect x="943" y="238" width="34" height="34" rx="8" fill="#514536"/><path d="M950 246h20M950 255h20M950 264h20" stroke="#efd39e" stroke-width="1.8" stroke-linecap="round"/><g fill="#efd39e"><circle cx="955" cy="246" r="3"/><circle cx="965" cy="255" r="3"/><circle cx="958" cy="264" r="3"/></g><text x="990" y="253" fill="#eaf0f2" font-size="17" font-weight="600">Tools</text><text x="990" y="271" fill="#93aab4" font-size="12">Think &amp; organize</text>
+  </g>
+  <path d="M61 298H1140" stroke="#354852"/><text x="61" y="320" fill="#80949d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" letter-spacing="1.2">AGENT WORKFLOWS / MODULAR BY DESIGN</text><text x="1140" y="320" text-anchor="end" fill="#80949d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" letter-spacing="1.2">PERSONAL SKILLS LIBRARY</text>
+</svg>
