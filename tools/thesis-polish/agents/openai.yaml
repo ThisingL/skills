@@ -1,0 +1,6 @@
+interface:
+  display_name: "Thesis Polish"
+  short_description: "中文理工科毕业论文写作与审校（仅主动调用）"
+policy:
+  # 禁止模型按 description 隐式匹配；只能由用户显式调用。
+  allow_implicit_invocation: false
