@@ -1,0 +1,93 @@
+# Design reference · Crazy OS visual teaching style
+
+This design system was extracted from the original Crazy OS guide (the reference page is not bundled). The stylesheet is the source of truth; these notes explain how to use it. Preserve the visual identity while freely adapting composition to the subject. All component recipes are optional examples, not a required page structure or teaching method.
+
+## Palette
+
+| Token | Hex | Purpose |
+|---|---|---|
+| `--paper` | `#f7f8fa` | Page canvas |
+| `--white` | `#fff` | Reading surfaces |
+| `--ink` | `#172333` | Main text |
+| `--sub` | `#536376` | Secondary text, captions |
+| `--faint` | `#7b8a99` | Tertiary text, gallery meta |
+| `--line` | `#dce3eb` | Fine borders |
+| `--blue` / `--bluebg` | `#235caa` / `#eaf2ff` | Primary concept, current state |
+| `--green` / `--greenbg` | `#167764` / `#e6f5ef` | Result, completed state, second entity |
+| `--orange` / `--orangebg` | `#aa5a16` / `#fff2df` | Warning, distinction, exceptional path |
+| `--violet` / `--violetbg` | `#6d4a9c` / `#f1ebfa` | Auxiliary concept or separate layer |
+| `--dark` | `#152438` | Reserved dark surface; the default code panel is light |
+| Inline code | `#f9f2f4` / `#c7254e` | Inline code fill / text |
+| Hero | `#14253b` | Dark navy introduction |
+| Diagram / lab | `#f8fafc` | Neutral diagram surface |
+
+Use the semantic accents as a visual vocabulary rather than a decorative rainbow. For two comparable entities, assign two colors and maintain that mapping across the diagram, text and interaction. Use dark primary text on tinted surfaces; color accents supplement labels, not replace them.
+
+The only UI gradient is the 3px reading progress bar fixed at the top (`#8b4fe8` → `#a752bc` → `#c0508f`). It is chrome, not decoration. Content-driven figures (heatmaps, color spaces, fields, spectra, weights) may use additional colors or gradients when needed to encode data accurately; keep those inside the figure and keep the surrounding page on the canonical palette.
+
+Typography uses the system sans stack for prose and `--mono` (`"Hack", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace`) for code panels, labels, and kickers. Hack is the first choice and falls back to the system monospace stack when it is not installed; do not load a remote font. Inline `code` uses `"Hack", "Droid Sans Fallback", monospace` and stays on one line.
+
+## Component recipes
+
+| Component | Markup / classes | Usage |
+|---|---|---|
+| Introduction | `header.hero > .wrap > .eyebrow, h1, p, .tags` | Optional introduction surface and title treatment |
+| Table of contents | `nav.nav > .wrap > a[href="#id"]` | Anchor navigation; the only page chrome |
+| Progress | `#progress` | 3px fixed reading bar, gradient; auto-created if omitted |
+| Reading area | `main.wrap > section[id]` | Optional section surface |
+| Open section | `section.section-open` | Transparent surface with the same padding/baseline as a carded section |
+| Heading | `.kicker`, `h2`, `p.lead` | Optional kicker, heading and lead treatments |
+| Comparison | `.grid2` / `.grid3 > .panel` | Two/three-column layouts |
+| Tinted card | `.panel.blue` / `.green` / `.orange` / `.violet` | Meaningful semantic distinction |
+| Diagram | `.diagram > svg + .caption` | Native SVG with viewBox and accessible label |
+| Flow | `.flow > .panel + .arr + .panel` | Few high-level stages |
+| Important distinction | `.callout` / `.callout.warn` | Accent surface for emphasized text |
+| Numbered sequence | `.steps > .item > div` | Numbered sequence with CSS counters |
+| Data comparison | `.scroll > table` | Horizontal overflow if needed |
+| Code panel | `.code-wrap` + `.code-head` + `pre` | Labeled editor panel: filename, copy, token colors |
+| Inline code | `code`, `tt` | `#f9f2f4` fill, `#c7254e` text, 3px radius, no border, nowrap; resets inside `pre` |
+| Code copy | `.code-wrap` + `.copy-code` | Auto-injected copy button, file:// fallback |
+| Image / diagram zoom | `main img`, `[data-zoom]` | Click to open an in-page preview; lightbox shell is auto-created if absent |
+| Lab | `.stepper`, `.buttons`, `button.primary`, `.stage`, `.log` | Optional interactive control styling |
+| State / output | `.proc`, `.regs`, `.reg`, `.ins.next`, `.terminal[data-empty]` | Optional stateful teaching components; `data-empty` supplies localized empty text |
+| Self-test | `details > summary + .answer` | Expandable content |
+| References | `.source`, `footer` | Reference/link styling |
+
+Reusable behavior lives in `assets/interactions.js` (progress, nav highlight, code copy, lightbox); gallery chrome is demo-only and not part of the design system. Final HTML must inline both `style.css` and `interactions.js`. The script creates a missing progress bar and, when a zoomable image or `[data-zoom]` element exists, a missing lightbox shell. It also gives cloned SVG definitions unique IDs and rewrites their internal references.
+
+The copy button and auto-created lightbox follow the document language: Chinese labels for `lang="zh"`, English otherwise. For a third language, override them on `<html>` with `data-ui-copy`, `data-ui-copied`, `data-ui-copy-failed`, `data-ui-copy-aria`, `data-ui-preview`, and `data-ui-close`. Copy failures show the failure label for 1.4 seconds instead of reporting success.
+
+Code panels use header `#eef3f9`, body `#f7f9fc`, border `#dce3eb`, and restrained token colors: keyword `#235caa`, string `#167764`, number `#aa5a16`, comment `#7b8a99`, function `#6d4a9c`. The header carries the filename/language label, the copy button, and three iOS system-color dots (`#ff3b30`, `#ffcc00`, `#34c759`); do not fall back to a bare dark `pre` rectangle. Inline `code`/`tt` use the pink `#f9f2f4` chip with `#c7254e` text and no border; inside `pre` the chip fill, text color, padding, and nowrap reset.
+
+## Diagram conventions
+
+- Start with a clear canvas, e.g. `viewBox="0 0 900 380"` for a wide architecture diagram. Scale the dimensions to the actual content, not a mandated size.
+- Use light neutral containers, white internal groups, and pastel blocks. Typical neutral arrow stroke: `#708198`. Typical line width: 1–2 SVG units; round rectangles approximately 8–15 units for a 900-unit canvas.
+- Use text labels in `#172333` / `#536376`; use short titles, with explanation outside the SVG if long. Use SVG `<tspan>` or explicitly positioned text lines for wrapping. No tiny unreadable labels, no crossed arrows where routing is avoidable, no arrows through text. Add explicit arrowheads and unique marker IDs for each diagram.
+- Use a caption if useful. Check readability at the actual rendered size. Put a very detailed wide diagram in a horizontally scrollable container if needed; do not add mobile-specific reflow.
+- Possible visual forms include nested boxes, arrows, timelines, memory grids, comparison panels, and state transitions. Invent new forms when appropriate; these examples are not a required set.
+
+## Layout and accessibility
+
+- Keep reading width comfortable (1080px overall; narrower lead text), consistent section spacing, moderate line lengths. The nav bar is the only chrome: no left sidebar, no brand header. Use native semantic headings, links, buttons and details. Use descriptive link text, visible keyboard focus, meaningful labels, and aria-live for dynamic feedback where appropriate.
+- Keep motion optional and purposeful. Use no animation merely for decoration. If the example includes autoplay, include a pause control; don't automatically run it on page load.
+- Avoid fixed heights for prose and clipping. Preserve horizontal scrolling for code and tables. Use UTF-8. Target desktop Chrome at 1440×900 (minimum 1280); no mobile breakpoints or mobile overflow checks. Add print styling if useful (base CSS includes it).
+
+## Interaction requirements
+
+- Content images and diagrams marked `data-zoom` open an in-page modal preview on click or Enter. Close with the close button, backdrop click, or Escape; return focus to the trigger. Use the supplied `.lightbox` styles; the shell is created automatically when absent, so no external library or boilerplate markup is required.
+- Every code block gets a click-to-copy button (`.copy-code`, auto-injected into `.code-wrap`). Use the Clipboard API with an `execCommand` fallback for `file://`; check the fallback return value and surface failure instead of showing a success state. Keep horizontal scrolling intact.
+- The progress bar and lightbox labels should match the document language, not leak Chinese into an English page.
+- Motion stays purposeful; autoplay needs a pause control and must not start on page load.
+
+## Quality checklist
+
+- [ ] Exact base tokens and stylesheet retained; no accidental redesign; the reading progress bar is the only UI gradient.
+- [ ] Visual identity remains consistent across existing and newly created components; no forced lesson outline.
+- [ ] Any diagrams used are legible without color alone.
+- [ ] Facts and source links checked where applicable.
+- [ ] Unique IDs, including cloned SVG definitions, matching internal anchors, no remaining placeholders or broken controls.
+- [ ] Standalone: embedded CSS/SVG/JS, no essential network dependencies.
+- [ ] Images/diagrams open the modal preview and close via button, backdrop, and Escape; every code block copies successfully, and a failed copy reports failure.
+- [ ] Desktop Chrome inspected at 1440×900 (no mobile check by design); any implemented interactions tested, including reset and boundaries where applicable.
+- [ ] User receives the real HTML file and any meaningful limitations.
