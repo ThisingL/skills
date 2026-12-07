@@ -44,10 +44,11 @@
 
 ### Learning · 学习
 
-专注学习、代码库理解、个性化学习、引导教学与 HTML 讲解。
+专注学习、自适应伴学、代码库理解、个性化学习、引导教学与 HTML 讲解。
 
 | Skill | 说明 |
 |:------|:-----|
+| [adaptive-teach](./learning/adaptive-teach/SKILL.md) | 【自适应教学】 带着学课程、教材、数学证明、论文或代码；按目标与反馈切换讲解、演示、实验和引导，支持快读、连讲与续课 |
 | [focus-session](./learning/focus-session/SKILL.md) | 专注学习：随机提醒、当次时间轴与统计，以及可选的主动回忆；自带 Windows 计时工具 |
 | [html-explainer](./learning/html-explainer/SKILL.md) | 【HTML 讲解】 纯视觉规范版：顶部目录条、3px 渐变进度条、图片/图示放大、浅色代码面板与复制；内容与教学法不设限，桌面 Chrome 离线可用 |
 | [nano-codebase](./learning/nano-codebase/SKILL.md) | 【nano-xxx】 将陌生代码库蒸馏为 nano 版本 + 路径追踪式学习指南 |
