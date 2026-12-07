@@ -1,0 +1,296 @@
+(function () {
+  'use strict';
+
+  function init() {
+    var root = document.documentElement;
+    var lang = (root.lang || '').toLowerCase();
+    var isZh = lang.indexOf('zh') === 0;
+    var isZhHant = isZh && /(hant|tw|hk|mo)/.test(lang);
+
+    function ui(name, fallback) {
+      return root.getAttribute('data-ui-' + name) || fallback;
+    }
+
+    var labels = {
+      copy: ui('copy', isZh ? (isZhHant ? '複製' : '复制') : 'Copy'),
+      copied: ui('copied', isZh ? (isZhHant ? '已複製' : '已复制') : 'Copied'),
+      copyFailed: ui('copy-failed', isZh ? (isZhHant ? '複製失敗' : '复制失败') : 'Copy failed'),
+      copyAria: ui('copy-aria', isZh ? (isZhHant ? '複製程式碼' : '复制代码') : 'Copy code'),
+      preview: ui('preview', isZh ? (isZhHant ? '放大預覽' : '放大预览') : 'Preview'),
+      close: ui('close', isZh ? (isZhHant ? '關閉預覽' : '关闭预览') : 'Close preview')
+    };
+
+    // The progress bar is part of the shared chrome; create it if the page omits it.
+    var progress = document.getElementById('progress');
+    if (!progress) {
+      progress = document.createElement('div');
+      progress.id = 'progress';
+      progress.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(progress, document.body.firstChild);
+    }
+
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+    var navSections = navLinks.map(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return null;
+      try {
+        return document.querySelector(href);
+      } catch (err) {
+        return null;
+      }
+    }).filter(Boolean);
+
+    function updateReadingState() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) {
+        var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+        progress.style.width = pct + '%';
+      }
+      if (!navSections.length) return;
+      var current = navSections[0];
+      if (max > 0 && window.scrollY >= max - 2) {
+        current = navSections[navSections.length - 1];
+      } else {
+        var threshold = window.innerHeight * 0.4;
+        navSections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= threshold) current = section;
+        });
+      }
+      navLinks.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + current.id;
+        a.classList.toggle('active', on);
+        if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+      });
+    }
+
+    window.addEventListener('scroll', updateReadingState, { passive: true });
+    window.addEventListener('resize', updateReadingState);
+    updateReadingState();
+
+    // Auto-wrap code blocks in a labeled panel and inject a copy button.
+    document.querySelectorAll('pre').forEach(function (pre) {
+      if (pre.closest('.code-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      var head = document.createElement('div');
+      head.className = 'code-head';
+      var dots = document.createElement('span');
+      dots.className = 'code-dots';
+      dots.innerHTML = '<i></i><i></i><i></i>';
+      var label = document.createElement('span');
+      label.className = 'code-label';
+      label.textContent = pre.dataset.label || 'CODE';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-code';
+      btn.textContent = labels.copy;
+      btn.setAttribute('aria-label', labels.copyAria);
+      btn.setAttribute('aria-live', 'polite');
+      head.append(dots, label, btn);
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.append(head, pre);
+    });
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.copy-code');
+      if (!btn) return;
+      var wrap = btn.closest('.code-wrap');
+      var pre = wrap && wrap.querySelector('pre');
+      if (!pre) return;
+      var code = pre.innerText;
+
+      function setState(state) {
+        if (btn._copyTimer) {
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = null;
+        }
+        btn.classList.toggle('is-error', state === 'failed');
+        btn.textContent = state === 'failed' ? labels.copyFailed : (state === 'copied' ? labels.copied : labels.copy);
+        btn.setAttribute('aria-label', state === 'failed' ? labels.copyFailed : labels.copyAria);
+        if (state !== 'copy') {
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-error');
+            btn.textContent = labels.copy;
+            btn.setAttribute('aria-label', labels.copyAria);
+            btn._copyTimer = null;
+          }, 1400);
+        }
+      }
+
+      function legacyCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = code;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        btn.focus({ preventScroll: true });
+        if (ok) { setState('copied'); } else { setState('failed'); }
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          var pending = navigator.clipboard.writeText(code);
+          if (pending && typeof pending.then === 'function') {
+            pending.then(function () { setState('copied'); }, legacyCopy);
+          } else {
+            legacyCopy();
+          }
+        } catch (err) {
+          legacyCopy();
+        }
+      } else {
+        legacyCopy();
+      }
+    });
+
+    // Image / diagram lightbox. The shell is created only when a zoomable element exists.
+    var zoomables = Array.prototype.slice.call(document.querySelectorAll('main img, [data-zoom]')).filter(function (el) {
+      var owner = el.closest('[data-zoom]');
+      return !(el.matches('img') && owner && owner !== el);
+    });
+    if (!zoomables.length) return;
+
+    var lightbox = document.getElementById('lightbox');
+    if (!lightbox) {
+      lightbox = document.createElement('div');
+      lightbox.id = 'lightbox';
+      lightbox.className = 'lightbox';
+      lightbox.hidden = true;
+      lightbox.setAttribute('role', 'dialog');
+      lightbox.setAttribute('aria-modal', 'true');
+      lightbox.setAttribute('aria-label', labels.preview);
+      document.body.appendChild(lightbox);
+    } else {
+      lightbox.classList.add('lightbox');
+      lightbox.hidden = true;
+      if (!lightbox.hasAttribute('role')) lightbox.setAttribute('role', 'dialog');
+      if (!lightbox.hasAttribute('aria-modal')) lightbox.setAttribute('aria-modal', 'true');
+      if (!lightbox.hasAttribute('aria-label') && !lightbox.hasAttribute('aria-labelledby')) {
+        lightbox.setAttribute('aria-label', labels.preview);
+      }
+    }
+
+    var lightboxStage = document.getElementById('lightbox-stage');
+    if (!lightboxStage) {
+      lightboxStage = document.createElement('div');
+      lightboxStage.id = 'lightbox-stage';
+      lightboxStage.className = 'lightbox-stage';
+      lightbox.appendChild(lightboxStage);
+    }
+
+    var lightboxClose = lightbox.querySelector('.lightbox-close');
+    if (!lightboxClose) {
+      lightboxClose = document.createElement('button');
+      lightboxClose.type = 'button';
+      lightboxClose.className = 'lightbox-close';
+      lightboxClose.textContent = '×';
+      lightboxClose.setAttribute('aria-label', labels.close);
+      lightbox.insertBefore(lightboxClose, lightbox.firstChild);
+    }
+
+    var lastFocus = null;
+    var cloneSeq = 0;
+
+    // Rename every ID inside the clone so it cannot collide with the original SVG.
+    function uniqueIds(scope) {
+      var nodes = Array.prototype.slice.call(scope.querySelectorAll('[id]'));
+      if (!nodes.length) return;
+      var map = Object.create(null);
+      var prefix = 'lb' + (++cloneSeq) + '-';
+      nodes.forEach(function (node) {
+        var oldId = node.id;
+        if (!oldId || map[oldId]) return;
+        map[oldId] = prefix + oldId;
+        node.id = map[oldId];
+      });
+      var elements = [scope].concat(Array.prototype.slice.call(scope.querySelectorAll('*')));
+      elements.forEach(function (el) {
+        Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+          var name = attr.name;
+          var value = attr.value;
+          if ((name === 'href' || name === 'xlink:href') && value.charAt(0) === '#') {
+            var id = value.slice(1);
+            if (map[id]) el.setAttribute(name, '#' + map[id]);
+            return;
+          }
+          if (name === 'aria-labelledby' || name === 'aria-describedby') {
+            var next = value.split(/\s+/).map(function (id) { return map[id] || id; }).join(' ');
+            if (next !== value) el.setAttribute(name, next);
+            return;
+          }
+          if (value.indexOf('url(') !== -1) {
+            var replaced = value.replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g, function (match, quote, id) {
+              return map[id] ? 'url(' + quote + '#' + map[id] + quote + ')' : match;
+            });
+            if (replaced !== value) el.setAttribute(name, replaced);
+          }
+        });
+      });
+    }
+
+    function openLightbox(target) {
+      var source = target.matches('img, svg') ? target : (target.querySelector('img, svg') || target);
+      var clone = source.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.removeAttribute('data-zoom');
+      clone.removeAttribute('tabindex');
+      if (!clone.matches('img, svg')) clone.removeAttribute('role');
+      if (clone.classList) clone.classList.remove('zoomable');
+      uniqueIds(clone);
+      lightboxStage.replaceChildren(clone);
+      lightbox.hidden = false;
+      document.body.classList.add('lightbox-open');
+      lastFocus = document.activeElement;
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightboxStage.replaceChildren();
+      document.body.classList.remove('lightbox-open');
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+
+    zoomables.forEach(function (el) {
+      el.classList.add('zoomable');
+      if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+      el.addEventListener('click', function (e) {
+        if (e.target.closest('a, button')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(el);
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(el);
+        }
+      });
+    });
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightboxClose.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

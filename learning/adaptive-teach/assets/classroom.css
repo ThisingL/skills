@@ -1,0 +1,12 @@
+/* Optional classroom-only components. Uses the canonical Crazy OS tokens. */
+.classroom-task,.classroom-lab,.classroom-feedback{min-width:0}
+.classroom-task label,.classroom-lab label{font-weight:650}
+.classroom-task textarea,.classroom-task input[type="text"],.classroom-lab textarea,.classroom-lab input[type="text"],.classroom-lab input[type="number"],.classroom-lab select{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:100%}
+.classroom-task textarea,.classroom-lab textarea{display:block;width:100%;min-height:90px;resize:vertical;margin:10px 0}
+.classroom-task input[type="checkbox"],.classroom-task input[type="radio"],.classroom-lab input[type="range"]{accent-color:var(--blue)}
+.classroom-lab input[type="range"]{width:100%;cursor:pointer}
+.classroom-task .choice{display:flex;gap:10px;align-items:baseline;padding:8px 0;font-weight:400}
+.classroom-task :is(input,textarea,select):focus-visible,.classroom-lab :is(input,textarea,select):focus-visible{outline:3px solid #80b2fc;outline-offset:3px}
+.classroom-feedback{margin:18px 0;padding:0 0 0 16px;border-left:3px solid var(--line)}
+.classroom-feedback .speaker{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.classroom-task .export-state,.classroom-lab .export-state{font:13px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}

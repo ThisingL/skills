@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Explainer · 组件画廊</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* Gallery chrome — demo only, not part of the design system */
+.gallery-top{position:sticky;top:0;z-index:90;background:rgba(247,248,250,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.gallery-top .wrap{height:52px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.gallery-brand{font:700 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink)}
+.gallery-brand span{color:var(--faint);font-weight:400}
+.gallery-meta{font:10px/1 var(--mono);letter-spacing:.1em;color:var(--faint)}
+.gallery{padding:40px 24px 64px}
+.gallery-intro{max-width:760px;margin:0 0 34px;background:transparent;border:0;border-radius:0;padding:0;scroll-margin-top:90px}
+.gallery-intro .kicker{margin-bottom:12px}
+.gallery-intro h1{font-size:44px;line-height:1.2;letter-spacing:-.04em;margin:0 0 14px}
+.gallery-intro p{font-size:16px;line-height:1.8;color:var(--sub);margin:0}
+.specimen{background:var(--white);border:1px solid var(--line);border-radius:18px;margin-bottom:24px;overflow:hidden;padding:0}
+.spec-head{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.spec-no{font:700 10px/1 var(--mono);letter-spacing:.1em;color:var(--blue)}
+.spec-name{font-size:13px;font-weight:750}
+.spec-note{margin-left:auto;font-size:11px;color:var(--faint)}
+.spec-body{padding:24px}
+.spec-body.flush{padding:0}
+.specimen .hero{padding:36px 0}
+.specimen .nav{position:static}
+.specimen .nav .wrap{padding:0 18px}
+.specimen .diagram{margin:0}
+.specimen .stepper{margin:0}
+.specimen .code-wrap{margin:0}
+.specimen .callout{margin:0 0 14px}
+.specimen .callout:last-child{margin-bottom:0}
+.specimen .tags{margin-top:0}
+.specimen .grid2{margin:0}
+.gallery .spec-body h2{font-size:26px;margin-bottom:12px}
+.gallery .spec-body .lead{margin-bottom:18px}
+.gallery .spec-body .kicker{margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="gallery-top">
+  <div class="wrap">
+    <span class="gallery-brand">HTML EXPLAINER <span>/ COMPONENT GALLERY</span></span>
+    <span class="gallery-meta">NOT A PAGE TEMPLATE</span>
+  </div>
+</header>
+
+<main class="wrap gallery">
+  <section class="gallery-intro">
+    <div class="kicker">REFERENCE / COMPONENTS, NOT PAGE OUTLINE</div>
+    <h1>组件画廊</h1>
+    <p>这里每个区块只展示一个零件。章节顺序、页面结构、叙事方式都不必照搬；需要哪个拿哪个，也可以按自己的内容重新组合。</p>
+  </section>
+
+  <section class="specimen" id="chrome">
+    <div class="spec-head"><span class="spec-no">01</span><span class="spec-name">Hero</span><span class="spec-note">可选</span></div>
+    <div class="spec-body flush">
+      <header class="hero">
+        <div class="wrap">
+          <div class="eyebrow">COMPONENT / HERO</div>
+          <h1>标题可以<br>有两行</h1>
+          <p>副标题只负责建立上下文，不规定接下来必须讲什么。</p>
+          <div class="tags"><span class="tag">可选标签</span><span class="tag">HERO</span><span class="tag">示例</span></div>
+        </div>
+      </header>
+    </div>
+  </section>
+
+  <section class="specimen" id="nav">
+    <div class="spec-head"><span class="spec-no">02</span><span class="spec-name">Top navigation</span><span class="spec-note">可选；条目数按内容定</span></div>
+    <div class="spec-body flush">
+      <nav class="nav" aria-label="组件示例目录"><div class="wrap">
+        <a href="#chrome">01 Hero</a><a href="#nav">02 Nav</a><a href="#type">03 Type</a><a href="#callout">04 Callout</a><a href="#data">05 Data</a><a href="#code">06 Code</a><a href="#diagram">07 Diagram</a><a href="#motion">08 Motion</a>
+      </div></nav>
+    </div>
+  </section>
+
+  <section class="specimen" id="type">
+    <div class="spec-head"><span class="spec-no">03</span><span class="spec-name">Type &amp; surfaces</span><span class="spec-note">kicker / h2 / lead / code / panel</span></div>
+    <div class="spec-body">
+      <div class="kicker">03 / TYPE &amp; SURFACES</div>
+      <h2>标题、lead 与卡片</h2>
+      <p class="lead">lead 是可选的。它可以解释这一块在讲什么，也可以直接省略。</p>
+      <p>行内代码 <code>cache.get(key)</code> 与 <tt>tt</tt> 使用粉底、玫红字、无边框和 3px 圆角，且默认不换行；它们只用于词级标识，不替代代码面板。</p>
+      <div class="grid2">
+        <div class="panel blue"><h3>卡片标题</h3><p>用 tinted panel 区分两个可比对象，颜色只做语义辅助。</p></div>
+        <div class="panel green"><h3>另一张卡片</h3><p>两张卡片不必等长，内容需要多长就多长。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="specimen" id="callout">
+    <div class="spec-head"><span class="spec-no">04</span><span class="spec-name">Callouts &amp; actions</span><span class="spec-note">提示、标签、按钮</span></div>
+    <div class="spec-body">
+      <div class="callout"><strong>提示：</strong>callout 只用来强调一个边界或区别，不要每段都加。</div>
+      <div class="callout warn"><strong>注意：</strong>warn 用于例外、陷阱或容易误解的地方。</div>
+      <div class="tags"><span class="tag">标签</span><span class="tag">可选</span></div>
+      <div class="buttons"><button class="primary" type="button">主按钮</button><button type="button">次按钮</button></div>
+    </div>
+  </section>
+
+  <section class="specimen" id="data">
+    <div class="spec-head"><span class="spec-no">05</span><span class="spec-name">Data table</span><span class="spec-note">对比、排错、过程记录</span></div>
+    <div class="spec-body">
+      <div class="scroll"><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>第一行</td><td>表格可以用来对比、排错或记录过程状态。</td></tr><tr><td>第二行</td><td>行数按内容决定，不必凑满。</td></tr><tr><td>第三行</td><td>长内容允许横向滚动。</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="specimen" id="code">
+    <div class="spec-head"><span class="spec-no">06</span><span class="spec-name">Code panel</span><span class="spec-note">浅色面板 + 文件名 + 复制</span></div>
+    <div class="spec-body">
+      <pre data-label="cache.js"><code><span class="tok-k">const</span> cache = <span class="tok-k">new</span> Map();
+
+<span class="tok-k">function</span> <span class="tok-f">read</span>(key) {
+  <span class="tok-k">if</span> (cache.<span class="tok-f">has</span>(key)) <span class="tok-k">return</span> cache.<span class="tok-f">get</span>(key); <span class="tok-c">// 命中缓存</span>
+  <span class="tok-k">const</span> value = <span class="tok-f">fetchValue</span>(key);
+  cache.<span class="tok-f">set</span>(key, value);
+  <span class="tok-k">return</span> value;
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="specimen" id="diagram">
+    <div class="spec-head"><span class="spec-no">07</span><span class="spec-name">Diagram</span><span class="spec-note">SVG；点击放大</span></div>
+    <div class="spec-body">
+      <div class="diagram" data-zoom tabindex="0" role="button" aria-label="放大查看图示">
+        <svg viewBox="0 0 600 170" role="img" aria-label="从输入到状态的示意图">
+          <defs><marker id="arrow-gallery" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#708198"/></marker></defs>
+          <rect x="24" y="40" width="190" height="90" rx="12" fill="#eaf2ff" stroke="#aac9f5"/>
+          <text x="119" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#235caa">输入</text>
+          <path d="M220 85 H380" fill="none" stroke="#708198" stroke-width="2" marker-end="url(#arrow-gallery)"/>
+          <rect x="388" y="40" width="188" height="90" rx="12" fill="#e6f5ef" stroke="#a9d8c7"/>
+          <text x="482" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#167764">状态</text>
+        </svg>
+        <div class="caption">图注可选；点击图示可放大。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="specimen" id="motion">
+    <div class="spec-head"><span class="spec-no">08</span><span class="spec-name">Motion &amp; details</span><span class="spec-note">步进实验、折叠内容</span></div>
+    <div class="spec-body">
+      <div class="stepper">
+        <div class="grid2" style="margin:0"><div class="panel blue"><div class="small">当前状态</div><div class="big" id="value">0</div></div><div class="panel"><div class="small">已执行次数</div><div class="big" id="count">0</div></div></div>
+        <div class="buttons"><button type="button" class="primary" id="step">单步执行 →</button><button type="button" id="reset">重置</button></div>
+        <div class="stage" aria-live="polite"><strong id="stage-title">等待开始</strong><div id="stage-text">状态初始化为 0。</div></div>
+      </div>
+      <details style="margin-top:16px"><summary>可选：自测 / 折叠内容</summary><div class="answer">折叠块可放答案、补充或任何需要展开的内容。</div></details>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="放大预览">
+  <button class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+  <div class="lightbox-stage" id="lightbox-stage"></div>
+</div>
+
+
+<script src="../assets/interactions.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let state = 0, count = 0;
+  function render(title, message) {
+    $('value').textContent = state;
+    $('count').textContent = count;
+    $('stage-title').textContent = title;
+    $('stage-text').textContent = message;
+  }
+  $('step').addEventListener('click', () => {
+    const before = state;
+    state += 1; count += 1;
+    render('第 ' + count + ' 次状态转移', before + ' + 1 = ' + state + '，新状态已保存。');
+  });
+  $('reset').addEventListener('click', () => {
+    state = 0; count = 0;
+    render('等待开始', '状态初始化为 0。');
+  });
+})();
+</script>
+
+</body>
+</html>
