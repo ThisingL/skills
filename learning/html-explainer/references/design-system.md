@@ -18,27 +18,30 @@ This design system was extracted from the original Crazy OS guide (the reference
 | `--violet` / `--violetbg` | `#6d4a9c` / `#f1ebfa` | Auxiliary concept or separate layer |
 | `--dark` | `#152438` | Reserved dark surface; the default code panel is light |
 | Inline code | `#f9f2f4` / `#c7254e` | Inline code fill / text |
-| Hero | `#14253b` | Dark navy introduction |
+| Hero | `#f7f8fa` (`--paper`) | Light introduction surface; the H1 carries the type gradient |
 | Diagram / lab | `#f8fafc` | Neutral diagram surface |
 
 Use the semantic accents as a visual vocabulary rather than a decorative rainbow. For two comparable entities, assign two colors and maintain that mapping across the diagram, text and interaction. Use dark primary text on tinted surfaces; color accents supplement labels, not replace them.
 
-The only UI gradient is the 3px reading progress bar fixed at the top (`#8b4fe8` → `#a752bc` → `#c0508f`). It is chrome, not decoration. Content-driven figures (heatmaps, color spaces, fields, spectra, weights) may use additional colors or gradients when needed to encode data accurately; keep those inside the figure and keep the surrounding page on the canonical palette.
+The design allows exactly two gradients. The 3px reading progress bar fixed at the top (`#8b4fe8` → `#a752bc` → `#c0508f`) is chrome. The hero H1 uses `#3f60dc` → `#674be2` → `#8740d0` → `#a439ae`, clipped to the glyphs with `background-clip: text`; that gradient belongs to the hero title alone and must not appear on other headings, cards, buttons, or body text. Content-driven figures (heatmaps, color spaces, fields, spectra, weights) may use additional colors or gradients when needed to encode data accurately; keep those inside the figure and keep the surrounding page on the canonical palette.
 
-Typography uses the system sans stack for prose and `--mono` (`"Hack", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace`) for code panels, labels, and kickers. Hack is the first choice and falls back to the system monospace stack when it is not installed; do not load a remote font. Inline `code` uses `"Hack", "Droid Sans Fallback", monospace` and stays on one line.
+Typography uses the system sans stack for prose, `--serif` (`"Songti SC", "SimSun", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif`) for the hero H1 only, and `--mono` (`"Hack", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace`) for code panels, labels, and kickers. Hack is the first choice and falls back to the system monospace stack when it is not installed; do not load a remote font. Inline `code` uses `"Hack", "Droid Sans Fallback", monospace` and stays on one line.
+
+The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0`; it does not follow the global `h1` clamp. It sizes to its own text (`width: max-content`, capped at the wrapper width) so short and long titles both show the full ramp, carries a little bottom padding so the clipped gradient covers descenders, wraps naturally on long titles, and prints as solid `--ink` text instead of transparent glyphs.
 
 ## Component recipes
 
 | Component | Markup / classes | Usage |
 |---|---|---|
-| Introduction | `header.hero > .wrap > .eyebrow, h1, p, .tags` | Optional introduction surface and title treatment |
-| Table of contents | `nav.nav > .wrap > a[href="#id"]` | Anchor navigation; the only page chrome |
+| Introduction | `header.hero > .wrap > .eyebrow, h1, p` | Optional introduction on the page canvas: 48px serif gradient H1 with optional eyebrow and short lead; tighter vertical padding than a section |
+| Table of contents | `nav.nav > .wrap > a[href="#id"]` | Anchor navigation; the only page chrome. Its surface and rule stay hidden until the bar docks at the top |
 | Progress | `#progress` | 3px fixed reading bar, gradient; auto-created if omitted |
 | Reading area | `main.wrap > section[id]` | Optional section surface |
 | Open section | `section.section-open` | Transparent surface with the same padding/baseline as a carded section |
 | Heading | `.kicker`, `h2`, `p.lead` | Optional kicker, heading and lead treatments |
 | Comparison | `.grid2` / `.grid3 > .panel` | Two/three-column layouts |
 | Tinted card | `.panel.blue` / `.green` / `.orange` / `.violet` | Meaningful semantic distinction |
+| Inline labels | `.tags` + `.tag` | Status, attribute, or category pills for prose and cards |
 | Diagram | `.diagram > svg + .caption` | Native SVG with viewBox and accessible label |
 | Flow | `.flow > .panel + .arr + .panel` | Few high-level stages |
 | Important distinction | `.callout` / `.callout.warn` | Accent surface for emphasized text |
@@ -53,9 +56,17 @@ Typography uses the system sans stack for prose and `--mono` (`"Hack", ui-monosp
 | Self-test | `details > summary + .answer` | Expandable content |
 | References | `.source`, `footer` | Reference/link styling |
 
-Reusable behavior lives in `assets/interactions.js` (progress, nav highlight, code copy, lightbox); gallery chrome is demo-only and not part of the design system. Final HTML must inline both `style.css` and `interactions.js`. The script creates a missing progress bar and, when a zoomable image or `[data-zoom]` element exists, a missing lightbox shell. It also gives cloned SVG definitions unique IDs and rewrites their internal references.
+Reusable behavior lives in `assets/interactions.js` (progress, nav highlight, nav docking, nav auto-scroll, code copy, lightbox); gallery chrome is demo-only and not part of the design system.
 
-The copy button and auto-created lightbox follow the document language: Chinese labels for `lang="zh"`, English otherwise. For a third language, override them on `<html>` with `data-ui-copy`, `data-ui-copied`, `data-ui-copy-failed`, `data-ui-copy-aria`, `data-ui-preview`, and `data-ui-close`. Copy failures show the failure label for 1.4 seconds instead of reporting success.
+The page-chrome nav keeps its links on the page canvas and starts without background or rule, so the introduction area has no stray separator. Once the bar docks at the top it regains its surface and hairline (180ms). Only the `body`-level nav is affected; demo navs inside specimens keep their static styling, and pages without a hero start docked.
+
+When the nav overflows horizontally, the newly active entry is centered at each active-section change so the neighbouring entries stay visible. The bar keeps its manual horizontal scroll between changes and never moves the page vertically; a nav without overflow is left untouched.
+
+The native scrollbar is hidden and each edge fades over 32px only while that side still hides entries, so the cut-off text never ends on a hard edge. Reaching either end removes that side's fade, and a nav without overflow shows neither scrollbar nor fade. Trackpad panning and Shift+wheel still scroll the bar.
+
+While the nav overflows, two borderless chevron buttons sit outside the reading column in the page gutter: transparent background, `--sub` glyphs, `--bluebg` on hover, no shadow. They step the bar by 60% of its width, keep their slot when disabled at either end, never move the page, and disappear entirely when the nav fits. Final HTML must inline both `style.css` and `interactions.js`. The script creates a missing progress bar and, when a zoomable image or `[data-zoom]` element exists, a missing lightbox shell. It also gives cloned SVG definitions unique IDs and rewrites their internal references.
+
+The copy button and auto-created lightbox follow the document language: Chinese labels for `lang="zh"`, English otherwise. For a third language, override them on `<html>` with `data-ui-copy`, `data-ui-copied`, `data-ui-copy-failed`, `data-ui-copy-aria`, `data-ui-preview`, `data-ui-close`, `data-ui-nav-prev`, and `data-ui-nav-next`. Copy failures show the failure label for 1.4 seconds instead of reporting success.
 
 Code panels use header `#eef3f9`, body `#f7f9fc`, border `#dce3eb`, and restrained token colors: keyword `#235caa`, string `#167764`, number `#aa5a16`, comment `#7b8a99`, function `#6d4a9c`. The header carries the filename/language label, the copy button, and three iOS system-color dots (`#ff3b30`, `#ffcc00`, `#34c759`); do not fall back to a bare dark `pre` rectangle. Inline `code`/`tt` use the pink `#f9f2f4` chip with `#c7254e` text and no border; inside `pre` the chip fill, text color, padding, and nowrap reset.
 
@@ -82,7 +93,7 @@ Code panels use header `#eef3f9`, body `#f7f9fc`, border `#dce3eb`, and restrain
 
 ## Quality checklist
 
-- [ ] Exact base tokens and stylesheet retained; no accidental redesign; the reading progress bar is the only UI gradient.
+- [ ] Exact base tokens and stylesheet retained; no accidental redesign; the reading bar and the hero H1 are the only gradients.
 - [ ] Visual identity remains consistent across existing and newly created components; no forced lesson outline.
 - [ ] Any diagrams used are legible without color alone.
 - [ ] Facts and source links checked where applicable.
