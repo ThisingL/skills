@@ -7,7 +7,7 @@
 以真实项目为载体，以认知成长为目标。  
 人类主导理解、设计与判断，Agent 承担大部分工程实现。
 
-<sub>V1.1 · PROJECT-DRIVEN · HUMAN-LED COGNITION · AGENT-LED IMPLEMENTATION</sub>
+<sub>V1.2 · PROJECT-DRIVEN · HUMAN-LED COGNITION · AGENT-LED IMPLEMENTATION</sub>
 
 </div>
 
@@ -44,13 +44,13 @@
 
 ## Skill 架构
 
-`project-learning` 是项目级学习编排层，不是一个新的教学引擎，也不是另一个 HTML 生成器。
+`project-learning` 是项目级课程设计与学习管理能力，不是一个新的教学引擎，也不是另一个 HTML 生成器。它不必持续控制每一轮教学，而是在准备单元、调整项目范围、处理项目级依赖和收尾验收时介入。
 
 ```mermaid
 flowchart TD
-    H[Human · 学习者] --> P[project-learning · 项目学习编排]
+    H[Human · 学习者] --> P[project-learning · 课程设计]
     P --> R[Roadmap / Progress / Unit Plan]
-    P -->|当前单元需要教学| A[adaptive-teach]
+    R -->|plan.md 手动或自动交接| A[adaptive-teach]
     P -->|需要独立可视化| E[html-explainer]
     P -->|设计明确或需要真实实验| C[Coding Agent]
     A --> L[Living Classroom]
@@ -63,15 +63,15 @@ flowchart TD
 
 | Skill | 核心职责 | 关注的问题 |
 | --- | --- | --- |
-| `project-learning` | 规划、编排、实践时机、进度 | What & When |
+| `project-learning` | 课程设计、单元计划、实践边界、验收 | What & When |
 | `adaptive-teach` | 认知校准、自适应教学、引导学习 | How to teach |
 | `html-explainer` | 独立可视化与交互式表达 | How to present |
 
-三个 Skill 保持独立、按需组合。`adaptive-teach` 自己的 Living Classroom 已经能够承载教学图示和交互，不需要每次都再运行 `html-explainer`。当有独立的可视化产物时，才直接引入后者。
+三个 Skill 保持独立、按需组合。`plan.md` 是课程规划与教学实施之间的共享接口：project-learning 负责确定学什么、为什么学、实践范围及验收标准；adaptive-teach 负责决定怎样教、怎样根据学习者的反馈推进。
 
 这里的“调用”不意味着必须存在一个 Skill 函数调用协议。通常只需要由 Agent 根据当前任务发现并加载相应的 `SKILL.md` 及其必要资源；具体加载方式由 Agent Runtime 决定。
 
-在当前设计中，用户只需要与 `project-learning` 交互，编排层负责协调能力。没有安装相邻 Skill 时，本 Skill 仍可以组织学习，只是不能保证相同的教学或可视化体验。
+两个 Skill 可以在同一会话中协作，也可以由学习者分别调用，在不同会话、模型或 Agent Runtime 中完成。自动加载其他 Skill 是便利能力，不是整个项目学习流程成立的必要条件。没有安装相邻 Skill 时，本 Skill 仍可以完成项目规划、单元准备和已获授权的工程活动，只是不能保证相同的教学或可视化体验。
 
 ## Learning Workspace
 
@@ -123,13 +123,15 @@ flowchart LR
 | 文件 | 信息边界 | 主要维护者 |
 | --- | --- | --- |
 | `roadmap.md` | 项目的知识地图、Unit 划分及依赖 | project-learning |
-| `progress.md` | 实际项目学习进度、工程状态、恢复入口 | project-learning |
-| `<unit>/plan.md` | 当前单元目标、材料、实践、局部教学计划与断点 | project-learning + adaptive-teach |
+| `progress.md` | 项目级学习状态、工程状态、恢复入口 | project-learning |
+| `<unit>/plan.md` | 课程设计、实践分工与教学断点的共享接口 | project-learning + adaptive-teach |
 | `<unit>/classroom.html` | 实际发生的教学、图示、推导与交互活动 | adaptive-teach |
 
 **Roadmap 负责导航，Plan 负责规划，Classroom 负责教学，Progress 负责记录项目级事实。**
 
-之所以选择 `plan.md` 而不是 `unit.md`，是因为目录已经表达了所属单元，文件名应表达其用途。另一个重要原因是兼容 `adaptive-teach` 已有的 `plan.md` 续课机制：目标与实践范围由项目编排层主要维护，教学计划、课堂位置、认知证据和 `接着讲：` 断点由教学层主要维护。两者共享同一份文件，局部更新，不再新增重复的 Unit 状态文件。
+共享计划区分三类事实：教学覆盖（讲清并发布）、学习验收（学习者实际展示的理解或能力）、工程实践（实现、实验或测试实际完成）。三者互不替代，不使用一种完成状态自动推导另一种。
+
+之所以选择 `plan.md` 而不是 `unit.md`，是因为目录已经表达了所属单元，文件名应表达其用途。另一个重要原因是兼容 `adaptive-teach` 已有的 `plan.md` 续课机制：课程设计、实践分工与验收标准由 project-learning 主要维护，局部教学计划、课堂位置、学习证据和 `接着讲：` 断点由教学层主要维护。两者共享同一份文件，局部更新，不再新增重复的 Unit 状态文件。
 
 ## 工作流
 
@@ -139,9 +141,25 @@ flowchart LR
 
 不按天数或 Lab 数量机械拆分，而以 Learning Unit 作为学习单位。例如操作系统的某个线程库 Lab 可能涉及程序状态、线程上下文、切换机制、调度和同步。每个 Unit 围绕一组连贯的认知问题展开。
 
-未来 Unit 不必提前编写完整讲稿，也不必预生成所有课堂。进入当前 Unit 时，再利用已经获得的学习证据细化计划。
+未来 Unit 不必提前编写完整讲稿，也不必预生成所有课堂。进入当前 Unit 时，再利用已经获得的学习证据细化计划；但当前 Unit 的计划必须足够完整，能让没有此前对话上下文的 Agent 独立启动教学。
 
-### 2. 学习、设计、实现与验证的循环
+### 2. 单元课程设计与交接
+
+进入某个 Unit 时，需要生成足以让一个没有此前对话上下文的 Agent 独立开课的 `plan.md`：学习定位、项目上下文与路径基准、目标、核心机制、前置知识、材料与源码范围、实践任务与分工、完成标准、课堂与断点。计划应当充分，但不提前编写全部讲稿、答案或完整实验。
+
+计划完成后，可以由用户手动启动 adaptive-teach：
+
+```text
+使用 adaptive-teach，按照 .learn/02-machine-state/plan.md 开始学习。
+```
+
+运行环境支持可靠加载时，也可以自动完成交接；无法确认加载成功时，明确说明并提供手动指令，不把普通答疑或编程任务布置冒充正式课堂。
+
+交接后，adaptive-teach 自主组织多轮教学，project-learning 不逐轮介入。恢复和收尾以实际 plan.md、课堂与学习证据为准，不依赖之前的会话上下文。
+
+学习者可以在不同模型、不同会话之间切换，只要共享的 `plan.md`、课堂与学习记录仍然可访问。
+
+### 3. 学习、设计、实现与验证的循环
 
 ```mermaid
 flowchart TD
@@ -158,7 +176,7 @@ flowchart TD
 
 实现前需要保留有认知价值的设计问题，实现后需要保留必要的验证和判断机会。反过来，已掌握的语法、API 和机械实现不必重复练习。
 
-### 3. 源码的渐进式学习
+### 4. 源码的渐进式学习
 
 面对复杂源码库，不需要在一开始暴露所有代码，也不必每次都复制或重写。提供四种可自由组合的手段：
 
@@ -220,23 +238,33 @@ flowchart TD
 
 ## 使用方式
 
-将本目录放入你的 Agent Runtime 支持的 Skill 搜索路径；与其他 Agent Skill 一样，入口为 `SKILL.md`。如果需要完整的教学和可视化协作，请确保运行环境可以发现你已有的 `adaptive-teach` 和 `html-explainer`。
+将本目录放入你的 Agent Runtime 支持的 Skill 搜索路径；与其他 Agent Skill 一样，入口为 `SKILL.md`。如果希望自动交接或使用独立可视化，请确保运行环境可以发现 `adaptive-teach` 和 `html-explainer`；否则仍可手动提供计划并启动教学。
 
-在项目工作目录中使用自然语言调用即可。例如：
+在项目工作目录中使用自然语言调用即可。推荐把 `plan.md` 当作交接点，例如：
+
+```text
+第一步：使用 project-learning，准备 Unit 02 的学习计划。
+
+第二步：使用 adaptive-teach，按照
+.learn/02-machine-state/plan.md 开始学习。
+
+第三步：使用 project-learning，检查当前 Unit 的完成情况，
+并准备下一单元。
+```
+
+自动交接可用时无需手动切换；不可用时按上面的方式手动启动，二者都是正式入口。其他常用指令：
 
 > 使用 project-learning，帮我规划这门操作系统课程的 Lab 学习路线。我主要想建立心智模型，已有 C/C++ 基础，先不要实现任何实验。
 
-> 使用 project-learning，开始学习 Unit 1。核心问题先留给我思考，其他实现你来完成。
+> 使用 project-learning，准备 Unit 1 的学习计划。核心问题先留给我思考，其他实现你来完成。
 
-> 继续上次的项目学习，先恢复当前课堂和实验状态。
+> 继续上次的学习，先恢复当前课堂和实验状态。
 
 > 这个模块我已经理解了，直接做实现，然后带我观察关键代码和真实行为。
 
 > 这部分是我的核心能力方向，我想亲自设计和调试，请保留这部分任务。
 
-你不需要逐次手动切换 `adaptive-teach` 或 `html-explainer`。
-
-## 为什么第一版保持轻量？
+## 为什么保持轻量？
 
 这个 Skill 目前只有两个文件：
 
@@ -252,8 +280,11 @@ project-learning/
 
 ## 如何验证与迭代
 
-V1.1 是一个可运行环境中加载的 Skill 设计，并非已经通过真实课程验证的最优学习法。建议选一个具有现成脚手架的经典 Lab，观察以下方面：
+V1.2 是一个可运行环境中加载的 Skill 设计，并非已经通过真实课程验证的最优学习法。建议选一个具有现成脚手架的经典 Lab，观察以下方面：
 
+- 一个没有此前对话上下文的 Agent，能否只凭 `plan.md` 与相关材料独立开课？
+- 手动交接与自动交接是否都不依赖 `project-learning` 仍处于当前会话上下文？
+- 教学覆盖、学习验收与工程实践是否被分别记录，而不是互相替代？
 - 项目规划能否保留课程原本的教学意图，并形成有意义的认知单元？
 - 共享 `plan.md` 能否在不同 Skill 和新会话之间恢复真实断点，而不产生重复计划？
 - Agent 能否在该实现时及时实现，在该思考时保留必要的认知任务？
@@ -262,10 +293,11 @@ V1.1 是一个可运行环境中加载的 Skill 设计，并非已经通过真�
 
 测试时记录实际投入时间与理解证据，并观察延迟后的知识迁移，而不只记录完成了几个 Lab。根据真实失败场景调整 SKILL.md，避免仅凭想象不断新增规则。
 
-当前协作设计参考了 `adaptive-teach` 的 Living Classroom、共享轻量计划与续课断点机制；并未修改两个相邻 Skill。不同版本或 Runtime 的实际协作行为仍需在本地验证。
+当前协作设计参考了 `adaptive-teach` 的 Living Classroom、共享单元计划与续课断点机制。本次同时调整了 `adaptive-teach` 的外部计划入口与完成状态语义，两个 Skill 仍保持独立部署。不同版本或 Runtime 的实际协作行为仍需在本地验证。
 
 ## 版本记录
 
+- **V1.2**：将 `plan.md` 升级为可独立启动教学的课程设计接口，明确手动与自动教学交接、学习分工选项、三种完成状态与单元验收；project-learning 不再持续控制每轮教学。
 - **V1.1**：明确默认由 Agent 承担代码实现，包括核心机制的具体实现；学习者保留问题理解、设计决策、审查与验证。路线规划增加认知主线与设计取舍点的识别。
 - **V1.0**：初始版本。
 
