@@ -44,7 +44,7 @@
 
 ### Learning · 学习
 
-专注学习、自适应伴学、代码库理解、个性化学习、引导教学与 HTML 讲解。
+专注学习、自适应伴学、项目驱动实践、代码库理解、个性化学习、引导教学与 HTML 讲解。
 
 | Skill | 说明 |
 |:------|:-----|
@@ -53,6 +53,7 @@
 | [html-explainer](./learning/html-explainer/SKILL.md) | 【HTML 讲解】 纯视觉规范版：顶部目录条、3px 渐变进度条、图片/图示放大、浅色代码面板与复制；内容与教学法不设限，桌面 Chrome 离线可用 |
 | [nano-codebase](./learning/nano-codebase/SKILL.md) | 【nano-xxx】 将陌生代码库蒸馏为 nano 版本 + 路径追踪式学习指南 |
 | [personalizing-learning-content](./learning/personalizing-learning-content/SKILL.md) | 根据用户提供的知识库改写文本、Markdown 或 PDF 学习材料，输出正文与知识差异说明 |
+| [project-learning](./learning/project-learning/SKILL.md) | 【项目驱动学习】 以真实项目、课程 Lab、源码与论文复现为载体，规划学习单元与依赖，按需协作 adaptive-teach 与 html-explainer，在增量实现与实验中学习 |
 | [socratic-teaching-scaffolds](./learning/socratic-teaching-scaffolds/SKILL.md) | 【自学】 苏格拉底式教学：引导提问与渐退支架，帮助学习者自主发现知识 |
 
 <a id="tools"></a>
