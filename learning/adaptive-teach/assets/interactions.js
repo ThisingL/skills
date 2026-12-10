@@ -17,7 +17,9 @@
       copyFailed: ui('copy-failed', isZh ? (isZhHant ? '複製失敗' : '复制失败') : 'Copy failed'),
       copyAria: ui('copy-aria', isZh ? (isZhHant ? '複製程式碼' : '复制代码') : 'Copy code'),
       preview: ui('preview', isZh ? (isZhHant ? '放大預覽' : '放大预览') : 'Preview'),
-      close: ui('close', isZh ? (isZhHant ? '關閉預覽' : '关闭预览') : 'Close preview')
+      close: ui('close', isZh ? (isZhHant ? '關閉預覽' : '关闭预览') : 'Close preview'),
+      navPrev: ui('nav-prev', isZh ? (isZhHant ? '向左捲動目錄' : '向左滚动目录') : 'Scroll tabs left'),
+      navNext: ui('nav-next', isZh ? (isZhHant ? '向右捲動目錄' : '向右滚动目录') : 'Scroll tabs right')
     };
 
     // The progress bar is part of the shared chrome; create it if the page omits it.
@@ -40,6 +42,88 @@
       }
     }).filter(Boolean);
 
+    var chromeNav = document.querySelector('body > .nav');
+    var navScroller = chromeNav ? chromeNav.querySelector('.wrap') : null;
+    var lastActiveHref = null;
+
+    // Center the newly active entry in an overflowing nav; never touch the page scroll.
+    function centerNavLink(link) {
+      if (!navScroller) return;
+      var overflow = navScroller.scrollWidth - navScroller.clientWidth;
+      if (overflow <= 1) return;
+      var box = navScroller.getBoundingClientRect();
+      var item = link.getBoundingClientRect();
+      var target = navScroller.scrollLeft + (item.left - box.left) - (box.width - item.width) / 2;
+      target = Math.max(0, Math.min(overflow, target));
+      if (Math.abs(target - navScroller.scrollLeft) < 2) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof navScroller.scrollTo === 'function') {
+        navScroller.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+      } else {
+        navScroller.scrollLeft = target;
+      }
+    }
+
+    // Edge fades and step buttons exist only while the nav actually overflows.
+    var navPrev = null;
+    var navNext = null;
+
+    function makeChevron(direction) {
+      var path = direction < 0 ? 'M10 3.5 5.5 8l4.5 4.5' : 'M6 3.5 10.5 8 6 12.5';
+      return '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+
+    function stepNav(direction) {
+      if (!navScroller) return;
+      var max = navScroller.scrollWidth - navScroller.clientWidth;
+      if (max <= 1) return;
+      var delta = Math.round(navScroller.clientWidth * 0.6) * direction;
+      var target = Math.max(0, Math.min(max, navScroller.scrollLeft + delta));
+      if (target === navScroller.scrollLeft) return;
+      if (typeof navScroller.scrollTo === 'function') {
+        navScroller.scrollTo({ left: target, behavior: 'smooth' });
+      } else {
+        navScroller.scrollLeft = target;
+      }
+    }
+
+    if (chromeNav && navScroller) {
+      navPrev = document.createElement('button');
+      navPrev.type = 'button';
+      navPrev.className = 'nav-step nav-step-prev';
+      navPrev.setAttribute('aria-label', labels.navPrev);
+      navPrev.innerHTML = makeChevron(-1);
+      navNext = document.createElement('button');
+      navNext.type = 'button';
+      navNext.className = 'nav-step nav-step-next';
+      navNext.setAttribute('aria-label', labels.navNext);
+      navNext.innerHTML = makeChevron(1);
+      navPrev.addEventListener('click', function () { stepNav(-1); });
+      navNext.addEventListener('click', function () { stepNav(1); });
+      chromeNav.appendChild(navPrev);
+      chromeNav.appendChild(navNext);
+    }
+
+    // Fade an edge only while that side still hides entries; fits leave no trace.
+    function updateNavEdges() {
+      if (!navScroller) return;
+      var hidden = navScroller.scrollWidth - navScroller.clientWidth;
+      var left = hidden > 1 && navScroller.scrollLeft > 1;
+      var right = hidden > 1 && navScroller.scrollLeft < hidden - 1;
+      navScroller.classList.toggle('is-fade-left', left);
+      navScroller.classList.toggle('is-fade-right', right);
+      if (!chromeNav) return;
+      chromeNav.classList.toggle('has-step', hidden > 1);
+      if (navPrev) navPrev.disabled = !left;
+      if (navNext) navNext.disabled = !right;
+    }
+
+    if (navScroller) {
+      navScroller.addEventListener('scroll', updateNavEdges, { passive: true });
+      window.addEventListener('resize', updateNavEdges);
+      updateNavEdges();
+    }
+
     function updateReadingState() {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress) {
@@ -61,11 +145,33 @@
         a.classList.toggle('active', on);
         if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
       });
+      if (current.id && current.id !== lastActiveHref) {
+        lastActiveHref = current.id;
+        var activeLink = null;
+        navLinks.forEach(function (a) {
+          if (!activeLink && a.getAttribute('href') === '#' + current.id) activeLink = a;
+        });
+        if (activeLink) centerNavLink(activeLink);
+      }
     }
 
     window.addEventListener('scroll', updateReadingState, { passive: true });
     window.addEventListener('resize', updateReadingState);
     updateReadingState();
+
+    // The page-chrome nav hides its surface and rule until it docks at the top.
+    if (chromeNav) {
+      var navDocked = null;
+      var updateNavDock = function () {
+        var docked = chromeNav.getBoundingClientRect().top <= 0;
+        if (docked === navDocked) return;
+        navDocked = docked;
+        chromeNav.classList.toggle('is-undocked', !docked);
+      };
+      window.addEventListener('scroll', updateNavDock, { passive: true });
+      window.addEventListener('resize', updateNavDock);
+      updateNavDock();
+    }
 
     // Auto-wrap code blocks in a labeled panel and inject a copy button.
     document.querySelectorAll('pre').forEach(function (pre) {
