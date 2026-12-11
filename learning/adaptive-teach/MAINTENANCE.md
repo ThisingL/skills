@@ -205,3 +205,5 @@ v1.8.1 补丁同步 html-explainer 的视觉表达扩展：设计参考新增 Fi
 - `assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html`、`references/visual-inspiration.md` 与上游逐字一致，指纹见 [assets/ORIGIN.md](assets/ORIGIN.md)。
 
 本版只改视觉表达倾向与参考触达，教学原语、发布边界、认知校准与工程分工不受影响；沿用 v1.8 的回归场景，另需观察「主动视觉设计」是否真的改善课堂图解，而不是让模型为展示技巧而堆图。
+
+v1.9.1 补丁修正画廊 Hero 样张：原来的 `标题可以<br>有两行` 会让模型把「手写 `<br>` 硬换行」当成默认设计特征，现改为一行的真实标题。标题默认按自然排版，能放下一行就保持一行，确实超宽时才自然换行；特殊构图里主动设计多行标题的自由仍然保留，canonical CSS 未改。
