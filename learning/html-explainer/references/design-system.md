@@ -80,6 +80,44 @@ Tokens are produced automatically from `data-lang` or the extension in `data-lab
 - Use a caption if useful. Check readability at the actual rendered size. Put a very detailed wide diagram in a horizontally scrollable container if needed; do not add mobile-specific reflow.
 - Possible visual forms include nested boxes, arrows, timelines, memory grids, comparison panels, and state transitions. Invent new forms when appropriate; these examples are not a required set.
 
+### Figure composition
+
+Figures may use the standard `.diagram` surface, a transparent or custom composition, or be integrated directly into the surrounding content.
+
+The standard diagram component is a visual default, not a required container for every illustration.
+
+Give figures adequate space according to their complexity. Prefer the full available content width when a large illustration contains substantial structural detail, labels, or annotations. Side-by-side compositions remain valid when both text and visuals retain comfortable reading sizes.
+
+Preserve coherent alignment, spacing, and visual hierarchy with the surrounding document. Content-specific illustrations may introduce their own visual techniques and colors when these serve an explanatory purpose.
+
+See `visual-inspiration.md` for optional visual ideas and references.
+
+### Retrieved images and original figures
+
+External images may be loaded directly through valid image URLs. Downloading or embedding them is optional.
+
+Give an image enough width to stay legible, keep its native aspect ratio, and avoid cropping that removes labels, legends, or relevant context. A short caption that states what the figure shows is enough; add a source link where practical.
+
+Use semantic `figure`, `img`, and `figcaption` elements with meaningful alternative text. External images should integrate with the canonical layout and remain compatible with the existing image zoom behavior.
+
+```html
+<figure>
+    <img
+        src="DIRECT_IMAGE_URL"
+        alt="Description of the visual"
+        loading="lazy"
+    >
+
+    <figcaption class="small">
+        Description of the figure.
+        <a href="SOURCE_PAGE_URL">Image source</a>
+        · Author
+    </figcaption>
+</figure>
+```
+
+Fill in the URL, author, and source link from the actual source. Reuse `.wrap img`, `.caption`, and `.source` where they already exist; no new CSS class is required for this pattern.
+
 ## Layout and accessibility
 
 - Keep reading width comfortable (1080px overall; narrower lead text), consistent section spacing, moderate line lengths. The nav bar is the only chrome: no left sidebar, no brand header. Use native semantic headings, links, buttons and details. Use descriptive link text, visible keyboard focus, meaningful labels, and aria-live for dynamic feedback where appropriate.
