@@ -194,3 +194,14 @@ v1.7.1 补丁把正文与标题以外的文字首选字体改为 Kalam：拉丁�
 着色只是视觉辅助，正则是近似实现，模板与元编程写法可能被简化；课堂发布边界、教学原语与工程分工不受影响。
 
 v1.8.1 补丁同步 html-explainer 的视觉表达扩展：设计参考新增 Figure composition 与 Retrieved images，课堂允许直接引用外部图片 URL、检索现有优质图解而不必重画，署名从宽、不引入图片审核流程；新增随包参考 [references/visual-inspiration.md](references/visual-inspiration.md)（可选、非必读），复杂图示优先保证可读宽度。
+
+## v1.9：从视觉自由到主动视觉设计
+
+同步 html-explainer 1.3.0。允许创作并不等于模型会主动创作：基础 UI 组件有完整实现，知识图解只有抽象文字描述时，课堂容易沿用方框、卡片与表格。本版把视觉表达当作讲解的一等公民。
+
+- [references/components.html](references/components.html) 从组件画廊扩为视觉词汇画廊：Part I 保留基础 UI，Part II 新增六个带知识内容的图解样张（工程插画、轴测空间、参数化科学模型、白板标注、检索图片与混合媒介、可操作状态模型），页首有样张索引，样张自带局部样式与脚本。
+- 课堂运行时先发现值得直接看到的关系、再定媒介；不设图示数量配额，不强制搜索，也不把视觉分类变成执行流程。`classroom.md` 的资产约定、视觉自由章节与发布检查同步加入这条判断。
+- 检索图片明确为「可直接引用 URL、注明简短来源、尊重使用权利、不强制下载、不编造地址或来源」。
+- `assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html`、`references/visual-inspiration.md` 与上游逐字一致，指纹见 [assets/ORIGIN.md](assets/ORIGIN.md)。
+
+本版只改视觉表达倾向与参考触达，教学原语、发布边界、认知校准与工程分工不受影响；沿用 v1.8 的回归场景，另需观察「主动视觉设计」是否真的改善课堂图解，而不是让模型为展示技巧而堆图。

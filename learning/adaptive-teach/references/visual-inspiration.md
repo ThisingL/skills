@@ -1,10 +1,10 @@
 # Visual Inspiration
 
-A collection of visual ideas and references for creating expressive explanatory HTML.
+A companion guide for exploring expressive visual explanations.
 
-This document is an optional source of inspiration, not a specification, component catalog, or required workflow. The examples illustrate possibilities rather than define the limits of visual expression.
+This document expands the visual vocabulary demonstrated in `components.html` through illustration techniques, media choices, composition ideas, and exemplary explanatory works. The gallery supplies concrete specimens and implementation examples; this guide explains broader possibilities.
 
-Borrow visual techniques and explanatory ideas while preserving the canonical design language of HTML Explainer.
+Borrow techniques and explanatory ideas while preserving the canonical design language of HTML Explainer. Neither the gallery nor this guide defines an exhaustive catalog or mandatory workflow.
 
 ## 1. Dimensions of visual expression
 
@@ -18,9 +18,17 @@ Visual expression can be considered from several independent perspectives.
 
 These perspectives are independent and may be combined freely. They are not exhaustive categories or mandatory design steps.
 
+## Finding visual opportunities
+
+Look for relationships that are hard to appreciate through prose alone: internal structures, spatial arrangements, changing states, parallel processes, transformations, and mathematical relationships. Ask what the reader should be able to see, compare, trace, or manipulate that is not immediately apparent from text.
+
+Explore appropriate visual representations before defaulting to familiar UI components. A generic flow diagram may be sufficient, but it is only one possible solution. Inspect relevant specimens in Part II of `components.html` and adapt their techniques, not their shapes or layouts.
+
 ## 2. Illustration approaches
 
 ### Engineering illustration
+
+See [Engineering illustration](components.html#visual-engineering) for a concrete specimen.
 
 Reveal the structure and relationships of a system through spatial composition, containment, cutaway views, exploded views, axonometric drawings, detail views, and annotation lines.
 
@@ -30,6 +38,8 @@ A system does not always need to be represented as a collection of labeled boxes
 
 ### Scientific visualization
 
+See [Scientific visualization](components.html#visual-scientific) for a concrete specimen.
+
 Make mathematical, geometric, computational, or quantitative relationships visible.
 
 Possible approaches include geometric constructions, coordinate systems, curves, fields, matrices, layered structures, and parameter-driven models.
@@ -38,6 +48,8 @@ Prioritize accurate relationships over decorative complexity. When appropriate, 
 
 ### Whiteboard-style illustration
 
+See [Annotated sketch](components.html#visual-sketch) for a concrete specimen.
+
 Use informal linework, brackets, circles, arrows, annotations, and selective emphasis to communicate reasoning naturally.
 
 This approach can be useful when developing intuition, tracing an algorithm, explaining a misconception, or highlighting a particular detail.
@@ -45,6 +57,8 @@ This approach can be useful when developing intuition, tracing an algorithm, exp
 Use sketch-like visual treatment where it helps communication; do not sacrifice legibility or precision.
 
 ### Isometric and spatial illustration
+
+See [Spatial illustration](components.html#visual-spatial) for a concrete specimen.
 
 Use spatial depth, layers, perspective, or axonometric projection to communicate containment, hierarchy, arrangement, and relative position.
 
@@ -62,6 +76,8 @@ Distinguish analogy from literal system structure. Decorative imagery should not
 
 ### Mixed-media illustration
 
+See [Retrieved visuals and mixed media](components.html#visual-mixed) for a concrete specimen.
+
 Combine complementary visual sources, such as photographs, original figures, vector drawings, callouts, annotations, and magnified details.
 
 A real hardware photograph may establish physical context, while a simplified vector illustration explains the corresponding logical structure.
@@ -69,6 +85,8 @@ A real hardware photograph may establish physical context, while a simplified ve
 Existing visuals need not be recreated when the original communicates the relevant information better.
 
 ## 3. Interactive visual models
+
+See [Interactive visual model](components.html#visual-interactive) for a concrete specimen.
 
 Some concepts become clearer when readers can manipulate them rather than merely observe them.
 

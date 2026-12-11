@@ -23,7 +23,7 @@ This design system was extracted from the original Crazy OS guide (the reference
 
 Use the semantic accents as a visual vocabulary rather than a decorative rainbow. For two comparable entities, assign two colors and maintain that mapping across the diagram, text and interaction. Use dark primary text on tinted surfaces; color accents supplement labels, not replace them.
 
-The design allows exactly two gradients. The 3px reading progress bar fixed at the top (`#8b4fe8` → `#a752bc` → `#c0508f`) is chrome. The hero H1 uses `#3f60dc` → `#674be2` → `#8740d0` → `#a439ae`, clipped to the glyphs with `background-clip: text`; that gradient belongs to the hero title alone and must not appear on other headings, cards, buttons, or body text. Content-driven figures (heatmaps, color spaces, fields, spectra, weights) may use additional colors or gradients when needed to encode data accurately; keep those inside the figure and keep the surrounding page on the canonical palette.
+The page chrome allows two decorative color gradients; functional navigation edge masks are not decorative gradients. The 3px reading progress bar fixed at the top (`#8b4fe8` → `#a752bc` → `#c0508f`) is chrome. The hero H1 uses `#3f60dc` → `#674be2` → `#8740d0` → `#a439ae`, clipped to the glyphs with `background-clip: text`; that gradient belongs to the hero title alone and must not appear on other headings, cards, buttons, or body text. Content-driven figures (heatmaps, color spaces, fields, spectra, weights) may use additional colors or gradients when needed to encode data accurately; keep those inside the figure and keep the surrounding page on the canonical palette.
 
 Typography uses `Kalam` ahead of the system sans stack for prose, so Latin letters and digits take the handwriting face while Chinese falls through to the platform CJK sans; without `Kalam` installed the stack degrades to the system sans with no layout change. The hero H1 uses `--serif` (`"Songti SC", "SimSun", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif`), and `--mono` (`"Hack", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace`) stays reserved for code panels, labels, and kickers. Hack is the first choice and falls back to the system monospace stack when it is not installed; do not load a remote font. Inline `code` uses `"Hack", "Droid Sans Fallback", monospace` and stays on one line.
 
@@ -42,7 +42,7 @@ The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0
 | Comparison | `.grid2` / `.grid3 > .panel` | Two/three-column layouts |
 | Tinted card | `.panel.blue` / `.green` / `.orange` / `.violet` | Meaningful semantic distinction |
 | Inline labels | `.tags` + `.tag` | Status, attribute, or category pills for prose and cards |
-| Diagram | `.diagram > svg + .caption` | Native SVG with viewBox and accessible label |
+| Illustration / diagram | `.diagram`, `figure`, custom compositions | Optional figure surfaces; SVG, images, HTML/CSS, and other suitable media |
 | Flow | `.flow > .panel + .arr + .panel` | Few high-level stages |
 | Important distinction | `.callout` / `.callout.warn` | Accent surface for emphasized text |
 | Numbered sequence | `.steps > .item > div` | Numbered sequence with CSS counters |
@@ -72,13 +72,21 @@ Code panels use header `#eef3f9`, body `#f7f9fc`, border `#dce3eb`, and restrain
 
 Tokens are produced automatically from `data-lang` or the extension in `data-label` for c/cpp, js/ts, python, shell, go, rust, java, and json. A block whose language is unrecognized, or that already carries hand-written `tok-*` spans, is left exactly as authored; the tokenizer is a visual aid, not a parser, so template and metaprogramming edge cases may be approximated.
 
-## Diagram conventions
+## Illustration and diagram conventions
 
-- Start with a clear canvas, e.g. `viewBox="0 0 900 380"` for a wide architecture diagram. Scale the dimensions to the actual content, not a mandated size.
-- Use light neutral containers, white internal groups, and pastel blocks. Typical neutral arrow stroke: `#708198`. Typical line width: 1–2 SVG units; round rectangles approximately 8–15 units for a 900-unit canvas.
-- Use text labels in `#172333` / `#536376`; use short titles, with explanation outside the SVG if long. Use SVG `<tspan>` or explicitly positioned text lines for wrapping. No tiny unreadable labels, no crossed arrows where routing is avoidable, no arrows through text. Add explicit arrowheads and unique marker IDs for each diagram.
-- Use a caption if useful. Check readability at the actual rendered size. Put a very detailed wide diagram in a horizontally scrollable container if needed; do not add mobile-specific reflow.
-- Possible visual forms include nested boxes, arrows, timelines, memory grids, comparison panels, and state transitions. Invent new forms when appropriate; these examples are not a required set.
+The canonical design language defines the surrounding document, not the geometry or rendering technique of every illustration.
+
+Visuals may use engineering linework, spatial arrangements, scientific graphics, annotated sketches, photographs, original figures, interactive models, or other content-specific representations.
+
+Use geometry, linework, color, and visual emphasis according to the relationships being represented. Neutral containers, pastel blocks, and restrained arrows remain useful treatments, but are not mandatory building blocks for illustrations.
+
+When drawing SVG diagrams, choose a viewBox appropriate to the content. Preserve readable labels, adequate spacing, clear relationships, and unique IDs for definitions and markers. Avoid unnecessary overlaps, ambiguous connections, and arrows crossing text. Typical neutral arrow stroke is `#708198`; use explicit arrowheads where direction matters.
+
+Technical illustrations should preserve factual and structural relationships. Distinguish schematic models and visual metaphors from literal physical representations when necessary.
+
+Use captions and accessible descriptions where appropriate. Inspect illustrations at their actual rendered size, and give complex figures sufficient width.
+
+Refer to Part II of `components.html` for concrete implementation ideas and `visual-inspiration.md` for additional techniques and references.
 
 ### Figure composition
 
@@ -111,12 +119,11 @@ Use semantic `figure`, `img`, and `figcaption` elements with meaningful alternat
     <figcaption class="small">
         Description of the figure.
         <a href="SOURCE_PAGE_URL">Image source</a>
-        · Author
     </figcaption>
 </figure>
 ```
 
-Fill in the URL, author, and source link from the actual source. Reuse `.wrap img`, `.caption`, and `.source` where they already exist; no new CSS class is required for this pattern.
+Use actual image and source URLs. Include concise attribution where practical and respect applicable usage rights. Reuse `.wrap img`, `.caption`, and `.source` where they already exist; no new CSS class is required for this pattern.
 
 ## Layout and accessibility
 
@@ -133,12 +140,13 @@ Fill in the URL, author, and source link from the actual source. Reuse `.wrap im
 
 ## Quality checklist
 
-- [ ] Exact base tokens and stylesheet retained; no accidental redesign; the reading bar and the hero H1 are the only gradients.
+- [ ] Canonical visual tokens and stylesheet retained; decorative color gradients are limited to the reading bar and hero H1. Functional navigation masks and content-driven figure treatments are allowed.
 - [ ] Visual identity remains consistent across existing and newly created components; no forced lesson outline.
-- [ ] Any diagrams used are legible without color alone.
+- [ ] Important visual opportunities have been considered; significant structures, mechanisms, or relationships are not unnecessarily reduced to prose or generic UI cards.
+- [ ] Visuals use appropriate forms, media, and sufficient space, and are legible without color alone.
 - [ ] Facts and source links checked where applicable.
 - [ ] Unique IDs, including cloned SVG definitions, matching internal anchors, no remaining placeholders or broken controls.
-- [ ] Standalone: embedded CSS/SVG/JS, no essential network dependencies.
+- [ ] Core document: embedded canonical CSS and JS, usable without essential network dependencies. External visual resources are allowed.
 - [ ] Images/diagrams open the modal preview and close via button, backdrop, and Escape; every code block copies successfully, and a failed copy reports failure.
 - [ ] Desktop Chrome inspected at 1440×900 (no mobile check by design); any implemented interactions tested, including reset and boundaries where applicable.
 - [ ] User receives the real HTML file and any meaningful limitations.
