@@ -192,3 +192,5 @@ v1.7.1 补丁把正文与标题以外的文字首选字体改为 Kalam：拉丁�
 课堂与讲解页的代码面板现在自动按语言着色：从 `data-lang` 或 `data-label` 的文件后缀识别 c/cpp、js/ts、python、shell、go、rust、java、json，套用既有的关键字、字符串、数字、注释与函数调用颜色。无法识别的语言，或已经手写 `tok-*` 的代码块保持原样，不覆盖作者的标记。
 
 着色只是视觉辅助，正则是近似实现，模板与元编程写法可能被简化；课堂发布边界、教学原语与工程分工不受影响。
+
+v1.8.1 补丁同步 html-explainer 的视觉表达扩展：设计参考新增 Figure composition 与 Retrieved images，课堂允许直接引用外部图片 URL、检索现有优质图解而不必重画，署名从宽、不引入图片审核流程；新增随包参考 [references/visual-inspiration.md](references/visual-inspiration.md)（可选、非必读），复杂图示优先保证可读宽度。

@@ -1,0 +1,150 @@
+# Visual Inspiration
+
+A collection of visual ideas and references for creating expressive explanatory HTML.
+
+This document is an optional source of inspiration, not a specification, component catalog, or required workflow. The examples illustrate possibilities rather than define the limits of visual expression.
+
+Borrow visual techniques and explanatory ideas while preserving the canonical design language of HTML Explainer.
+
+## 1. Dimensions of visual expression
+
+Visual expression can be considered from several independent perspectives.
+
+| Dimension | Question | Examples |
+| --- | --- | --- |
+| Visual form | What relationships should become visible? | Spatial structures, sequences, state changes, geometric relationships, data distributions |
+| Visual style | How should the illustration look and feel? | Engineering linework, scientific illustration, isometric drawings, whiteboard sketches, conceptual illustration |
+| Visual medium and source | How should the visual be created or obtained? | SVG, HTML/CSS, Canvas, photographs, retrieved figures, generated illustrations, mixed media |
+
+These perspectives are independent and may be combined freely. They are not exhaustive categories or mandatory design steps.
+
+## 2. Illustration approaches
+
+### Engineering illustration
+
+Reveal the structure and relationships of a system through spatial composition, containment, cutaway views, exploded views, axonometric drawings, detail views, and annotation lines.
+
+Engineering illustrations can be useful for hardware, computer architecture, memory systems, networking, and other systems with meaningful internal structure.
+
+A system does not always need to be represented as a collection of labeled boxes. Its internal organization may itself become the illustration.
+
+### Scientific visualization
+
+Make mathematical, geometric, computational, or quantitative relationships visible.
+
+Possible approaches include geometric constructions, coordinate systems, curves, fields, matrices, layered structures, and parameter-driven models.
+
+Prioritize accurate relationships over decorative complexity. When appropriate, allow the reader to manipulate parameters and observe the consequences.
+
+### Whiteboard-style illustration
+
+Use informal linework, brackets, circles, arrows, annotations, and selective emphasis to communicate reasoning naturally.
+
+This approach can be useful when developing intuition, tracing an algorithm, explaining a misconception, or highlighting a particular detail.
+
+Use sketch-like visual treatment where it helps communication; do not sacrifice legibility or precision.
+
+### Isometric and spatial illustration
+
+Use spatial depth, layers, perspective, or axonometric projection to communicate containment, hierarchy, arrangement, and relative position.
+
+These techniques can make abstract structures more tangible, even when the represented objects are conceptual rather than physical.
+
+Avoid implying physical dimensions, scale, or geometry that the underlying system does not actually possess.
+
+### Conceptual illustration
+
+Use visual metaphors and carefully chosen imagery to communicate abstract ideas or establish an initial mental model.
+
+Conceptual illustrations may be drawn programmatically, retrieved, or generated using image tools.
+
+Distinguish analogy from literal system structure. Decorative imagery should not introduce misleading technical claims.
+
+### Mixed-media illustration
+
+Combine complementary visual sources, such as photographs, original figures, vector drawings, callouts, annotations, and magnified details.
+
+A real hardware photograph may establish physical context, while a simplified vector illustration explains the corresponding logical structure.
+
+Existing visuals need not be recreated when the original communicates the relevant information better.
+
+## 3. Interactive visual models
+
+Some concepts become clearer when readers can manipulate them rather than merely observe them.
+
+Possible techniques include reversible step-by-step execution, parameter sliders, animated transitions, selectable elements, linked views, and interactive geometric constructions.
+
+Use the simplest suitable implementation. SVG, HTML/CSS, Canvas, or other available technologies may be appropriate depending on the content.
+
+Interactions should reveal meaningful relationships, not merely add motion or decoration.
+
+## 4. Retrieved visual resources
+
+Consider searching for existing visuals when they can provide authenticity, accuracy, or explanatory value that is difficult to reproduce.
+
+Useful places to look include official technical documentation and architecture diagrams, original research papers and their figures, openly licensed image collections such as Wikimedia Commons, hardware photographs and software screenshots, technical blogs and personal sites, and community write-ups. Any suitable source is worth considering when the visual explains the content well.
+
+Use direct image URLs when appropriate. Local files and embedded resources are also valid options.
+
+Respect usage rights and include a source link where practical; a short attribution is enough. Do not invent visual assets or source information, and check that a referenced visual actually shows what the explanation claims.
+
+Generated illustrations may also be used when suitable tools are available, particularly for conceptual imagery. Precise technical relationships, numerical values, mathematical structures, and execution states require appropriate verification.
+
+## 5. Composition and readability
+
+An illustration does not need to be placed inside a uniform figure card.
+
+It may occupy the full content width, sit alongside a short explanation, incorporate annotations directly, or form the primary visual focus of a section.
+
+Give complex figures sufficient space for their details and labels. Side-by-side layouts are useful only when both the illustration and the accompanying text remain comfortable to read.
+
+Avoid forcing figures into equal-width columns or repeatedly wrapping them in unnecessary containers.
+
+Visuals, captions, and surrounding prose should form a coherent composition.
+
+## 6. Exemplary works
+
+The following works are useful references for visual techniques and explanatory design. They are not alternative page themes.
+
+### Bartosz Ciechanowski
+
+- [Mechanical Watch](https://ciechanow.ski/mechanical-watch/)
+- [Curves and Surfaces](https://ciechanow.ski/curves-and-surfaces/)
+- [Website](https://ciechanow.ski/)
+
+Study spatial relationships, engineering illustrations, geometric precision, interactive models, and the integration of figures with prose.
+
+### Distill
+
+- [Attention and Augmented Recurrent Neural Networks](https://distill.pub/2016/augmented-rnns/)
+- [Feature Visualization](https://distill.pub/2017/feature-visualization/)
+- [Website](https://distill.pub/)
+
+Study scientific visualization, mathematical intuition, explanatory diagrams, and the use of visuals as part of an argument.
+
+### Red Blob Games
+
+- [Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
+- [Hexagonal Grids](https://www.redblobgames.com/grids/hexagons/)
+- [Website](https://www.redblobgames.com/)
+
+Study interactive algorithms, state visualization, parameter exploration, and progressive explanation.
+
+### Jay Alammar
+
+- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
+- [Website](https://jalammar.github.io/)
+
+Study the representation of abstract computational structures, tensors, model architectures, and data transformations.
+
+### Excalidraw
+
+- [Website](https://excalidraw.com/)
+
+Study informal linework, visual annotations, whiteboard-like compositions, and selective emphasis.
+
+## 7. Closing principle
+
+Visual richness comes from the meaningful representation of knowledge, not from the number of illustrations or the complexity of their implementation.
+
+Use existing techniques when they work. Invent new ones when the content calls for them. Combine media freely, preserve accuracy, and maintain the visual coherence of the document.
