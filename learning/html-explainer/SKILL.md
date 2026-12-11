@@ -2,7 +2,7 @@
 name: html-explainer
 description: "Generate visually expressive standalone explanatory and educational HTML documents using the visual design language of the Crazy OS guide. Use when a user requests an HTML explanation, visual walkthrough, interactive learning document, or educational HTML artifact in this style. Also use for Chinese requests like 「做个 HTML 讲解 / 网页讲解 / 图解 / 可视化教程 / walkthrough」. Combines coherent typography, layout, expressive illustrations, retrieved visuals, and interactive representations without prescribing content, narrative, teaching methodology, or document structure. Desktop Chrome only; no mobile breakpoints and no mobile overflow checks."
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # HTML Explainer
