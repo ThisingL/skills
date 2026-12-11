@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML Explainer · 组件画廊</title>
+<title>HTML Explainer · 视觉词汇画廊</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
 /* Gallery chrome — demo only, not part of the design system */
@@ -37,6 +37,34 @@
 .gallery .spec-body h2{font-size:26px;margin-bottom:12px}
 .gallery .spec-body .lead{margin-bottom:18px}
 .gallery .spec-body .kicker{margin-bottom:10px}
+
+/* Part II: specimen-only styles. Borrow techniques, not these demo selectors. */
+.gallery-part{margin:34px 0 14px;padding:0;background:transparent;border:0;color:var(--ink)}
+.gallery-part h2{font-size:26px;margin:0 0 4px}
+.visual-figure{margin:18px 0 4px;padding:8px 0}
+.visual-figure svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+.visual-figure figcaption,.visual-photo figcaption{font-size:13px;color:var(--sub);margin-top:12px;text-align:center}
+svg.gallery-hdd text,.visual-figure svg text{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+/* Class-based SVG styles from the HDD study; preserve explicit SVG fill/font attributes elsewhere. */
+svg.gallery-hdd text{fill:var(--ink)}
+svg.gallery-hdd .mut{fill:var(--sub)} svg.gallery-hdd .blue-text{fill:var(--blue)} svg.gallery-hdd .green-text{fill:var(--green)} svg.gallery-hdd .orange-text{fill:var(--orange)} svg.gallery-hdd .violet-text{fill:var(--violet)} svg.gallery-hdd .white-text{fill:white}
+svg.gallery-hdd .mono-text{font-family:var(--mono)} svg.gallery-hdd .hair{stroke:#a5b4c5;stroke-width:1.2;fill:none} svg.gallery-hdd .label{font-size:16px;font-weight:700} svg.gallery-hdd .small-label{font-size:13px} svg.gallery-hdd .guide{stroke:#8494a8;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round} svg.gallery-hdd .accent{stroke:var(--blue);stroke-width:2.5;fill:none}
+#visual-scientific .controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:12px 8px 4px}
+#visual-scientific .controls label{display:flex;justify-content:space-between;gap:12px;font-weight:650;font-size:14px}
+#visual-scientific input{width:100%;accent-color:var(--blue)}
+#visual-scientific .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+#visual-scientific .stats .panel{padding:12px 16px} #visual-scientific .stats output{display:block;font:700 28px/1.4 var(--mono);color:var(--blue)}
+.visual-photo{margin:18px auto 24px;text-align:center;max-width:740px}
+.visual-photo img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain;margin:auto}
+.visual-photo img[hidden],.visual-photo [hidden]{display:none}
+#visual-interactive .simgrid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:start;padding:12px 8px}
+#visual-interactive .mem-grid,#visual-interactive .cache-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+#visual-interactive .mem-grid button,#visual-interactive .cache-cell{font:650 15px/1.35 var(--mono);padding:14px 6px;background:white;border:1px solid var(--line);border-radius:5px;text-align:center}
+#visual-interactive .mem-grid button.inblock{background:var(--bluebg);border-color:#aac9f5;color:var(--blue)}
+#visual-interactive .mem-grid button.chosen,#visual-interactive .cache-cell.chosen{background:var(--blue);border-color:var(--blue);color:white}
+#visual-interactive .cache-cell{background:var(--greenbg);border-color:#a9d8c7;color:var(--green)} #visual-interactive .cache-cell.empty{background:#f0f3f6;color:var(--sub);border-color:var(--line)}
+#visual-interactive .simstat{display:flex;align-items:center;justify-content:space-between;gap:10px} #visual-interactive .simstatus{font:700 13px/1.5 var(--mono);color:var(--orange)} #visual-interactive .simstatus.hit{color:var(--green)} #visual-interactive .simstatus.idle{color:var(--sub)} #visual-interactive .simnote{min-height:74px;margin:12px 0 0;font-size:14px;color:var(--sub)}
+
 </style>
 </head>
 <body>
@@ -45,18 +73,25 @@
 
 <header class="gallery-top">
   <div class="wrap">
-    <span class="gallery-brand">HTML EXPLAINER <span>/ COMPONENT GALLERY</span></span>
+    <span class="gallery-brand">HTML EXPLAINER <span>/ VISUAL VOCABULARY</span></span>
     <span class="gallery-meta">NOT A PAGE TEMPLATE</span>
   </div>
 </header>
 
+<!-- SPECIMEN INDEX: Part I #chrome #nav #type #callout #data #code #diagram #motion.
+Part II #visual-engineering (structural geometry), #visual-spatial (axonometric blocks),
+#visual-scientific (parametric scientific model), #visual-sketch (annotated sketch),
+#visual-mixed (external image + independent annotated SVG), #visual-interactive (state model).
+Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy gallery chrome. -->
 <main class="wrap gallery">
   <section class="gallery-intro">
-    <div class="kicker">REFERENCE / COMPONENTS, NOT PAGE OUTLINE</div>
-    <h1>组件画廊</h1>
-    <p>这里每个区块只展示一个零件。章节顺序、页面结构、叙事方式都不必照搬；需要哪个拿哪个，也可以按自己的内容重新组合。</p>
+    <div class="kicker">REFERENCE / VISUAL VOCABULARY, NOT PAGE OUTLINE</div>
+    <h1>视觉词汇画廊</h1>
+    <p>Part I 展示基础 UI，Part II 展示有知识内容的图解样张。借鉴视觉手法和实现，不复制页面骨架；这些例子不是白名单。</p>
+    <p class="small">图解索引：<a href="#visual-engineering">工程</a> · <a href="#visual-spatial">轴测</a> · <a href="#visual-scientific">科学</a> · <a href="#visual-sketch">白板</a> · <a href="#visual-mixed">混合媒介</a> · <a href="#visual-interactive">交互模型</a></p>
   </section>
 
+  <div class="gallery-part"><div class="kicker">PART I / UI COMPONENTS</div><h2>基础 UI 组件</h2><p class="small">基础视觉语言与公共交互的使用参考。</p></div>
   <section class="specimen" id="chrome">
     <div class="spec-head"><span class="spec-no">01</span><span class="spec-name">Hero</span><span class="spec-note">可选</span></div>
     <div class="spec-body flush">
@@ -129,7 +164,11 @@
     <div class="spec-body">
       <div class="diagram" data-zoom tabindex="0" role="button" aria-label="放大查看图示">
         <svg viewBox="0 0 600 170" role="img" aria-label="从输入到状态的示意图">
-          <defs><marker id="arrow-gallery" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#708198"/></marker></defs>
+          <defs>
+        <marker id="arrow-gallery" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0 0L6 3L0 6Z" fill="#708198"/>
+        </marker>
+        </defs>
           <rect x="24" y="40" width="190" height="90" rx="12" fill="#eaf2ff" stroke="#aac9f5"/>
           <text x="119" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#235caa">输入</text>
           <path d="M220 85 H380" fill="none" stroke="#708198" stroke-width="2" marker-end="url(#arrow-gallery)"/>
@@ -150,6 +189,518 @@
         <div class="stage" aria-live="polite"><strong id="stage-title">等待开始</strong><div id="stage-text">状态初始化为 0。</div></div>
       </div>
       <details style="margin-top:16px"><summary>可选：自测 / 折叠内容</summary><div class="answer">折叠块可放答案、补充或任何需要展开的内容。</div></details>
+    </div>
+  </section>
+  <div class="gallery-part"><div class="kicker">PART II / VISUAL EXPRESSION</div><h2>知识视觉表达</h2><p class="small">图解手法示例，优先保证大图与标注可读；不要求使用任何特定媒介或样张。</p></div>
+
+  <!-- SPECIMEN: visual-engineering | 工程科学插画 / Engineering illustration -->
+  <section class="specimen visual-specimen" id="visual-engineering">
+    <div class="spec-head"><span class="spec-no">09</span><span class="spec-name">工程科学插画 / Engineering illustration</span><span class="spec-note">内部几何 · 引线标注</span></div>
+    <div class="spec-body">
+      <p class="lead">机械硬盘：通过盘片、磁道、主轴与摆臂的真实结构关系解释寻道，而不是将部件简化成三个通用卡片。</p>
+      <figure aria-label="放大查看图示" class="visual-figure" data-zoom="" role="button" tabindex="0"><svg class="gallery-hdd" aria-label="硬盘三层盘片与磁头摆臂轴测剖解示意" role="img" viewBox="0 0 960 484" xmlns="http://www.w3.org/2000/svg">
+        <text class="mut" font-size="13" text-anchor="start" x="30" y="28">剖解示意 / 非按比例</text>
+        <path d="M115 320 L560 320 L735 405 L290 405 Z" fill="#edf2f7" stroke="#a6b5c5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <path d="M115 320 L115 343 L290 428 L290 405 Z" fill="#c4d0de" stroke="#9bacc0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <path d="M290 405 L735 405 L735 428 L290 428 Z" fill="#d9e2ec" stroke="#9bacc0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <ellipse cx="145" cy="335" fill="#a9b9cb" rx="7" ry="3" stroke="#8494a8">
+        </ellipse>
+        <ellipse cx="540" cy="335" fill="#a9b9cb" rx="7" ry="3" stroke="#8494a8">
+        </ellipse>
+        <ellipse cx="312" cy="398" fill="#a9b9cb" rx="7" ry="3" stroke="#8494a8">
+        </ellipse>
+        <ellipse cx="700" cy="398" fill="#a9b9cb" rx="7" ry="3" stroke="#8494a8">
+        </ellipse>
+        <path d="M335 56 V361" fill="none" stroke="#9cafc2" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+        </path>
+        <path d="M143 290 A192 62 0 0 0 527 290 v13 A192 62 0 0 1 143 303 Z" fill="#b3c6db" stroke="#a3b6cc" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+        </path>
+        <ellipse cx="335" cy="290" fill="#e2eaf4" rx="192" ry="62" stroke="#8fa6c1">
+        </ellipse>
+        <ellipse cx="335" cy="290" fill="none" rx="164" ry="52.958333333333336" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="290" fill="none" rx="134" ry="43.270833333333336" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="290" fill="none" rx="103" ry="33.260416666666664" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="290" fill="none" rx="72" ry="23.25" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="290" fill="#f9fbfd" rx="32" ry="11" stroke="#8fa6c1">
+        </ellipse>
+        <ellipse cx="335" cy="290" fill="#a6b9d0" rx="12" ry="4" stroke="#8fa6c1">
+        </ellipse>
+        <path d="M143 218 A192 62 0 0 0 527 218 v13 A192 62 0 0 1 143 231 Z" fill="#b3c6db" stroke="#a3b6cc" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+        </path>
+        <ellipse cx="335" cy="218" fill="#e2eaf4" rx="192" ry="62" stroke="#8fa6c1">
+        </ellipse>
+        <ellipse cx="335" cy="218" fill="none" rx="164" ry="52.958333333333336" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="218" fill="none" rx="134" ry="43.270833333333336" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="218" fill="none" rx="103" ry="33.260416666666664" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="218" fill="none" rx="72" ry="23.25" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="218" fill="#f9fbfd" rx="32" ry="11" stroke="#8fa6c1">
+        </ellipse>
+        <ellipse cx="335" cy="218" fill="#a6b9d0" rx="12" ry="4" stroke="#8fa6c1">
+        </ellipse>
+        <path d="M143 146 A192 62 0 0 0 527 146 v13 A192 62 0 0 1 143 159 Z" fill="#b3c6db" stroke="#a3b6cc" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+        </path>
+        <ellipse cx="335" cy="146" fill="#e2eaf4" rx="192" ry="62" stroke="#8fa6c1">
+        </ellipse>
+        <ellipse cx="335" cy="146" fill="none" rx="164" ry="52.958333333333336" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="146" fill="none" rx="134" ry="43.270833333333336" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="146" fill="none" rx="103" ry="33.260416666666664" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="146" fill="none" rx="72" ry="23.25" stroke="#b4c6d9" stroke-width=".9">
+        </ellipse>
+        <ellipse cx="335" cy="146" fill="#f9fbfd" rx="32" ry="11" stroke="#8fa6c1">
+        </ellipse>
+        <ellipse cx="335" cy="146" fill="#a6b9d0" rx="12" ry="4" stroke="#8fa6c1">
+        </ellipse>
+        <ellipse cx="620" cy="320" fill="#c5d9ce" rx="49" ry="18" stroke="#8eb6a3">
+        </ellipse>
+        <rect fill="#c0d6cb" height="146" rx="3" stroke="#8eb6a3" width="40" x="600" y="173">
+        </rect>
+        <ellipse cx="620" cy="173" fill="#e6f5ef" rx="20" ry="8" stroke="#8eb6a3">
+        </ellipse>
+        <path d="M620 168 L598 180 L444 144 L440 136 L600 157 Z" fill="#d5e8df" stroke="#799f92" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <ellipse cx="620" cy="168" fill="#e6f5ef" rx="24" ry="9" stroke="#799f92">
+        </ellipse>
+        <ellipse cx="620" cy="168" fill="#9fbeae" rx="8" ry="3" stroke="#799f92">
+        </ellipse>
+        <path d="M444 144 L426 147 L420 141 L440 136 Z" fill="#e6a75e" stroke="#aa5a16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+        </path>
+        <path d="M620 240 L598 252 L444 216 L440 208 L600 229 Z" fill="#d5e8df" stroke="#799f92" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <ellipse cx="620" cy="240" fill="#e6f5ef" rx="24" ry="9" stroke="#799f92">
+        </ellipse>
+        <ellipse cx="620" cy="240" fill="#9fbeae" rx="8" ry="3" stroke="#799f92">
+        </ellipse>
+        <path d="M444 216 L426 219 L420 213 L440 208 Z" fill="#e6a75e" stroke="#aa5a16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+        </path>
+        <path d="M620 312 L598 324 L444 288 L440 280 L600 301 Z" fill="#d5e8df" stroke="#799f92" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <ellipse cx="620" cy="312" fill="#e6f5ef" rx="24" ry="9" stroke="#799f92">
+        </ellipse>
+        <ellipse cx="620" cy="312" fill="#9fbeae" rx="8" ry="3" stroke="#799f92">
+        </ellipse>
+        <path d="M444 288 L426 291 L420 285 L440 280 Z" fill="#e6a75e" stroke="#aa5a16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
+        </path>
+        <path d="M335 116 V70 H190" fill="none" stroke="#8494a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <text class="label" font-size="16" text-anchor="start" x="190" y="38">主轴</text>
+        <text class="mut" font-size="13" text-anchor="start" x="190" y="58">所有盘片一起转动</text>
+        <path d="M156 148 H52 V184" fill="none" stroke="#8494a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <text class="label" font-size="16" text-anchor="start" x="24" y="205">磁性盘片</text>
+        <text class="mut" font-size="13" text-anchor="start" x="24" y="225">磁道示意</text>
+        <path d="M425 141 L500 96 H700" fill="none" stroke="#8494a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <text class="label" font-size="16" text-anchor="start" x="700" y="66">读写磁头</text>
+        <text class="mut" font-size="13" text-anchor="start" x="700" y="86">靠近盘片表面，不接触</text>
+        <path d="M620 220 H735" fill="none" stroke="#8494a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <text class="label" font-size="16" text-anchor="start" x="745" y="214">执行器与摆臂</text>
+        <text class="mut" font-size="13" text-anchor="start" x="745" y="234">旋转摆臂以选择磁道</text>
+        <path d="M630 335 L795 350" fill="none" stroke="#8494a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <text class="label" font-size="16" text-anchor="start" x="799" y="348">底座</text>
+        <text class="mut" font-size="13" text-anchor="start" x="799" y="368">支撑机械组件</text>
+        <text class="mut" font-size="13" text-anchor="start" x="30" y="466">三层盘片与摆臂为教学示意；实际盘片数量、磁头形态和安装方式因设备而异。</text>
+        </svg><figcaption>原生 SVG · 轴测分层示意 · 点击放大</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-spatial | 轴测空间图解 / Spatial illustration -->
+  <section class="specimen visual-specimen" id="visual-spatial">
+    <div class="spec-head"><span class="spec-no">10</span><span class="spec-name">轴测空间图解 / Spatial illustration</span><span class="spec-note">连续数据 · 对齐边界</span></div>
+    <div class="spec-body">
+      <p class="lead">Cache Line：用连续数据块、深度和局部强调表现整块传输。这里采用 4 字节缓存行的教学模型，不是实际 CPU 的缓存行大小。</p>
+      <figure aria-label="放大查看图示" class="visual-figure" data-zoom="" role="button" tabindex="0"><svg aria-label="用立体数据块展示缓存行搬运，非物理芯片布局" role="img" viewBox="0 0 960 325" xmlns="http://www.w3.org/2000/svg">
+        <text fill="#536376" font-size="18" font-weight="700" text-anchor="start" x="62" y="30">主存的连续地址块</text>
+        <text fill="#536376" font-size="18" font-weight="700" text-anchor="start" x="628" y="30">Cache 中的缓存行</text>
+        <path d="M58 70 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M126 70 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="58" y="70">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="92.0" y="92.0">00</text>
+        <path d="M134 70 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M202 70 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="134" y="70">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="168.0" y="92.0">01</text>
+        <path d="M210 70 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M278 70 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="210" y="70">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="244.0" y="92.0">02</text>
+        <path d="M286 70 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M354 70 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="286" y="70">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="320.0" y="92.0">03</text>
+        <path d="M58 127 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M126 127 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="58" y="127">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="92.0" y="149.0">04</text>
+        <path d="M134 127 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M202 127 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="134" y="127">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="168.0" y="149.0">05</text>
+        <path d="M210 127 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M278 127 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="210" y="127">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="244.0" y="149.0">06</text>
+        <path d="M286 127 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M354 127 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="286" y="127">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="320.0" y="149.0">07</text>
+        <path d="M58 184 l16 -14 h68 l-16 14 Z" fill="#eaf2ff" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M126 184 l16 -14 v34 l-16 14 Z" fill="#bad0eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#eaf2ff" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="58" y="184">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="92.0" y="206.0">08</text>
+        <path d="M134 184 l16 -14 h68 l-16 14 Z" fill="#eaf2ff" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M202 184 l16 -14 v34 l-16 14 Z" fill="#bad0eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#eaf2ff" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="134" y="184">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="168.0" y="206.0">09</text>
+        <path d="M210 184 l16 -14 h68 l-16 14 Z" fill="#235caa" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M278 184 l16 -14 v34 l-16 14 Z" fill="#174984" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#235caa" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="210" y="184">
+        </rect>
+        <text fill="#fff" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="244.0" y="206.0">0A</text>
+        <path d="M286 184 l16 -14 h68 l-16 14 Z" fill="#eaf2ff" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M354 184 l16 -14 v34 l-16 14 Z" fill="#bad0eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#eaf2ff" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="286" y="184">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="320.0" y="206.0">0B</text>
+        <path d="M58 241 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M126 241 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="58" y="241">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="92.0" y="263.0">0C</text>
+        <path d="M134 241 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M202 241 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="134" y="241">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="168.0" y="263.0">0D</text>
+        <path d="M210 241 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M278 241 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="210" y="241">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="244.0" y="263.0">0E</text>
+        <path d="M286 241 l16 -14 h68 l-16 14 Z" fill="#f2f5f8" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M354 241 l16 -14 v34 l-16 14 Z" fill="#dce3eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#f2f5f8" height="34" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="286" y="241">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="320.0" y="263.0">0F</text>
+        <path d="M54 181 H369 L386 168 V220 H54 Z" fill="none" stroke="#235caa" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+        </path>
+        <path d="M393 195 C470 195 491 125 594 125" fill="none" stroke="#235caa" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+        </path>
+        <path d="M576 125 L598 125 M590.33 129.70 L598 125 L590.33 120.30" fill="none" stroke="#235caa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <path d="M624 119 l19 -14 h68 l-19 14 Z" fill="#eaf2ff" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M692 119 l19 -14 v47 l-19 14 Z" fill="#bad0eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#eaf2ff" height="47" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="624" y="119">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="658.0" y="147.5">08</text>
+        <path d="M700 119 l19 -14 h68 l-19 14 Z" fill="#eaf2ff" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M768 119 l19 -14 v47 l-19 14 Z" fill="#bad0eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#eaf2ff" height="47" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="700" y="119">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="734.0" y="147.5">09</text>
+        <path d="M776 119 l19 -14 h68 l-19 14 Z" fill="#235caa" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M844 119 l19 -14 v47 l-19 14 Z" fill="#174984" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#235caa" height="47" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="776" y="119">
+        </rect>
+        <text fill="#fff" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="810.0" y="147.5">0A</text>
+        <path d="M852 119 l19 -14 h68 l-19 14 Z" fill="#eaf2ff" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M920 119 l19 -14 v47 l-19 14 Z" fill="#bad0eb" stroke="#9eb1c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <rect fill="#eaf2ff" height="47" rx="0" stroke="#9eb1c7" stroke-width="1" width="68" x="852" y="119">
+        </rect>
+        <text fill="#172333" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="650" text-anchor="middle" x="886.0" y="147.5">0B</text>
+        <path d="M626 184 V196 H918 V184" fill="none" stroke="#167764" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+        </path>
+        <text fill="#167764" font-size="16" font-weight="700" text-anchor="middle" x="772" y="222">整块搬运 · 4 Bytes</text>
+        <text fill="#536376" font-size="14" font-weight="500" text-anchor="middle" x="772" y="248">深蓝：本次请求的字节</text>
+        <text fill="#536376" font-size="14" font-weight="500" text-anchor="start" x="58" y="307">立体效果仅用于表现数据块，不代表芯片的真实物理布局。</text>
+        </svg><figcaption>同样的数据关系，以空间形状强调块。</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-scientific | 科学可视化 / Scientific visualization -->
+  <section class="specimen visual-specimen" id="visual-scientific">
+    <div class="spec-head"><span class="spec-no">11</span><span class="spec-name">科学可视化 / Scientific visualization</span><span class="spec-note">几何 · 参数联动</span></div>
+    <div class="spec-body">
+      <p class="lead">机械硬盘旋转延迟：圆周运动与时间直接关联。修改转速或剩余旋转角度，观察等待时间随参数改变。忽略寻道与传输耗时。</p>
+      <figure class="visual-figure"><svg class="gallery-hdd" aria-label="旋转延迟的盘片和等待角度动态示意" role="img" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg">
+        <text class="label" font-size="17" text-anchor="start" x="30" y="30">俯视盘片</text>
+        <text class="label" font-size="17" text-anchor="start" x="550" y="30">从请求到扇区抵达</text>
+        <circle cx="260" cy="215" fill="#f6f9fc" r="166" stroke="#a5b4c5">
+        </circle>
+        <circle cx="260" cy="215" fill="none" r="44" stroke="#c2cfdd">
+        </circle>
+        <circle cx="260" cy="215" fill="none" r="72" stroke="#c2cfdd">
+        </circle>
+        <circle cx="260" cy="215" fill="none" r="100" stroke="#c2cfdd">
+        </circle>
+        <circle cx="260" cy="215" fill="none" r="128" stroke="#c2cfdd">
+        </circle>
+        <circle cx="260" cy="215" fill="none" r="156" stroke="#c2cfdd">
+        </circle>
+        <path d="M304.00 215.00 L426.00 215.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M298.11 237.00 L403.76 298.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M282.00 253.11 L343.00 358.76" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M260.00 259.00 L260.00 381.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M238.00 253.11 L177.00 358.76" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M221.89 237.00 L116.24 298.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M216.00 215.00 L94.00 215.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M221.89 193.00 L116.24 132.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M238.00 176.89 L177.00 71.24" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M260.00 171.00 L260.00 49.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M282.00 176.89 L343.00 71.24" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <path d="M298.11 193.00 L403.76 132.00" fill="none" stroke="#d8e1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <circle cx="260" cy="215" fill="#d6e2ee" r="22" stroke="#8fa6c1">
+        </circle>
+        <g id="sweep-group">
+        <path d="M304 215 H426 A166 166 0 0 1 403.76 298 L298.1 237 Z" fill="#ffe2b8" stroke="#aa5a16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <path d="M260 215 H426" fill="none" stroke="#aa5a16" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        </g>
+        <path d="M472 349 L379 248 L360 215" fill="none" stroke="#799f92" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85" stroke-width="14">
+        </path>
+        <circle cx="472" cy="349" fill="#e6f5ef" r="18" stroke="#799f92">
+        </circle>
+        <circle cx="360" cy="215" fill="#167764" r="7" stroke="#ffffff" stroke-width="2">
+        </circle>
+        <path d="M360 215 H475 V179" fill="none" stroke="#167764" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <text class="green-text label" font-size="15" text-anchor="end" x="476" y="164">磁头</text>
+        <path d="M120 99 Q202 29 285 51" fill="none" stroke="#235caa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <path d="M274 43 L285 51 L273 56" fill="none" stroke="#235caa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <text class="blue-text" font-size="14" text-anchor="start" x="95" y="65">旋转方向</text>
+        <text class="mut" font-size="13" text-anchor="middle" x="260" y="406">橙色：目标扇区 · 绿色：磁头</text>
+        <path d="M528 52 V408" fill="none" stroke="#dce3eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        <text class="mut" font-size="14" text-anchor="start" x="555" y="83">一圈所需时间</text>
+        <text class="mono-text" font-size="26" text-anchor="start" x="555" y="120">60,000 / RPM</text>
+        <text class="mut" font-size="14" text-anchor="start" x="555" y="170">等待角度</text>
+        <text class="mono-text" font-size="21" text-anchor="start" x="555" y="207">θ / 360° × 一圈时间</text>
+        <rect fill="#e5eaf1" height="15" rx="7" stroke="none" width="355" x="555" y="260">
+        </rect>
+        <rect fill="#235caa" height="15" id="waitbar" rx="7" stroke="none" width="177.5" x="555" y="260">
+        </rect>
+        <text class="mut" font-size="12" text-anchor="start" x="555" y="300">0°</text>
+        <text class="mut" font-size="12" text-anchor="end" x="910" y="300">360°</text>
+        <text class="mut" font-size="14" text-anchor="start" x="555" y="350">不计寻道、控制器与数据传输。</text>
+        <text class="mut" font-size="14" text-anchor="start" x="555" y="374">角度是沿旋转方向到达磁头的剩余量。</text>
+        </svg><figcaption>原生 SVG + JavaScript · 只模拟旋转等待，不是完整 I/O 延迟</figcaption></figure><div class="controls"><div><label for="rpm">转速 <output id="rpm-label">7200 RPM</output></label><input id="rpm" max="12000" min="3600" step="600" type="range" value="7200"/></div><div><label for="angle">剩余角度 <output id="angle-label">180°</output></label><input id="angle" max="360" min="0" step="5" type="range" value="180"/></div></div><div class="stats"><div class="panel"><div class="small">旋转一圈</div><output id="period">8.33 ms</output></div><div class="panel blue"><div class="small">当前旋转延迟</div><output id="delay">4.17 ms</output></div><div class="panel"><div class="small">均匀随机相位的平均延迟</div><output id="avg">4.17 ms</output></div></div>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-sketch | 白板式标注 / Annotated sketch -->
+  <section class="specimen visual-specimen" id="visual-sketch">
+    <div class="spec-head"><span class="spec-no">12</span><span class="spec-name">白板式标注 / Annotated sketch</span><span class="spec-note">轨迹 · 圈画 · 局部强调</span></div>
+    <div class="spec-body">
+      <p class="lead">为什么随机读往往比顺序读慢？用圈画、轨迹和批注突出访问位置与寻道、旋转等待的关系，而不是人为抖动所有线条。</p>
+      <figure aria-label="放大查看图示" class="visual-figure" data-zoom="" role="button" tabindex="0"><svg class="gallery-hdd" aria-label="白板式顺序读取和随机读取示意" role="img" viewBox="0 0 960 338" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#fffdfa" height="326" rx="10" stroke="#ebe5d9" width="952" x="4" y="4">
+        </rect>
+        <text class="label" font-size="19" text-anchor="start" x="32" y="35">白板推演：为什么随机读往往比顺序读慢？</text>
+        <path d="M113 175 C109 110 166 63 230 66 C292 64 347 111 346 177 C349 246 292 286 230 286 C165 289 114 239 113 175Z" fill="#f8fafc" stroke="#6d7c8f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <circle cx="230" cy="176" fill="none" r="42" stroke="#b4c1cf" stroke-dasharray="5 2" stroke-width="1.4">
+        </circle>
+        <circle cx="230" cy="176" fill="none" r="72" stroke="#b4c1cf" stroke-dasharray="5 2" stroke-width="1.4">
+        </circle>
+        <circle cx="230" cy="176" fill="none" r="96" stroke="#b4c1cf" stroke-dasharray="5 2" stroke-width="1.4">
+        </circle>
+        <circle cx="230" cy="176" fill="#dce3eb" r="10" stroke="#8494a8">
+        </circle>
+        <path d="M568 175 C564 110 621 63 685 66 C747 64 802 111 801 177 C804 246 747 286 685 286 C620 289 569 239 568 175Z" fill="#f8fafc" stroke="#6d7c8f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <circle cx="685" cy="176" fill="none" r="42" stroke="#b4c1cf" stroke-dasharray="5 2" stroke-width="1.4">
+        </circle>
+        <circle cx="685" cy="176" fill="none" r="72" stroke="#b4c1cf" stroke-dasharray="5 2" stroke-width="1.4">
+        </circle>
+        <circle cx="685" cy="176" fill="none" r="96" stroke="#b4c1cf" stroke-dasharray="5 2" stroke-width="1.4">
+        </circle>
+        <circle cx="685" cy="176" fill="#dce3eb" r="10" stroke="#8494a8">
+        </circle>
+        <path d="M230 104 A72 72 0 0 1 302 176" fill="none" stroke="#167764" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+        </path>
+        <circle cx="230.0" cy="104.0" fill="#fff" r="5" stroke="#167764">
+        </circle>
+        <circle cx="254.62545031944816" cy="108.3421313034146" fill="#fff" r="5" stroke="#167764">
+        </circle>
+        <circle cx="276.28070789743083" cy="120.84480009543358" fill="#fff" r="5" stroke="#167764">
+        </circle>
+        <circle cx="292.3538290724796" cy="140.0" fill="#fff" r="5" stroke="#167764">
+        </circle>
+        <circle cx="300.90615821687896" cy="163.497331207981" fill="#fff" r="5" stroke="#167764">
+        </circle>
+        <path d="M323 111 Q384 74 407 88" fill="none" stroke="#167764" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <text class="green-text label" font-size="16" text-anchor="end" x="406" y="69">连续扇区</text>
+        <text class="green-text label" font-size="17" text-anchor="middle" x="230" y="314">顺序读取</text>
+        <circle cx="685" cy="80" fill="#fff2df" r="13" stroke="#aa5a16" stroke-width="2">
+        </circle>
+        <text class="orange-text" font-size="14" font-weight="700" text-anchor="middle" x="685" y="85">1</text>
+        <circle cx="745" cy="215" fill="#fff2df" r="13" stroke="#aa5a16" stroke-width="2">
+        </circle>
+        <text class="orange-text" font-size="14" font-weight="700" text-anchor="middle" x="745" y="220">2</text>
+        <circle cx="646" cy="159" fill="#fff2df" r="13" stroke="#aa5a16" stroke-width="2">
+        </circle>
+        <text class="orange-text" font-size="14" font-weight="700" text-anchor="middle" x="646" y="164">3</text>
+        <circle cx="599" cy="220" fill="#fff2df" r="13" stroke="#aa5a16" stroke-width="2">
+        </circle>
+        <text class="orange-text" font-size="14" font-weight="700" text-anchor="middle" x="599" y="225">4</text>
+        <path d="M699 88 Q758 112 750 199 M734 209 Q682 186 656 163 M633 168 Q600 183 599 206" fill="none" stroke="#aa5a16" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <path d="M751 155 Q831 112 881 121" fill="none" stroke="#aa5a16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        </path>
+        <text class="orange-text label" font-size="16" text-anchor="end" x="880" y="102">反复寻道、等待</text>
+        <text class="orange-text label" font-size="17" text-anchor="middle" x="685" y="314">随机读取</text>
+        <path d="M480 58 V306" fill="none" stroke="#c9c0b3" stroke-dasharray="5 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        </path>
+        </svg><figcaption>SVG 模拟白板笔触 · 同色轨迹表示连续位置，不表示实际磁头运动路径</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-mixed | 搜索图片与混合媒介 / Retrieved visuals -->
+  <section class="specimen visual-specimen" id="visual-mixed">
+    <div class="spec-head"><span class="spec-no">13</span><span class="spec-name">搜索图片与混合媒介 / Retrieved visuals</span><span class="spec-note">真实照片 · 独立观察导图</span></div>
+    <div class="spec-body">
+      <p class="lead">照片提供真实物理外观，矢量图用编号与引线提示观察位置。下方导图不是对照片的精确描摹或像素标注。</p>
+      <figure class="visual-photo">
+  <img id="gallery-drive-photo" src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Open_hard-drive.jpg" alt="拆除上盖的 IDE 硬盘，露出圆形盘片和磁头摆臂" loading="lazy" width="2428" height="2116">
+  <p class="small" id="gallery-photo-fallback" hidden>外部照片未能加载；可打开下方来源链接查看原图。独立结构导图仍可阅读。</p>
+  <figcaption class="small">拆盖硬盘实物照片 · <a href="https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg">Wikimedia Commons / Zzubnik（公有领域）</a></figcaption>
+</figure><figure aria-label="放大查看图示" class="visual-figure" data-zoom="" role="button" tabindex="0"><svg class="gallery-hdd" aria-label="识别照片中的磁盘、主轴、磁头和摆臂的独立观察导图" role="img" viewBox="0 0 960 348" xmlns="http://www.w3.org/2000/svg">
+        <text class="label" font-size="18" text-anchor="start" x="32" y="35">观察真实照片时，先找三个部件</text>
+        <rect fill="#edf2f7" height="250" rx="14" stroke="#9db0c4" width="390" x="290" y="55">
+        </rect>
+        <circle cx="450" cy="178" fill="#d9e3ef" r="113" stroke="#93a9c1">
+        </circle>
+        <circle cx="450" cy="178" fill="none" r="95" stroke="#bacadb">
+        </circle>
+        <circle cx="450" cy="178" fill="none" r="70" stroke="#bacadb">
+        </circle>
+        <circle cx="450" cy="178" fill="none" r="45" stroke="#bacadb">
+        </circle>
+        <circle cx="450" cy="178" fill="#f7f8fa" r="24" stroke="#93a9c1">
+        </circle>
+        <circle cx="450" cy="178" fill="#a8bbd0" r="10" stroke="#93a9c1">
+        </circle>
+        <path d="M625 250 L524 152 L513 160 L610 271 Z" fill="#cde5d9" stroke="#7ba897" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        </path>
+        <circle cx="620" cy="260" fill="#e6f5ef" r="23" stroke="#7ba897">
+        </circle>
+        <circle cx="620" cy="260" fill="#9ebead" r="9" stroke="#7ba897">
+        </circle>
+        <circle cx="514" cy="155" fill="#aa5a16" r="5" stroke="none">
+        </circle>
+        <path d="M390 115 H215 V85" fill="none" stroke="#235caa" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <circle cx="390" cy="115" fill="#235caa" r="11" stroke="#fff" stroke-width="2">
+        </circle>
+        <text class="white-text" font-size="12" text-anchor="middle" x="390" y="119">1</text>
+        <text class="label" font-size="16" text-anchor="start" x="30" y="80">磁性盘片</text>
+        <text class="mut" font-size="13" text-anchor="start" x="30" y="101">圆形、占据主要面积</text>
+        <path d="M450 178 H238 V236" fill="none" stroke="#235caa" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <circle cx="450" cy="178" fill="#235caa" r="11" stroke="#fff" stroke-width="2">
+        </circle>
+        <text class="white-text" font-size="12" text-anchor="middle" x="450" y="182">2</text>
+        <text class="label" font-size="16" text-anchor="start" x="30" y="230">主轴</text>
+        <text class="mut" font-size="13" text-anchor="start" x="30" y="251">盘片中央的轮毂</text>
+        <path d="M520 158 H760 V125" fill="none" stroke="#235caa" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+        </path>
+        <circle cx="520" cy="158" fill="#235caa" r="11" stroke="#fff" stroke-width="2">
+        </circle>
+        <text class="white-text" font-size="12" text-anchor="middle" x="520" y="162">3</text>
+        <text class="label" font-size="16" text-anchor="start" x="775" y="122">磁头与摆臂</text>
+        <text class="mut" font-size="13" text-anchor="start" x="775" y="143">细长的机械臂</text>
+        <text class="mut" font-size="13" text-anchor="middle" x="480" y="330">独立的观察导图（不是照片的描摹或像素标注）</text>
+        </svg><figcaption>独立观察导图 · 大图在上，标注在旁；非原照片上的精确标注</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-interactive | 可操作知识模型 / Interactive model -->
+  <section class="specimen visual-specimen" id="visual-interactive">
+    <div class="spec-head"><span class="spec-no">14</span><span class="spec-name">可操作知识模型 / Interactive model</span><span class="spec-note">状态变化 · 命中与替换</span></div>
+    <div class="spec-body">
+      <p class="lead">点击任意地址，观察单行 Cache 的填充、命中与替换。先访问 0x0A，再访问 0x0B，再访问 0x02；模型仅模拟读取和未命中分配。</p>
+      <div class="simgrid"><div><strong>主存 · 16 Bytes</strong><p class="small">点击任一地址，执行一次读取。</p><div class="mem-grid" id="visual-cache-memory"></div><div class="legend"><span><i class="dot" style="background:#235caa"></i>请求字节</span><span><i class="dot" style="background:#eaf2ff;border:1px solid #aac9f5"></i>所在块</span></div></div><div><div class="simstat"><strong>Cache · 1 行</strong><span aria-live="polite" class="simstatus idle" id="visual-cache-status">尚未访问</span></div><div class="cache-grid" id="visual-cache-cache"></div><div aria-live="polite" class="simnote" id="visual-cache-simnote">先点击 0x0A，再点击 0x0B，观察第二次读取是否命中。</div><div class="buttons"><button id="visual-cache-reset" type="button">清空 Cache</button></div></div></div>
     </div>
   </section>
 </main>
@@ -183,5 +734,13 @@
 })();
 </script>
 
+<script>
+// SPECIMEN: visual-scientific
+(()=>{const $=id=>document.getElementById(id); const rpm=$('rpm'), angle=$('angle');function calc(){const r=+rpm.value,a=+angle.value,t=60000/r;$('rpm-label').textContent=r+' RPM';$('angle-label').textContent=a+'°';$('period').textContent=t.toFixed(2)+' ms';$('delay').textContent=(t*a/360).toFixed(2)+' ms';$('avg').textContent=(t/2).toFixed(2)+' ms';$('waitbar').setAttribute('width',355*a/360);$('sweep-group').setAttribute('transform',`rotate(${-a-15} 260 215)`);}rpm.addEventListener('input',calc);angle.addEventListener('input',calc);calc();})();
+// SPECIMEN: visual-interactive
+(()=>{const memory=document.querySelector('#visual-cache-memory'),cache=document.querySelector('#visual-cache-cache'),status=document.querySelector('#visual-cache-status'),note=document.querySelector('#visual-cache-simnote');let line=null,selected=null;const hex=n=>'0x'+n.toString(16).toUpperCase().padStart(2,'0');for(let i=0;i<16;i++){let b=document.createElement('button');b.type='button';b.textContent=hex(i);b.addEventListener('click',()=>access(i));memory.append(b)}function draw(){[...memory.children].forEach((b,i)=>{b.classList.toggle('inblock',line!==null&&i>=line&&i<line+4);b.classList.toggle('chosen',i===selected);b.setAttribute('aria-pressed',String(i===selected))});cache.replaceChildren();for(let k=0;k<4;k++){let cell=document.createElement('div');cell.className='cache-cell'+(line===null?' empty':line+k===selected?' chosen':'');cell.textContent=line===null?'—':hex(line+k);cache.append(cell)}}function access(i){let next=Math.floor(i/4)*4,hit=line===next,old=line;line=next;selected=i;status.textContent=hit?'HIT · 命中':'MISS · 未命中';status.className='simstatus'+(hit?' hit':'');note.textContent=hit?hex(i)+' 已经在 '+hex(line)+'–'+hex(line+3)+' 这一行中，无需再次填充。': '读取 '+hex(i)+'：'+(old===null?'填入':'替换为')+'整个 '+hex(line)+'–'+hex(line+3)+' 块。';draw()}document.querySelector('#visual-cache-reset').addEventListener('click',()=>{line=null;selected=null;status.textContent='尚未访问';status.className='simstatus idle';note.textContent='Cache 已清空。点击任意地址重新开始。';draw()});draw();})();
+// SPECIMEN: visual-mixed
+(()=>{const img=document.getElementById('gallery-drive-photo'),fallback=document.getElementById('gallery-photo-fallback');function failed(){img.hidden=true;fallback.hidden=false;}img.addEventListener('error',failed);if(img.complete&&!img.naturalWidth)failed();})();
+</script>
 </body>
 </html>
