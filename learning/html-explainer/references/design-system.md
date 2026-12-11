@@ -47,7 +47,7 @@ The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0
 | Important distinction | `.callout` / `.callout.warn` | Accent surface for emphasized text |
 | Numbered sequence | `.steps > .item > div` | Numbered sequence with CSS counters |
 | Data comparison | `.scroll > table` | Horizontal overflow if needed |
-| Code panel | `.code-wrap` + `.code-head` + `pre` | Labeled editor panel: filename, copy, token colors |
+| Code panel | `.code-wrap` + `.code-head` + `pre` | Labeled editor panel: filename, copy, automatic token colors |
 | Inline code | `code`, `tt` | `#f9f2f4` fill, `#c7254e` text, 3px radius, no border, nowrap; resets inside `pre` |
 | Code copy | `.code-wrap` + `.copy-code` | Auto-injected copy button, file:// fallback |
 | Image / diagram zoom | `main img`, `[data-zoom]` | Click to open an in-page preview; lightbox shell is auto-created if absent |
@@ -69,6 +69,8 @@ While the nav overflows, two borderless chevron buttons sit outside the reading 
 The copy button and auto-created lightbox follow the document language: Chinese labels for `lang="zh"`, English otherwise. For a third language, override them on `<html>` with `data-ui-copy`, `data-ui-copied`, `data-ui-copy-failed`, `data-ui-copy-aria`, `data-ui-preview`, `data-ui-close`, `data-ui-nav-prev`, and `data-ui-nav-next`. Copy failures show the failure label for 1.4 seconds instead of reporting success.
 
 Code panels use header `#eef3f9`, body `#f7f9fc`, border `#dce3eb`, and restrained token colors: keyword `#235caa`, string `#167764`, number `#aa5a16`, comment `#7b8a99`, function `#6d4a9c`. The header carries the filename/language label, the copy button, and three iOS system-color dots (`#ff3b30`, `#ffcc00`, `#34c759`); do not fall back to a bare dark `pre` rectangle. Inline `code`/`tt` use the pink `#f9f2f4` chip with `#c7254e` text and no border; inside `pre` the chip fill, text color, padding, and nowrap reset.
+
+Tokens are produced automatically from `data-lang` or the extension in `data-label` for c/cpp, js/ts, python, shell, go, rust, java, and json. A block whose language is unrecognized, or that already carries hand-written `tok-*` spans, is left exactly as authored; the tokenizer is a visual aid, not a parser, so template and metaprogramming edge cases may be approximated.
 
 ## Diagram conventions
 

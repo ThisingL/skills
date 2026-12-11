@@ -173,9 +173,74 @@
       updateNavDock();
     }
 
+    // Tokenize fenced code by language so panels keep the canonical token colors.
+    var CODE_LANGUAGES = {
+      c: 'c', h: 'c', cc: 'c', cpp: 'c', cxx: 'c', hpp: 'c', hh: 'c',
+      js: 'js', jsx: 'js', mjs: 'js', cjs: 'js', ts: 'js', tsx: 'js',
+      py: 'py', sh: 'sh', bash: 'sh', zsh: 'sh',
+      go: 'go', rs: 'rs', java: 'java', json: 'json'
+    };
+    var CODE_KEYWORDS = {
+      c: 'auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while',
+      js: 'const let var function return if else for while do switch case break continue new class extends super this typeof instanceof in of delete void null undefined true false async await yield try catch finally throw import export default',
+      py: 'def class return if elif else for while in not and or is None True False import from as with try except finally raise yield lambda pass break continue assert global nonlocal del async await self',
+      sh: 'if then else elif fi for while do done case esac function return export local echo cd exit set unset source sudo',
+      go: 'break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var nil true false',
+      rs: 'as break const continue crate else enum extern false fn for if impl in let loop match mod move mut pub ref return self static struct super trait true type unsafe use where while async await dyn',
+      java: 'abstract boolean break byte case catch char class const continue default do double else enum extends final finally float for if implements import instanceof int interface long native new package private protected public return short static super switch synchronized this throw throws transient try void volatile while true false null',
+      json: 'true false null'
+    };
+
+    function escapeCode(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightCode(source, lang) {
+      var kw = (CODE_KEYWORDS[lang] || '').trim().split(/\s+/).filter(Boolean).join('|');
+      var kwGroup = kw ? '(\\b(?:' + kw + ')\\b)' : '(x^)';
+      var str = '"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'|`(?:\\\\.|[^`\\\\])*`';
+      if (lang === 'py') str = '"""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\'|' + str;
+      var hash = lang === 'py' || lang === 'sh';
+      var re = hash
+        ? new RegExp('(#[^\\n]*)|(' + str + ')|(\\b\\d[\\w.]*\\b)|' + kwGroup + '|([A-Za-z_$][\\w$]*)(?=\\s*\\()', 'g')
+        : new RegExp('(\\/\\*[\\s\\S]*?\\*\\/)|(\\/\\/[^\\n]*)|(' + str + ')|(\\b\\d[\\w.]*\\b)|' + kwGroup + '|([A-Za-z_$][\\w$]*)(?=\\s*\\()', 'g');
+
+      var out = '';
+      var last = 0;
+      var m;
+      while ((m = re.exec(source))) {
+        out += escapeCode(source.slice(last, m.index));
+        var cls = hash
+          ? (m[1] ? 'tok-c' : m[2] ? 'tok-s' : m[3] ? 'tok-n' : m[4] ? 'tok-k' : 'tok-f')
+          : ((m[1] || m[2]) ? 'tok-c' : m[3] ? 'tok-s' : m[4] ? 'tok-n' : m[5] ? 'tok-k' : 'tok-f');
+        out += '<span class="' + cls + '">' + escapeCode(m[0]) + '</span>';
+        last = re.lastIndex;
+      }
+      return out + escapeCode(source.slice(last));
+    }
+
+    function codeLanguage(pre) {
+      var explicit = (pre.getAttribute('data-lang') || '').toLowerCase();
+      if (explicit) return CODE_LANGUAGES[explicit] || '';
+      var label = pre.getAttribute('data-label') || '';
+      var match = /\.([a-z0-9]+)(?=[\s·,)]|$)/i.exec(label);
+      if (!match) {
+        var codeTag = pre.querySelector('code');
+        var cls = /\blanguage-([a-z0-9]+)/i.exec(codeTag ? codeTag.className : '');
+        if (!cls) return '';
+        match = ['', cls[1]];
+      }
+      return CODE_LANGUAGES[match[1].toLowerCase()] || '';
+    }
+
     // Auto-wrap code blocks in a labeled panel and inject a copy button.
     document.querySelectorAll('pre').forEach(function (pre) {
       if (pre.closest('.code-wrap')) return;
+      var codeEl = pre.querySelector('code');
+      var lang = codeLanguage(pre);
+      if (lang && codeEl && !codeEl.querySelector('.tok-k,.tok-s,.tok-n,.tok-c,.tok-f')) {
+        codeEl.innerHTML = highlightCode(codeEl.textContent, lang);
+      }
       var wrap = document.createElement('div');
       wrap.className = 'code-wrap';
       var head = document.createElement('div');
