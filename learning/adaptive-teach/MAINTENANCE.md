@@ -247,8 +247,8 @@ v1.9.2 补丁把正文字体栈改为 `"Kalam", "LXGW WenKai GB Screen"`：拉�
 
 静态文件一致性不证明模型已经读取视觉规范或形成优秀的教学图示。行为回归应同时观察实际依赖加载、视觉表达质量、课堂发布边界和多轮增量更新。
 
-本版保留了五份公共视觉资产副本和旧来源记录 `assets/ORIGIN.md` 作为待清理内容：它们已不再是 canonical 来源，文档与注入脚本也都不再读取这些旧副本。只有在真实新会话、正式课堂创建和已有课堂增量更新验证通过后才移除；当前先保留作兼容回退。保留 `assets/classroom.css` 与 `scripts/embed_assets.py`。注入脚本现在必须通过 `--foundation-dir` 指向已定位并核对的 html-explainer 目录；沿用原有标记和嵌入块标识。
+v1.11.1 补丁完成清理：五份公共视觉资产副本与仅记录其来源的 `assets/ORIGIN.md` 已移除，`references/` 目录不再存在。删除前已确认五份文件与对应的 html-explainer canonical 文件逐字节一致，无独有功能差异；原文件可通过 Git 提交 `f33e5b9` 恢复。保留 `assets/classroom.css` 与 `scripts/embed_assets.py`。注入脚本通过必需的 `--foundation-dir` 指向已定位并核对的 html-explainer 目录，沿用原有标记和嵌入块标识。
 
-以上行为回归尚未在真实新会话和多轮课堂中执行。
+真实行为冒烟（2026-12-16）：在精简后的 DSH 运行时分别开启独立子会话。只显式调用 eli5 时，会话实际读取 eli5、html-explainer/SKILL.md、设计参考与 canonical 资产，交付「为什么 TCP 需要拥塞控制」的一次性 HTML；页面完整内嵌 style.css 和 interactions.js，且旧副本已不存在。adaptive-teach 围绕 Linux 写时复制的 fork 创建 classroom.html 与 plan.md，实际读取共享底座及课堂规范/资产；收到学习者关于子进程先写的回答后，原页面新增反馈和复用解释，保留原锚点并更新 plan.md，第二轮仍完整内嵌原资产。两页也分别经无头 Chrome 在 1440×900 渲染并正常出图；外部 Plan、历史旧版课堂、缺失依赖，以及全部交互断言，尚未在本轮独立复跑。
 
 历史维护记录中关于随包副本或本地同步的陈述仅描述当时版本；从 v1.11 起以共享 HTML 表达底座规则为准。
