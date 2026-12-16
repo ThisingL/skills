@@ -2,7 +2,7 @@
 name: eli5
 description: "Explain unfamiliar or complex topics in an intuitive, accessible, and technically accurate way through visual explanations. Use when the user invokes ELI5 or wants an approachable introduction to a topic. Do not activate for ordinary explanation, summary, or teaching requests; when uncertain, do not activate this skill."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # ELI5
@@ -10,6 +10,20 @@ metadata:
 Help an intelligent beginner build an intuitive and accurate mental model of an unfamiliar topic.
 
 Treat the reader as someone who lacks domain knowledge, not intellectual ability. Reconstruct the missing conceptual framework rather than replacing technical vocabulary with childish language.
+
+## Required HTML Foundation
+
+`html-explainer` is the required visual and HTML foundation for this skill.
+
+Before generating the HTML document, locate and read the actual `html-explainer/SKILL.md`. Follow its visual expression, design system, canonical asset, HTML implementation, and delivery guidelines.
+
+Do not merely mention or imitate the foundation. Actually obtain and use the required guidance and assets.
+
+This skill owns the explanation's scope, narrative, depth, and completion. The HTML foundation supplies visual expression and implementation, not an additional teaching or content-generation workflow.
+
+Use expressive visual models when they help establish the initial mental model. Keep the explanation focused and do not expand it into a comprehensive lesson merely to showcase visual components.
+
+If the required foundation cannot be located or accessed, disclose the limitation. Do not silently substitute an invented visual system or claim that the required foundation was used.
 
 ## Principles
 
@@ -21,4 +35,6 @@ Treat the reader as someone who lacks domain knowledge, not intellectual ability
 
 ## Delivery
 
-Use the `html-explainer` skill to generate the HTML explanation, following its instructions for visual presentation and artifact delivery.
+Deliver a standalone introductory HTML explanation using the required HTML foundation. Embed its canonical assets in the final document and keep the explanation focused on the minimum conceptual framework needed for a useful initial understanding.
+
+The task is complete once the requested explanation has been delivered.

@@ -1,21 +1,39 @@
 ---
 name: html-explainer
-description: "Generate visually expressive standalone explanatory and educational HTML documents using the visual design language of the Crazy OS guide. Use when a user requests an HTML explanation, visual walkthrough, interactive learning document, or educational HTML artifact in this style. Also use for Chinese requests like 「做个 HTML 讲解 / 网页讲解 / 图解 / 可视化教程 / walkthrough」. Combines coherent typography, layout, expressive illustrations, retrieved visuals, and interactive representations without prescribing content, narrative, teaching methodology, or document structure. Desktop Chrome only; no mobile breakpoints and no mobile overflow checks."
+description: "Shared visual expression and HTML implementation skill for explanatory and educational documents. Use when creating or updating HTML explanations, visual walkthroughs, interactive learning artifacts, or classrooms, either directly or as the HTML foundation of another skill. Provides a consistent visual design language, expressive diagrams, visual composition, reusable CSS/JavaScript assets, and HTML delivery guidelines without prescribing explanation depth, teaching methodology, content scope, or publication lifecycle. Desktop Chrome only."
 metadata:
-  version: "1.3.2"
+  version: "1.4.0"
 ---
 
 # HTML Explainer
 
-Create visually expressive HTML explanations with the calm, light, modern technical-document aesthetic of the original Crazy OS guide. Combine readable typography, coherent composition, meaningful illustrations, and interactions where they improve the explanation. This skill governs visual presentation, not the substance, narrative, or teaching methodology of the explanation.
+Create clear, expressive, and visually coherent HTML documents using the visual design language of the Crazy OS guide.
+
+This skill is both a standalone HTML explanation skill and a shared visual foundation for other skills.
+
+It governs how knowledge is visually expressed and implemented in HTML: visual hierarchy, composition, diagrams, illustrations, interactions, reusable components, and design assets.
+
+It does not prescribe what knowledge must be covered, how deeply it should be explained, how teaching should proceed, or when content should be published.
 
 **Language:** use the user's requested language throughout the generated document, including headings, body text, captions, diagram labels, controls, and page metadata. Preserve technical terminology, original quotations, code identifiers, commands, API names, and file paths where appropriate. Do not accidentally inherit placeholder UI text from the component gallery. Built-in copy and zoom chrome follows `<html lang>` for Chinese and English; for other languages, override its labels with the `data-ui-*` attributes documented in `references/design-system.md`.
+
+## Usage and ownership
+
+This skill can be used directly or as a shared foundation.
+
+When used directly, determine the content, explanation scope, narrative, and deliverable according to the user's request, then create the requested HTML artifact.
+
+When used by another skill, follow that skill's content scope, explanation strategy, publication boundaries, output paths, and document lifecycle. Apply this skill's visual expression and HTML implementation guidelines within those boundaries.
+
+Do not expand the requested content, turn a partial update into a complete document, introduce a teaching dialogue, or take over the calling skill's workflow merely because this foundation has been loaded.
+
+Creating a new HTML document and incrementally updating an existing HTML document are both supported.
 
 ## Scope and creative freedom
 
 This skill defines a visual design language, not a teaching methodology, document template, or component whitelist.
 
-- Freely determine the content, narrative, teaching approach, explanation depth, wording, section structure, and examples according to the user's request.
+- Determine the content, narrative, explanation depth, and examples according to the user's request when using this skill directly. When another skill supplies these decisions, preserve its intended scope and constraints while retaining creative freedom over visual expression and composition.
 - Choose, combine, modify, or invent visual components and interaction patterns as needed while preserving the established design language.
 - Treat the component gallery as a visual vocabulary containing reusable UI components and expressive visual examples. Borrow techniques and implementation ideas rather than copying complete compositions. No demonstrated component, visual form, layout, or section is mandatory.
 - Use components selectively. Do not introduce cards, callouts, diagrams, animations, or interactive elements merely to showcase the available component library; plain prose should carry the explanation when it is enough.
@@ -37,6 +55,10 @@ Use the visual examples in `references/components.html` and the ideas in `refere
 
 Preserve factual and structural accuracy. Visual richness should emerge naturally from the content, not from a quota or a desire to showcase techniques. Plain prose remains equally valid when it is the clearest form of explanation.
 
+Make the structure of knowledge visible. When objects, spatial relationships, data representations, state transitions, control flow, quantitative relationships, or abstract mechanisms are difficult to understand through prose alone, choose a visual representation that directly expresses the underlying relationship.
+
+A diagram is not merely text arranged in boxes. Give important figures enough space, make their objects and relationships recognizable, and connect them clearly to the surrounding explanation. Interactive demonstrations should change meaningful variables, conditions, or states and reveal their consequences.
+
 ## Layout coherence
 
 Keep content alignment, spacing, reading width, and visual hierarchy coherent across the document. Carded and open sections may coexist when the difference is intentional and their content baseline stays stable. Do not remove section padding merely to make an open layout; use `.section-open` to drop the visible surface while preserving alignment.
@@ -51,12 +73,63 @@ Choose relevant, accurate, and usable visuals from any suitable source. Respect 
 
 ## Workflow
 
-1. Read `assets/style.css` and `assets/interactions.js` as the canonical implementation. Consult `references/design-system.md` for detailed visual guidance. For substantive explanations with visual opportunities, inspect relevant visual specimens in Part II of `references/components.html` and consult `references/visual-inspiration.md` before settling on visual representations. The specimen index at the top of the gallery helps locate relevant examples without reading unrelated markup.
-2. Develop the content and structure according to the user request, without imposing a teaching framework. Identify important concepts and relationships that would benefit from visual representation. Explore suitable visual forms, illustration techniques, and existing visual resources rather than automatically mapping the content onto standard UI components.
-3. Compose the document using the canonical visual baseline. Draw, retrieve, generate, or combine visuals when useful. Add narrowly scoped styles and behaviors for content-specific representations. Give figures sufficient space and integrate them coherently with prose, code, and interactions.
-4. Save a complete `.html` file at the requested path or an available artifact directory. Embed `style.css` and `interactions.js` directly. Keep the core document usable offline without a build step, CDN, framework, or remote font; external images and links are allowed under **External visual resources**. `interactions.js` creates the progress bar and the lightbox shell automatically when they are omitted.
-5. Review both visual expression and implementation. Look for important concepts that remain unnecessarily text-heavy or rely on generic cards and boxes when a more specific illustration, existing visual, or interactive representation would make them substantially clearer. Improve such opportunities before delivery without introducing unnecessary visuals.
-6. Check visual consistency, **desktop Chrome 1440×900 (minimum 1280 wide)**, readability, accessibility, valid internal links, and any implemented interactions. **Do not test mobile widths; this design intentionally has no mobile breakpoints.** Check factual claims and source references when relevant. If a browser is available, inspect the page and test its controls; otherwise perform a static check and disclose meaningful limitations. Deliver the actual HTML file or link.
+### 1. Establish the rendering context
+
+Determine the intended content scope, audience, output location, and whether the task creates a new document or updates an existing one.
+
+When used as a shared foundation, accept these decisions from the calling skill or current task context. Do not restart content planning or impose a separate document-generation workflow.
+
+### 2. Load the canonical foundation
+
+Before creating a new HTML document, or designing substantial new visual content, locate and read the actual design guidance and relevant canonical assets.
+
+- `assets/style.css` is the canonical visual implementation.
+- `assets/interactions.js` is the canonical shared interaction implementation.
+- `references/design-system.md` defines the visual language and implementation conventions.
+- `references/components.html` provides component examples and visual specimens.
+- `references/visual-inspiration.md` provides additional visual approaches and inspiration.
+
+Read the design guidance before making important visual decisions. Consult the relevant component examples and visual inspiration when designing diagrams, compositions, simulations, or interactive elements.
+
+A skill name, description, remembered style, or partial preview is not a substitute for the actual required guidance and assets.
+
+Use file-reading and file-manipulation tools to obtain complete canonical assets for embedding. Do not reconstruct them from memory, manually approximate them, or mistake a truncated tool preview for the complete file.
+
+### 3. Design the visual expression
+
+Choose the clearest representation of the intended knowledge while preserving the canonical visual language.
+
+Use prose, diagrams, illustrations, code, formulas, comparisons, annotations, animations, or interactive demonstrations according to their actual explanatory value.
+
+The caller's teaching and narrative decisions remain intact. Do not add unrelated content or reveal answers that have intentionally been withheld.
+
+### 4. Create or update the HTML
+
+For a new document, embed the complete canonical CSS and JavaScript assets into the final HTML.
+
+Use narrowly scoped additional styles and scripts for document-specific diagrams, layouts, simulations, and interactive behavior. Do not duplicate shared navigation, code-copy, image-preview, or reading-progress implementations.
+
+For an existing document, inspect its relevant content, embedded assets, component conventions, and existing interactions before editing.
+
+Preserve compatible embedded assets, stable identifiers, existing links, and working interactions. Update the affected content and local behavior rather than regenerating the entire document.
+
+Do not automatically replace an existing document's embedded design system merely because a newer foundation is installed. Migrate the visual baseline only when explicitly requested or necessary for the current task, after checking compatibility.
+
+Keep the core document usable locally without a build step, CDN, framework, remote font, or installed Skill directory. External images, source references, and deliberately linked local resources remain allowed under the existing resource policy.
+
+### 5. Verify and deliver
+
+For newly created documents, verify that the intended canonical assets were completely embedded, shared behavior is not loaded more than once, and the resulting HTML contains the actual requested content.
+
+For substantial layout changes or interactive additions, inspect readability, alignment, figure legibility, internal links, resource references, and implemented behavior.
+
+When a browser is available, check desktop Chrome at 1440×900, with a minimum supported width of 1280px. Do not introduce mobile breakpoints or mobile-specific testing.
+
+For incremental text-only changes, verify the affected content and links without unnecessarily repeating the entire visual and interaction test suite.
+
+If a required tool, asset, or browser is unavailable, disclose the actual limitation. Do not claim that assets were loaded, embedded, or tested without evidence.
+
+Return the actual HTML path or follow the calling skill's existing delivery convention.
 
 ## Visual design (strict defaults)
 

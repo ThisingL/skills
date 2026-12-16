@@ -115,7 +115,7 @@
 
 实际 R1 课堂反馈：用户上传的 v1.3 `classroom.html` 自创了米色背景、衬线标题、青绿与黄铜强调色和 800px 单列布局；GRPO 部分主要是公式和固定表格，正文提及训练曲线却未呈现原图。用户认为审美没有达到此前 html-explainer 的效果。该案例显示视觉系统需要由真实资产约束，HTML 的表现力也需要根据知识关系主动使用。它不是要求每一轮都生成实验或插画。R1 继续作为留出材料，正常授课样板不引入它的答案。
 
-本版从用户上传的 html-explainer 文件逐字复制 `assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html`；其来源是 Crazy OS 视觉系统。保留原始色板、排版、代码面板、放大与复制行为，并保持开放 section 与默认卡片的同一内容基线。新增 `assets/classroom.css` 仅提供课堂表单和反馈区域的可选样式；`scripts/embed_assets.py` 是可选的离线内嵌工具，不是运行时依赖。来源指纹见 [assets/ORIGIN.md](assets/ORIGIN.md)。两套 Skill 独立安装，视觉资产更新由维护者有意识地同步，不需要运行时调用其他 Skill。
+本版从用户上传的 html-explainer 文件逐字复制 `assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html`；其来源是 Crazy OS 视觉系统。保留原始色板、排版、代码面板、放大与复制行为，并保持开放 section 与默认卡片的同一内容基线。新增 `assets/classroom.css` 仅提供课堂表单和反馈区域的可选样式；`scripts/embed_assets.py` 是可选的离线内嵌工具，不是运行时依赖。来源指纹见 `assets/ORIGIN.md`。两套 Skill 独立安装，视觉资产更新由维护者有意识地同步，不需要运行时调用其他 Skill。
 
 不改变 v1.3 的课堂优先、认知校准、教法、节奏与分工、真实反馈和续课机制。样式与公共行为通过资产稳定实现，不为每一种失败的视觉句式新增 prompt。页面构图与教学活动仍自由。
 
@@ -181,7 +181,7 @@
 
 ## v1.7：同步默认标题样式
 
-视觉资产与 html-explainer 的上游调整同步：Hero 改为与页面同底的浅色表面，H1 使用 48px 衬线渐变文字，Hero 配方不再包含 `.tags`（`.tag`、`.tags` 仍作为通用组件保留）；页面目录条在未停靠时不显示底色与分隔线，停靠到顶部后自动出现；目录条横向溢出时，当前章节切换会把对应项滚到中间并保留前后章节，用户手动横向滚动不会在每次滚动中被重置；原生滚动条隐藏，只在对应方向仍有未显示内容时于边缘做 32px 淡出；目录溢出期间两侧各有无边框 Chevron 按钮，点击只平滑横向滚动目录、到端点时禁用并保留占位，无溢出时不出现。`assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html` 与上游逐字一致，指纹见 [assets/ORIGIN.md](assets/ORIGIN.md)。
+视觉资产与 html-explainer 的上游调整同步：Hero 改为与页面同底的浅色表面，H1 使用 48px 衬线渐变文字，Hero 配方不再包含 `.tags`（`.tag`、`.tags` 仍作为通用组件保留）；页面目录条在未停靠时不显示底色与分隔线，停靠到顶部后自动出现；目录条横向溢出时，当前章节切换会把对应项滚到中间并保留前后章节，用户手动横向滚动不会在每次滚动中被重置；原生滚动条隐藏，只在对应方向仍有未显示内容时于边缘做 32px 淡出；目录溢出期间两侧各有无边框 Chevron 按钮，点击只平滑横向滚动目录、到端点时禁用并保留占位，无溢出时不出现。`assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html` 与上游逐字一致，指纹见 `assets/ORIGIN.md`。
 
 本版只调整默认标题与相关说明，课堂发布边界、认知校准、教学原语和工程分工不受影响；沿用 v1.6 的回归场景，不新增协议、脚本或强制模板。
 
@@ -193,22 +193,22 @@ v1.7.1 补丁把正文与标题以外的文字首选字体改为 Kalam：拉丁�
 
 着色只是视觉辅助，正则是近似实现，模板与元编程写法可能被简化；课堂发布边界、教学原语与工程分工不受影响。
 
-v1.8.1 补丁同步 html-explainer 的视觉表达扩展：设计参考新增 Figure composition 与 Retrieved images，课堂允许直接引用外部图片 URL、检索现有优质图解而不必重画，署名从宽、不引入图片审核流程；新增随包参考 [references/visual-inspiration.md](references/visual-inspiration.md)（可选、非必读），复杂图示优先保证可读宽度。
+v1.8.1 补丁同步 html-explainer 的视觉表达扩展：设计参考新增 Figure composition 与 Retrieved images，课堂允许直接引用外部图片 URL、检索现有优质图解而不必重画，署名从宽、不引入图片审核流程；新增随包参考 `references/visual-inspiration.md`（可选、非必读），复杂图示优先保证可读宽度。
 
 ## v1.9：从视觉自由到主动视觉设计
 
 同步 html-explainer 1.3.0。允许创作并不等于模型会主动创作：基础 UI 组件有完整实现，知识图解只有抽象文字描述时，课堂容易沿用方框、卡片与表格。本版把视觉表达当作讲解的一等公民。
 
-- [references/components.html](references/components.html) 从组件画廊扩为视觉词汇画廊：Part I 保留基础 UI，Part II 新增六个带知识内容的图解样张（工程插画、轴测空间、参数化科学模型、白板标注、检索图片与混合媒介、可操作状态模型），页首有样张索引，样张自带局部样式与脚本。
+- `references/components.html` 从组件画廊扩为视觉词汇画廊：Part I 保留基础 UI，Part II 新增六个带知识内容的图解样张（工程插画、轴测空间、参数化科学模型、白板标注、检索图片与混合媒介、可操作状态模型），页首有样张索引，样张自带局部样式与脚本。
 - 课堂运行时先发现值得直接看到的关系、再定媒介；不设图示数量配额，不强制搜索，也不把视觉分类变成执行流程。`classroom.md` 的资产约定、视觉自由章节与发布检查同步加入这条判断。
 - 检索图片明确为「可直接引用 URL、注明简短来源、尊重使用权利、不强制下载、不编造地址或来源」。
-- `assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html`、`references/visual-inspiration.md` 与上游逐字一致，指纹见 [assets/ORIGIN.md](assets/ORIGIN.md)。
+- `assets/style.css`、`assets/interactions.js`、`references/design-system.md`、`references/components.html`、`references/visual-inspiration.md` 与上游逐字一致，指纹见 `assets/ORIGIN.md`。
 
 本版只改视觉表达倾向与参考触达，教学原语、发布边界、认知校准与工程分工不受影响；沿用 v1.8 的回归场景，另需观察「主动视觉设计」是否真的改善课堂图解，而不是让模型为展示技巧而堆图。
 
 v1.9.1 补丁修正画廊 Hero 样张：原来的 `标题可以<br>有两行` 会让模型把「手写 `<br>` 硬换行」当成默认设计特征，现改为一行的真实标题。标题默认按自然排版，能放下一行就保持一行，确实超宽时才自然换行；特殊构图里主动设计多行标题的自由仍然保留，canonical CSS 未改。
 
-v1.9.2 补丁把正文字体栈改为 `"Kalam", "LXGW WenKai GB Screen"`：拉丁字母与数字仍取 Kalam 手写体，中文改取霞鹜文楷 GB 屏幕阅读版的楷体（此前回退到系统 CJK 无衬线）；两者未安装时依次回退到系统无衬线栈，字号与排版不变。`assets/style.css`、`references/design-system.md` 与 html-explainer 1.3.2 逐字一致，指纹见 [assets/ORIGIN.md](assets/ORIGIN.md)。
+v1.9.2 补丁把正文字体栈改为 `"Kalam", "LXGW WenKai GB Screen"`：拉丁字母与数字仍取 Kalam 手写体，中文改取霞鹜文楷 GB 屏幕阅读版的楷体（此前回退到系统 CJK 无衬线）；两者未安装时依次回退到系统无衬线栈，字号与排版不变。`assets/style.css`、`references/design-system.md` 与 html-explainer 1.3.2 逐字一致，指纹见 `assets/ORIGIN.md`。
 
 ## v1.10：强化心智模型构建与教学解释质量
 
@@ -238,3 +238,17 @@ v1.9.2 补丁把正文字体栈改为 `"Kalam", "LXGW WenKai GB Screen"`：拉�
 不以页面长度、图示数量、交互数量或组件复杂度评价教学质量。真实多轮行为和学习效果仍需实际验证。
 
 以上为优先回归场景；本次只完成静态检查，真实课堂行为测试仍待执行。
+
+## v1.11：共享 HTML 表达底座
+
+本次将公共视觉系统的所有权统一至 html-explainer。adaptive-teach 保留完整教学能力和课堂专属扩展，通过显式读取共享 Skill 及实际资产路径完成 HTML 表达。
+
+生成阶段共享公共规范和资产，交付阶段保留可独立运行的 HTML。已有课堂沿用兼容的嵌入资产版本，除非明确执行迁移。
+
+静态文件一致性不证明模型已经读取视觉规范或形成优秀的教学图示。行为回归应同时观察实际依赖加载、视觉表达质量、课堂发布边界和多轮增量更新。
+
+本版保留了五份公共视觉资产副本和旧来源记录 `assets/ORIGIN.md` 作为待清理内容：它们已不再是 canonical 来源，文档与注入脚本也都不再读取这些旧副本。只有在真实新会话、正式课堂创建和已有课堂增量更新验证通过后才移除；当前先保留作兼容回退。保留 `assets/classroom.css` 与 `scripts/embed_assets.py`。注入脚本现在必须通过 `--foundation-dir` 指向已定位并核对的 html-explainer 目录；沿用原有标记和嵌入块标识。
+
+以上行为回归尚未在真实新会话和多轮课堂中执行。
+
+历史维护记录中关于随包副本或本地同步的陈述仅描述当时版本；从 v1.11 起以共享 HTML 表达底座规则为准。

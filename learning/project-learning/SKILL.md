@@ -2,7 +2,7 @@
 name: project-learning
 description: 通过真实项目、经典课程 Lab、开源系统或论文复现进行系统化学习。适用于用户希望快速走完经典实验、逐步理解复杂源码、通过构建与观察系统建立心智模型，或继续已有项目学习时。规划项目认知主线与学习单元，生成可独立启动教学的单元计划，支持与 adaptive-teach 自动或手动交接，并管理工程实践、学习证据与单元完成状态。默认由学习者主导认知与设计，Agent 承担代码实现。仅要求完成工程任务、回答独立知识问题或制作单个 HTML 图解时，不默认启用本 Skill。
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Project Learning
@@ -28,7 +28,7 @@ metadata:
 | --- | --- |
 | `project-learning` | 规划项目认知主线、定义学习单元、生成可交接的学习计划、管理实践边界与项目级学习状态 |
 | `adaptive-teach` | 根据学习计划和实际认知状态自主组织教学、局部校准、引导思考、维护 Living Classroom、学习证据与教学断点 |
-| `html-explainer` | 在需要独立的 HTML 说明、可视化或交互式实验时提供生成能力 |
+| `html-explainer` | 共享的 HTML 视觉表达与实现底座；也可直接用于独立图解、可视化和交互式实验页面。 |
 | Agent 的工程能力 | 阅读源码、配置环境、构建原型、实现功能、运行实验与测试 |
 
 ### 基于学习计划的交接
@@ -51,7 +51,9 @@ metadata:
 
 ### HTML 与工程能力协作
 
-正式教学沿用 adaptive-teach 的 Living Classroom。它能够独立生成所需图示与交互时，无需重复加载 html-explainer。只有独立图解、模拟器页面、源码流程演示等具有独立使用价值的产物，才按需直接使用 html-explainer，并将其链接至当前课堂或计划。
+正式教学沿用 adaptive-teach 的 Living Classroom，由 adaptive-teach 按自身规则加载并使用 html-explainer 共享表达底座。project-learning 不重复组织视觉资产加载，不另造平行课堂，也不干预具体教学构图。
+
+当需要独立图解、模拟器页面、源码流程演示等具有独立使用价值的产物时，可以直接使用 html-explainer，并将产物链接至当前课堂或计划。
 
 教学期间可以根据计划和实际认知反馈开展代码阅读、原型构建、增量实现、运行实验与测试。具体工程活动遵守已约定的实践分工、实现边界和用户授权，不要求每次工程活动都重新调用 project-learning。
 

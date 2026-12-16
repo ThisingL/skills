@@ -7,7 +7,7 @@
 以真实项目为载体，以认知成长为目标。  
 人类主导理解、设计与判断，Agent 承担大部分工程实现。
 
-<sub>V1.2 · PROJECT-DRIVEN · HUMAN-LED COGNITION · AGENT-LED IMPLEMENTATION</sub>
+<sub>V1.3 · PROJECT-DRIVEN · HUMAN-LED COGNITION · AGENT-LED IMPLEMENTATION</sub>
 
 </div>
 
@@ -51,9 +51,10 @@ flowchart TD
     H[Human · 学习者] --> P[project-learning · 课程设计]
     P --> R[Roadmap / Progress / Unit Plan]
     R -->|plan.md 手动或自动交接| A[adaptive-teach]
-    P -->|需要独立可视化| E[html-explainer]
-    P -->|设计明确或需要真实实验| C[Coding Agent]
+    A -->|加载共享 HTML 表达底座| E[html-explainer]
+    P -.->|独立图解 / 交互实验，按需直接使用| E
     A --> L[Living Classroom]
+    P -->|设计明确或需要真实实验| C[Coding Agent]
     E --> V[独立图解 / 交互实验]
     C --> S[教学原型 / 真实项目源码]
     L --> H
@@ -65,9 +66,11 @@ flowchart TD
 | --- | --- | --- |
 | `project-learning` | 课程设计、单元计划、实践边界、验收 | What & When |
 | `adaptive-teach` | 认知校准、自适应教学、引导学习 | How to teach |
-| `html-explainer` | 独立可视化与交互式表达 | How to present |
+| `html-explainer` | 共享的 HTML 视觉表达与实现底座；也可直接用于独立图解、可视化和交互式实验页面。 | How to express |
 
-三个 Skill 保持独立、按需组合。`plan.md` 是课程规划与教学实施之间的共享接口：project-learning 负责确定学什么、为什么学、实践范围及验收标准；adaptive-teach 负责决定怎样教、怎样根据学习者的反馈推进。
+`project-learning` 与 `adaptive-teach` 保持独立、按需交接。`plan.md` 是课程规划与教学实施之间的共享接口：project-learning 负责确定学什么、为什么学、实践范围及验收标准；adaptive-teach 负责决定怎样教、怎样根据学习者的反馈推进。
+
+html-explainer 是教学表达底座，正式课堂由 adaptive-teach 按自身规则加载并使用，不是 project-learning 必须主动编排的第三个教学流程。只要求规划或工程实践时，不需要加载 html-explainer；需要独立图解、可视化或交互式实验页面时，可以直接使用 html-explainer。
 
 这里的“调用”不意味着必须存在一个 Skill 函数调用协议。通常只需要由 Agent 根据当前任务发现并加载相应的 `SKILL.md` 及其必要资源；具体加载方式由 Agent Runtime 决定。
 
@@ -238,7 +241,7 @@ flowchart TD
 
 ## 使用方式
 
-将本目录放入你的 Agent Runtime 支持的 Skill 搜索路径；与其他 Agent Skill 一样，入口为 `SKILL.md`。如果希望自动交接或使用独立可视化，请确保运行环境可以发现 `adaptive-teach` 和 `html-explainer`；否则仍可手动提供计划并启动教学。
+将本目录放入你的 Agent Runtime 支持的 Skill 搜索路径；与其他 Agent Skill 一样，入口为 `SKILL.md`。只做规划或工程实践时不需要加载 `html-explainer`。希望自动交接或进入正式 HTML 教学时，确保运行环境可以发现 `adaptive-teach`，并让它能够定位所需的 `html-explainer` 共享表达底座；无法自动交接时仍可手动提供计划并启动教学。要直接使用独立图解时，也需要确保可以发现 `html-explainer`。
 
 在项目工作目录中使用自然语言调用即可。推荐把 `plan.md` 当作交接点，例如：
 
@@ -280,7 +283,7 @@ project-learning/
 
 ## 如何验证与迭代
 
-V1.2 是一个可运行环境中加载的 Skill 设计，并非已经通过真实课程验证的最优学习法。建议选一个具有现成脚手架的经典 Lab，观察以下方面：
+V1.3 是一个可运行环境中加载的 Skill 设计，并非已经通过真实课程验证的最优学习法。建议选一个具有现成脚手架的经典 Lab，观察以下方面：
 
 - 一个没有此前对话上下文的 Agent，能否只凭 `plan.md` 与相关材料独立开课？
 - 手动交接与自动交接是否都不依赖 `project-learning` 仍处于当前会话上下文？
@@ -297,6 +300,7 @@ V1.2 是一个可运行环境中加载的 Skill 设计，并非已经通过真�
 
 ## 版本记录
 
+- **V1.3**：同步共享 HTML 表达底座的职责边界。正式课堂由 adaptive-teach 按自身规则加载 html-explainer；project-learning 只规划学习、准备单元并管理交接，不主动编排 HTML 生成流程。
 - **V1.2**：将 `plan.md` 升级为可独立启动教学的课程设计接口，明确手动与自动教学交接、学习分工选项、三种完成状态与单元验收；project-learning 不再持续控制每轮教学。
 - **V1.1**：明确默认由 Agent 承担代码实现，包括核心机制的具体实现；学习者保留问题理解、设计决策、审查与验证。路线规划增加认知主线与设计取舍点的识别。
 - **V1.0**：初始版本。
