@@ -142,6 +142,7 @@
 2. 添加 `SKILL.md`，frontmatter 至少包含 `name` 和 `description`；按需补充 `version`、`allowed-tools` 等字段，并编写完整指令。
 3. 将参考资料、脚本等配套文件放在该 skill 目录内，使用相对路径引用。
 4. 更新本 README 对应分类的技能清单，并检查链接。新增或删除技能时，无需修改 `assets/readme/` 中的视觉资源。
+5. 修改完成后，按 [AGENTS.md](./AGENTS.md) 中的约定同步 DSH 与 Codex 的运行时副本；本机没有的目录直接跳过，不要新建。
 
 ---
 
