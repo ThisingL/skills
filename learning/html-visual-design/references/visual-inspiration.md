@@ -22,6 +22,7 @@ Use the links to view a specimen. In the HTML source, search for its fragment ID
 | Why does a formula hold? | [Staircase proof](components.html#visual-math) | Preserve the count as a shape rotates and recombines |
 | How are weights distributed? | [Attention matrix](components.html#visual-matrix) | Select a row to see the same values as weighted links |
 | Why did the next step change? | [Binary search](components.html#visual-execution) | Tie a reversible snapshot to the active code line and its consequence |
+| How does moving one point reshape a whole object? | [Bézier leaf](components.html#visual-curve) | Drag a control point directly, then hide the illustration to inspect the construction |
 | How much space does the graphic need? | [One wave, two layouts](components.html#layout-study) | Change the plot width while keeping labels at reading size |
 
 For basic HTML patterns use Part I of the [gallery](components.html#type), including [code](components.html#code), [diagram zoom](components.html#diagram) and [controls](components.html#motion). The [design guide](design-system.md) covers markup and shared behaviors.
@@ -106,9 +107,7 @@ Existing visuals need not be recreated when the original communicates the releva
 
 ## 3. Interactive visual models
 
-See [Interactive visual model](components.html#visual-interactive) for a concrete specimen.
-
-Some concepts become clearer when readers can manipulate them rather than merely observe them.
+Match the gesture to the relationship. In [cache access](components.html#visual-interactive), clicking an address makes one discrete request. In the [Bézier leaf](components.html#visual-curve), dragging changes the geometry while a separate slider samples a position along that curve. The two controls answer different questions.
 
 Possible techniques include reversible step-by-step execution, parameter sliders, animated transitions, selectable elements, linked views, and interactive geometric constructions.
 

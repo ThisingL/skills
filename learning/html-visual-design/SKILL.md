@@ -2,7 +2,7 @@
 name: html-visual-design
 description: "Create or update explanatory HTML documents, visual walkthroughs, interactive learning artifacts and classrooms. Use directly or as the shared HTML foundation for another skill. Supplies the Crazy OS design language, visual examples, reusable CSS and JavaScript, and standalone delivery for desktop Chrome."
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # HTML Visual Design
@@ -45,7 +45,7 @@ For substantive figures or interactions, use the inspiration guide and inspect r
 **New document.** Obtain the complete canonical CSS and JavaScript from the asset files with file tools and embed each exactly once in the final HTML. Use the caller's embedding helper if it already does this. A remembered style or truncated preview cannot substitute for the files. The assets govern exact values and behavior if a reference differs.
 
 - Keep the core page usable locally without a build, framework, CDN, remote font or installed skill directory. External images, source links and intentional local references remain allowed.
-- Scope document-specific styles and scripts to the relevant content. Use unique IDs for anchors and SVG definitions. Let the shared script handle progress, navigation, code highlighting, copy and preview.
+- Scope styles, state and controls to each figure. When a visual repeats, initialize each instance once and keep SVG IDs unique across the document. Let the shared script handle progress, navigation, code highlighting, copy and preview.
 - Supply escaped code in `<pre data-label="example.js"><code>…</code></pre>`. The script builds the light editor panel, labels and copy button. Use a filename or `data-lang` for highlighting. Keep horizontal overflow inside the panel.
 - Content images in `main` support preview automatically. For a zoomable diagram, put `data-zoom` on the graphic or its non-interactive wrapper and provide an accessible name. Keep live controls outside the preview trigger.
 - Use native controls and semantic headings, visible focus, meaningful labels and accessible descriptions. Make motion purposeful and user-controlled. Keep the information available without animation.
@@ -56,5 +56,5 @@ For substantive figures or interactions, use the inspiration guide and inspect r
 
 - For new pages, verify that the requested content is present, both shared assets are complete and shared behavior runs once. Check internal links and resource references.
 - For new pages and significant visual changes, inspect the rendered result in desktop Chrome when available at 1440×900 and 1280px wide. Check hierarchy, alignment, whitespace and legibility at normal zoom. Fix clipped labels, crossings, accidental overflow or details that only become readable in the lightbox. Desktop only. Omit mobile breakpoints and mobile testing.
-- Exercise the interactions used, including relevant boundary states, reset, keyboard operation, zoom dismissal and code copy. Check that the displayed result still matches the mechanism. See the design guide's checklist for specifics.
+- Exercise the interactions used, including relevant boundary states, reset, keyboard operation, zoom dismissal and code copy. Check the result against the mechanism. If a figure repeats, operate the second copy and check that the first stays independent unless intentionally linked.
 - For a small text-only edit, check the affected text and links. Report any missing tools, assets or unverified behavior accurately. Deliver the actual HTML path or follow the caller's delivery convention.

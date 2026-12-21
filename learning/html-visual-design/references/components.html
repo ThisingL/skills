@@ -49,21 +49,21 @@ svg.gallery-hdd text,.visual-figure svg text{font-family:system-ui,-apple-system
 svg.gallery-hdd text{fill:var(--ink)}
 svg.gallery-hdd .mut{fill:var(--sub)} svg.gallery-hdd .blue-text{fill:var(--blue)} svg.gallery-hdd .green-text{fill:var(--green)} svg.gallery-hdd .orange-text{fill:var(--orange)} svg.gallery-hdd .violet-text{fill:var(--violet)} svg.gallery-hdd .white-text{fill:white}
 svg.gallery-hdd .mono-text{font-family:var(--mono)} svg.gallery-hdd .hair{stroke:#a5b4c5;stroke-width:1.2;fill:none} svg.gallery-hdd .label{font-size:16px;font-weight:700} svg.gallery-hdd .small-label{font-size:13px} svg.gallery-hdd .guide{stroke:#8494a8;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round} svg.gallery-hdd .accent{stroke:var(--blue);stroke-width:2.5;fill:none}
-#visual-scientific .controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:12px 8px 4px}
-#visual-scientific .controls label{display:flex;justify-content:space-between;gap:12px;font-weight:650;font-size:14px}
-#visual-scientific input{width:100%;accent-color:var(--blue)}
-#visual-scientific .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-#visual-scientific .stats .panel{padding:12px 16px} #visual-scientific .stats output{display:block;font:700 28px/1.4 var(--mono);color:var(--blue)}
+.disk-demo .controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:12px 8px 4px}
+.disk-demo .controls label{display:grid;grid-template-columns:1fr auto;gap:10px;font-weight:650;font-size:14px}
+.disk-demo input{grid-column:1 / -1;margin:0;width:100%;accent-color:var(--blue)}
+.disk-demo .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.disk-demo .stats .panel{padding:12px 16px} .disk-demo .stats output{display:block;font:700 28px/1.4 var(--mono);color:var(--blue)}
 .visual-photo{margin:18px auto 24px;text-align:center;max-width:740px}
 .visual-photo img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain;margin:auto}
 .visual-photo img[hidden],.visual-photo [hidden]{display:none}
-#visual-interactive .simgrid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:start;padding:12px 8px}
-#visual-interactive .mem-grid,#visual-interactive .cache-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
-#visual-interactive .mem-grid button,#visual-interactive .cache-cell{font:650 15px/1.35 var(--mono);padding:14px 6px;background:white;border:1px solid var(--line);border-radius:5px;text-align:center}
-#visual-interactive .mem-grid button.inblock{background:var(--bluebg);border-color:#aac9f5;color:var(--blue)}
-#visual-interactive .mem-grid button.chosen,#visual-interactive .cache-cell.chosen{background:var(--blue);border-color:var(--blue);color:white}
-#visual-interactive .cache-cell{background:var(--greenbg);border-color:#a9d8c7;color:var(--green)} #visual-interactive .cache-cell.empty{background:#f0f3f6;color:var(--sub);border-color:var(--line)}
-#visual-interactive .simstat{display:flex;align-items:center;justify-content:space-between;gap:10px} #visual-interactive .simstatus{font:700 13px/1.5 var(--mono);color:var(--orange)} #visual-interactive .simstatus.hit{color:var(--green)} #visual-interactive .simstatus.idle{color:var(--sub)} #visual-interactive .simnote{min-height:74px;margin:12px 0 0;font-size:14px;color:var(--sub)}
+.cache-demo .simgrid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:start;padding:12px 8px}
+.cache-demo .mem-grid,.cache-demo .cache-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.cache-demo .mem-grid button,.cache-demo .cache-cell{font:650 15px/1.35 var(--mono);padding:14px 6px;background:white;border:1px solid var(--line);border-radius:5px;text-align:center}
+.cache-demo .mem-grid button.inblock{background:var(--bluebg);border-color:#aac9f5;color:var(--blue)}
+.cache-demo .mem-grid button.chosen,.cache-demo .cache-cell.chosen{background:var(--blue);border-color:var(--blue);color:white}
+.cache-demo .cache-cell{background:var(--greenbg);border-color:#a9d8c7;color:var(--green)} .cache-demo .cache-cell.empty{background:#f0f3f6;color:var(--sub);border-color:var(--line)}
+.cache-demo .simstat{display:flex;align-items:center;justify-content:space-between;gap:10px} .cache-demo .simstatus{font:700 13px/1.5 var(--mono);color:var(--orange)} .cache-demo .simstatus.hit{color:var(--green)} .cache-demo .simstatus.idle{color:var(--sub)} .cache-demo .simnote{min-height:74px;margin:12px 0 0;font-size:14px;color:var(--sub)}
 
 /* Linked diagrams */
 /* SPECIMEN: visual-detail */
@@ -133,6 +133,22 @@ svg.gallery-hdd .mono-text{font-family:var(--mono)} svg.gallery-hdd .hair{stroke
 .search-demo .trace-note h3{font-size:21px;margin:10px 0}
 .search-demo .trace-note p{color:var(--sub)}
 
+/* SPECIMEN: visual-curve */
+.leaf-demo{margin:16px 0 0}
+.leaf-demo .leaf-plot{position:relative}
+.leaf-demo svg{display:block;width:100%;font:15px system-ui,sans-serif;fill:var(--sub)}
+.leaf-demo .leaf-pin{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;cursor:grab;touch-action:none}
+.leaf-demo .leaf-pin::before{content:"";position:absolute;inset:8px;background:white;border:3px solid var(--blue);box-shadow:0 0 0 5px #235caa16;border-radius:50%}
+.leaf-demo .leaf-pin:active{cursor:grabbing}
+.leaf-demo .leaf-pin:hover::before,.leaf-demo .leaf-pin:focus-visible::before{background:var(--bluebg);box-shadow:0 0 0 7px #235caa24}
+.leaf-demo .leaf-bar{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:16px}
+.leaf-demo label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:15px}
+.leaf-demo label:first-child{flex:1}
+.leaf-demo input{accent-color:var(--blue)}
+.leaf-demo input[type=range]{min-width:60px;flex:1}
+.leaf-demo output{font:600 15px var(--mono);color:var(--blue);min-width:4ch}
+.leaf-demo figcaption{color:var(--sub);margin-top:12px;font-size:14px}
+
 /* SPECIMEN: layout-study */
 .wave-study{margin:0}
 .wave-study .wave-tools{display:flex;gap:8px;align-items:center;margin:0 0 24px}
@@ -161,7 +177,8 @@ svg.gallery-hdd .mono-text{font-family:var(--mono)} svg.gallery-hdd .hair{stroke
 Part II #visual-engineering (structural geometry), #visual-spatial (axonometric blocks),
 #visual-scientific (parametric scientific model), #visual-sketch (annotated sketch),
 #visual-mixed (external image + independent annotated SVG), #visual-interactive (state model).
-#visual-detail (Page detail), #visual-math (Geometric proof), #visual-matrix (Attention weights), #visual-execution (Binary search).
+#visual-detail (Page detail), #visual-math (Geometric proof), #visual-matrix (Attention weights), #visual-execution (Binary search),
+#visual-curve (direct manipulation with a draggable control point).
 Part III #layout-study (wide figure and asymmetric text).
 Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy gallery chrome. -->
 <main class="wrap gallery">
@@ -169,7 +186,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
     <div class="kicker">REFERENCE / VISUAL VOCABULARY, NOT PAGE OUTLINE</div>
     <h1>视觉词汇画廊</h1>
     <p>Part I 展示基础 UI，Part II 展示知识图解，Part III 比较局部图文排版。借鉴视觉手法和实现，不复制页面骨架；这些例子不是白名单。</p>
-    <p class="small">图解索引：<a href="#visual-engineering">工程</a> · <a href="#visual-spatial">轴测</a> · <a href="#visual-scientific">科学</a> · <a href="#visual-sketch">白板</a> · <a href="#visual-mixed">混合媒介</a> · <a href="#visual-interactive">交互模型</a> · <a href="#visual-detail">局部放大</a> · <a href="#visual-math">几何证明</a> · <a href="#visual-matrix">注意力矩阵</a> · <a href="#visual-execution">二分查找</a> · <a href="#layout-study">图文排版</a></p>
+    <p class="small">图解索引：<a href="#visual-engineering">工程</a> · <a href="#visual-spatial">轴测</a> · <a href="#visual-scientific">科学</a> · <a href="#visual-sketch">白板</a> · <a href="#visual-mixed">混合媒介</a> · <a href="#visual-interactive">交互模型</a> · <a href="#visual-detail">局部放大</a> · <a href="#visual-math">几何证明</a> · <a href="#visual-matrix">注意力矩阵</a> · <a href="#visual-execution">二分查找</a> · <a href="#visual-curve">曲线拖拽</a> · <a href="#layout-study">图文排版</a></p>
   </section>
 
   <div class="gallery-part"><div class="kicker">PART I / UI COMPONENTS</div><h2>基础 UI 组件</h2><p class="small">基础视觉语言与公共交互的使用参考。</p></div>
@@ -264,12 +281,27 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
   <section class="specimen" id="motion">
     <div class="spec-head"><span class="spec-no">08</span><span class="spec-name">Motion &amp; details</span><span class="spec-note">步进实验、折叠内容</span></div>
     <div class="spec-body">
-      <div class="stepper">
-        <div class="grid2" style="margin:0"><div class="panel blue"><div class="small">当前状态</div><div class="big" id="value">0</div></div><div class="panel"><div class="small">已执行次数</div><div class="big" id="count">0</div></div></div>
-        <div class="buttons"><button type="button" class="primary" id="step">单步执行 →</button><button type="button" id="reset">重置</button></div>
-        <div class="stage" aria-live="polite"><strong id="stage-title">等待开始</strong><div id="stage-text">状态初始化为 0。</div></div>
+      <div class="stepper count-example">
+        <div class="grid2" style="margin:0"><div class="panel blue"><div class="small">当前状态</div><div class="big" data-value>0</div></div><div class="panel"><div class="small">已执行次数</div><div class="big" data-count>0</div></div></div>
+        <div class="buttons"><button type="button" class="primary" data-step>单步执行 →</button><button type="button" data-reset>重置</button></div>
+        <div class="stage" aria-live="polite"><strong data-stage-title>等待开始</strong><div data-stage-text>状态初始化为 0。</div></div>
       </div>
       <details style="margin-top:16px"><summary>可选：自测 / 折叠内容</summary><div class="answer">折叠块可放答案、补充或任何需要展开的内容。</div></details>
+      <script>
+      document.querySelectorAll('.count-example:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
+        const get = s => root.querySelector(s);
+        let count = 0;
+        function render() {
+          get('[data-value]').textContent = count;
+          get('[data-count]').textContent = count;
+          get('[data-stage-title]').textContent = count ? '第 '+count+' 次状态转移' : '等待开始';
+          get('[data-stage-text]').textContent = count ? (count-1)+' + 1 = '+count+'，新状态已保存。' : '状态初始化为 0。';
+        }
+        get('[data-step]').onclick = () => { count++; render(); };
+        get('[data-reset]').onclick = () => { count=0; render(); };
+      });
+      </script>
     </div>
   </section>
   <div class="gallery-part"><div class="kicker">PART II / VISUAL EXPRESSION</div><h2>知识视觉表达</h2><p class="small">图解手法示例，优先保证大图与标注可读；不要求使用任何特定媒介或样张。</p></div>
@@ -568,6 +600,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
     <div class="spec-head"><span class="spec-no">11</span><span class="spec-name">科学可视化 / Scientific visualization</span><span class="spec-note">几何 · 参数联动</span></div>
     <div class="spec-body">
       <p class="lead">机械硬盘旋转延迟：圆周运动与时间直接关联。修改转速或剩余旋转角度，观察等待时间随参数改变。忽略寻道与传输耗时。</p>
+      <div class="disk-demo">
       <figure class="visual-figure"><svg class="gallery-hdd" aria-label="旋转延迟的盘片和等待角度动态示意" role="img" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg">
         <text class="label" font-size="17" text-anchor="start" x="30" y="30">俯视盘片</text>
         <text class="label" font-size="17" text-anchor="start" x="550" y="30">从请求到扇区抵达</text>
@@ -609,10 +642,10 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         </path>
         <circle cx="260" cy="215" fill="#d6e2ee" r="22" stroke="#8fa6c1">
         </circle>
-        <g id="sweep-group">
+        <g class="sweep-group">
         <path d="M304 215 H426 A166 166 0 0 1 403.76 298 L298.1 237 Z" fill="#ffe2b8" stroke="#aa5a16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
         </path>
-        <path d="M260 215 H426" fill="none" stroke="#aa5a16" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        <path d="M260 215 H426" transform="rotate(15 260 215)" fill="none" stroke="#aa5a16" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
         </path>
         </g>
         <path d="M472 349 L379 248 L360 215" fill="none" stroke="#799f92" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85" stroke-width="14">
@@ -638,13 +671,48 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         <text class="mono-text" font-size="21" text-anchor="start" x="555" y="207">θ / 360° × 一圈时间</text>
         <rect fill="#e5eaf1" height="15" rx="7" stroke="none" width="355" x="555" y="260">
         </rect>
-        <rect fill="#235caa" height="15" id="waitbar" rx="7" stroke="none" width="177.5" x="555" y="260">
+        <rect fill="#235caa" height="15" class="waitbar" rx="7" stroke="none" width="177.5" x="555" y="260">
         </rect>
         <text class="mut" font-size="12" text-anchor="start" x="555" y="300">0°</text>
         <text class="mut" font-size="12" text-anchor="end" x="910" y="300">360°</text>
         <text class="mut" font-size="14" text-anchor="start" x="555" y="350">不计寻道、控制器与数据传输。</text>
         <text class="mut" font-size="14" text-anchor="start" x="555" y="374">角度是沿旋转方向到达磁头的剩余量。</text>
-        </svg><figcaption>原生 SVG + JavaScript · 只模拟旋转等待，不是完整 I/O 延迟</figcaption></figure><div class="controls"><div><label for="rpm">转速 <output id="rpm-label">7200 RPM</output></label><input id="rpm" max="12000" min="3600" step="600" type="range" value="7200"/></div><div><label for="angle">剩余角度 <output id="angle-label">180°</output></label><input id="angle" max="360" min="0" step="5" type="range" value="180"/></div></div><div class="stats"><div class="panel"><div class="small">旋转一圈</div><output id="period">8.33 ms</output></div><div class="panel blue"><div class="small">当前旋转延迟</div><output id="delay">4.17 ms</output></div><div class="panel"><div class="small">均匀随机相位的平均延迟</div><output id="avg">4.17 ms</output></div></div>
+        </svg>
+        <figcaption>只计算旋转等待时间，角度以扇区中心为准。</figcaption>
+      </figure>
+      <div class="controls">
+        <label>转速 <span class="rpm-label"></span>
+          <input class="rpm" aria-label="转速，单位 RPM" max="12000" min="3600" step="600" type="range" value="7200">
+        </label>
+        <label>剩余角度 <span class="angle-label"></span>
+          <input class="angle" aria-label="剩余角度，单位度" max="360" min="0" step="5" type="range" value="180">
+        </label>
+      </div>
+      <div class="stats">
+        <div class="panel"><div class="small">旋转一圈</div><output class="period"></output></div>
+        <div class="panel blue"><div class="small">当前旋转延迟</div><output class="delay"></output></div>
+        <div class="panel"><div class="small">均匀随机相位的平均延迟</div><output class="avg"></output></div>
+      </div>
+      </div>
+      <script>
+      document.querySelectorAll('.disk-demo:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
+        const get = s => root.querySelector(s);
+        const rpm = get('.rpm'), angle = get('.angle');
+        function render() {
+          const period = 60000 / Number(rpm.value), degrees = Number(angle.value);
+          get('.rpm-label').textContent = rpm.value+' RPM';
+          get('.angle-label').textContent = degrees+'°';
+          get('.period').textContent = period.toFixed(2)+' ms';
+          get('.delay').textContent = (period*degrees/360).toFixed(2)+' ms';
+          get('.avg').textContent = (period/2).toFixed(2)+' ms';
+          get('.waitbar').setAttribute('width',355*degrees/360);
+          get('.sweep-group').setAttribute('transform','rotate('+(-degrees-15)+' 260 215)');
+        }
+        rpm.oninput = angle.oninput = render;
+        render();
+      });
+      </script>
     </div>
   </section>
 
@@ -723,8 +791,8 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
     <div class="spec-body">
       <p class="lead">照片提供真实物理外观，矢量图用编号与引线提示观察位置。下方导图不是对照片的精确描摹或像素标注。</p>
       <figure class="visual-photo">
-  <img id="gallery-drive-photo" src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Open_hard-drive.jpg" alt="拆除上盖的 IDE 硬盘，露出圆形盘片和磁头摆臂" loading="lazy" width="2428" height="2116">
-  <p class="small" id="gallery-photo-fallback" hidden>外部照片未能加载；可打开下方来源链接查看原图。独立结构导图仍可阅读。</p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Open_hard-drive.jpg" alt="拆除上盖的 IDE 硬盘，露出圆形盘片和磁头摆臂" loading="lazy" width="2428" height="2116">
+  <p class="small photo-fallback" hidden>外部照片未能加载；可打开下方来源链接查看原图。独立结构导图仍可阅读。</p>
   <figcaption class="small">拆盖硬盘实物照片 · <a href="https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg">Wikimedia Commons / Zzubnik（公有领域）</a></figcaption>
 </figure><figure aria-label="放大查看图示" class="visual-figure" data-zoom="" role="button" tabindex="0"><svg class="gallery-hdd" aria-label="识别照片中的磁盘、主轴、磁头和摆臂的独立观察导图" role="img" viewBox="0 0 960 348" xmlns="http://www.w3.org/2000/svg">
         <text class="label" font-size="18" text-anchor="start" x="32" y="35">观察真实照片时，先找三个部件</text>
@@ -773,6 +841,19 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         <text class="mut" font-size="13" text-anchor="start" x="775" y="143">细长的机械臂</text>
         <text class="mut" font-size="13" text-anchor="middle" x="480" y="330">独立的观察导图（不是照片的描摹或像素标注）</text>
         </svg><figcaption>独立观察导图 · 大图在上，标注在旁；非原照片上的精确标注</figcaption></figure>
+      <script>
+      document.querySelectorAll('.visual-photo:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
+        const get = s => root.querySelector(s);
+        const image = get('img'), fallback = get('.photo-fallback');
+        function failed() {
+          image.hidden = true;
+          fallback.hidden = false;
+        }
+        image.addEventListener('error',failed);
+        if (image.complete && !image.naturalWidth) failed();
+      });
+      </script>
     </div>
   </section>
 
@@ -781,7 +862,74 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
     <div class="spec-head"><span class="spec-no">14</span><span class="spec-name">可操作知识模型 / Interactive model</span><span class="spec-note">状态变化 · 命中与替换</span></div>
     <div class="spec-body">
       <p class="lead">点击任意地址，观察单行 Cache 的填充、命中与替换。先访问 0x0A，再访问 0x0B，再访问 0x02；模型仅模拟读取和未命中分配。</p>
-      <div class="simgrid"><div><strong>主存 · 16 Bytes</strong><p class="small">点击任一地址，执行一次读取。</p><div class="mem-grid" id="visual-cache-memory"></div><div class="legend"><span><i class="dot" style="background:#235caa"></i>请求字节</span><span><i class="dot" style="background:#eaf2ff;border:1px solid #aac9f5"></i>所在块</span></div></div><div><div class="simstat"><strong>Cache · 1 行</strong><span aria-live="polite" class="simstatus idle" id="visual-cache-status">尚未访问</span></div><div class="cache-grid" id="visual-cache-cache"></div><div aria-live="polite" class="simnote" id="visual-cache-simnote">先点击 0x0A，再点击 0x0B，观察第二次读取是否命中。</div><div class="buttons"><button id="visual-cache-reset" type="button">清空 Cache</button></div></div></div>
+      <div class="cache-demo">
+        <div class="simgrid">
+          <div>
+            <strong>主存 · 16 字节</strong>
+            <p class="small">点击任一地址，执行一次读取。</p>
+            <div class="mem-grid"></div>
+            <div class="legend">
+              <span><i class="dot" style="background:var(--blue)"></i>请求字节</span>
+              <span><i class="dot" style="background:var(--bluebg);border:1px solid #aac9f5"></i>所在块</span>
+            </div>
+          </div>
+          <div>
+            <div class="simstat"><strong>Cache · 1 行</strong><span aria-live="polite" class="simstatus idle">尚未访问</span></div>
+            <div class="cache-grid"></div>
+            <div aria-live="polite" class="simnote">先点击 0x0A，再点击 0x0B，观察第二次读取是否命中。</div>
+            <div class="buttons"><button type="button">清空 Cache</button></div>
+          </div>
+        </div>
+      </div>
+      <script>
+      document.querySelectorAll('.cache-demo:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
+        const get = s => root.querySelector(s);
+        const memory = get('.mem-grid'), cache = get('.cache-grid');
+        const status = get('.simstatus'), note = get('.simnote');
+        const hex = n => '0x'+n.toString(16).toUpperCase().padStart(2,'0');
+        let line = null;
+        for (let i=0; i<16; i++) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = hex(i);
+          button.onclick = () => access(i);
+          memory.append(button);
+        }
+        function draw(selected) {
+          [...memory.children].forEach((button,i) => {
+            button.classList.toggle('inblock',line!==null && i>=line && i<line+4);
+            button.classList.toggle('chosen',i===selected);
+            button.setAttribute('aria-pressed',String(i===selected));
+          });
+          cache.replaceChildren();
+          for (let k=0; k<4; k++) {
+            const cell = document.createElement('div');
+            cell.className = 'cache-cell'+(line===null?' empty':line+k===selected?' chosen':'');
+            cell.textContent = line===null?'—':hex(line+k);
+            cache.append(cell);
+          }
+        }
+        function access(i) {
+          const previous = line;
+          line = Math.floor(i/4)*4;
+          const hit = line===previous, block = hex(line)+'–'+hex(line+3);
+          status.textContent = hit?'HIT · 命中':'MISS · 未命中';
+          status.className = 'simstatus'+(hit?' hit':'');
+          note.textContent = hit ? hex(i)+' 已经在 '+block+' 这一行中，无需再次填充。' :
+            '读取 '+hex(i)+'，'+(previous===null?'填入':'替换为')+'整个 '+block+' 块。';
+          draw(i);
+        }
+        get('.buttons button').onclick = () => {
+          line = null;
+          status.textContent = '尚未访问';
+          status.className = 'simstatus idle';
+          note.textContent = 'Cache 已清空。点击任意地址重新开始。';
+          draw(null);
+        };
+        draw(null);
+      });
+      </script>
     </div>
   </section>
   <!-- Linked diagrams -->
@@ -794,7 +942,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         <div data-zoom role="button" aria-label="放大地址翻译图">
           <svg class="vm-atlas" viewBox="0 0 954 366" role="img" aria-label="虚拟页 2 映射到物理页框 5，中间按行展开这一页里的 256 个字节" text-anchor="middle">
             <defs>
-              <pattern id="vm-tile" width="15" height="15" patternUnits="userSpaceOnUse">
+              <pattern width="15" height="15" patternUnits="userSpaceOnUse">
                 <rect width="13" height="13" rx="2.5" fill="#e8edf4"/>
               </pattern>
             </defs>
@@ -805,7 +953,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
             <path d="M597 60 L765 212 V234 L597 300Z" fill="var(--greenbg)" stroke="#95caba" stroke-dasharray="4 4"/>
             <g class="bands"></g>
             <g transform="translate(357 60)">
-              <rect width="240" height="240" fill="url(#vm-tile)"/>
+              <rect class="vm-grid" width="240" height="240"/>
               <g class="cursor">
                 <rect class="row" width="238" height="13" fill="var(--blue)" opacity=".16"/>
                 <rect class="col" width="13" height="238" fill="var(--green)" opacity=".2"/>
@@ -822,10 +970,15 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         <label>页内偏移 <input type="range" min="0" max="255" value="166" aria-label="页内偏移，单位字节"><output></output></label>
       </figure>
       <script>
-      (() => {
-        const root = document.querySelector('.vm-detail');
+      document.querySelectorAll('.vm-detail:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
         const get = s => root.querySelector(s);
         const slider = get('input');
+        // SVG paint servers share the document's ID namespace.
+        let id = 'vm-tile', suffix = 0;
+        while (document.getElementById(id)) id = 'vm-tile-' + (++suffix);
+        get('pattern').id = id;
+        get('.vm-grid').setAttribute('fill', 'url(#'+id+')');
         function band(x, count, index, name, color) {
           const step = 240 / count;
           return Array.from({length:count}, (_,i) => {
@@ -854,7 +1007,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         }
         slider.addEventListener('input',render);
         render();
-      })();
+      });
       </script>
     </div>
   </section>
@@ -892,8 +1045,8 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         <figcaption class="small" aria-live="polite" style="margin-top:14px"></figcaption>
       </figure>
       <script>
-      (() => {
-        const root = document.querySelector('.sum-proof');
+      document.querySelectorAll('.sum-proof:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
         const get = s => root.querySelector(s);
         function draw() {
           const n = Number(get('input').value), joined = root.classList.contains('joined');
@@ -924,7 +1077,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         get('input').addEventListener('input',draw);
         get('button').addEventListener('click',() => { root.classList.toggle('joined'); draw(); });
         draw();
-      })();
+      });
       </script>
     </div>
   </section>
@@ -945,8 +1098,8 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         <figcaption aria-live="polite"></figcaption>
       </figure>
       <script>
-      (() => {
-        const root = document.querySelector('.attention-demo');
+      document.querySelectorAll('.attention-demo:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
         const words = ['小猫','在','窗边','晒','太阳'];
         // Invented percentages for a single unmasked attention head.
         const weights = [[42,6,14,26,12],[18,12,54,10,6],[11,38,21,21,9],[32,5,12,7,44],[14,3,11,51,21]];
@@ -980,7 +1133,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         }
         buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
         select(3);
-      })();
+      });
       </script>
     </div>
   </section>
@@ -1017,8 +1170,8 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         </div>
       </div>
       <script>
-      (() => {
-        const root = document.querySelector('.search-demo');
+      document.querySelectorAll('.search-demo:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
         const get = s => root.querySelector(s);
         const values = [2,5,8,12,16,23,29,38,47];
         const lines = [...root.querySelectorAll('.trace-code > span')];
@@ -1067,7 +1220,123 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
         get('.prev').addEventListener('click',()=>{ index--; render(); });
         get('.next').addEventListener('click',()=>{ index++; render(); });
         reset();
-      })();
+      });
+      </script>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-curve | 直接操控 / Direct manipulation -->
+  <section class="specimen visual-specimen" id="visual-curve">
+    <div class="spec-head"><span class="spec-no">19</span><span class="spec-name">贝塞尔曲线 / Direct manipulation</span><span class="spec-note">拖拽 · 键盘微调 · 参数联动</span></div>
+    <div class="spec-body">
+      <p class="lead">蓝线是一条二次贝塞尔曲线。拖动圆环或用方向键改变控制点，再调整进度，观察两个橙点怎样确定曲线上的菱形。叶片是几何示意，可以隐藏。</p>
+      <figure class="leaf-demo">
+        <div class="leaf-plot">
+          <svg role="img" aria-label="由两个固定端点和一个可移动控制点确定叶片上缘"></svg>
+          <button class="leaf-pin" type="button" aria-label="移动控制点，方向键微调，回车还原" title="拖动或用方向键移动，单击还原"></button>
+        </div>
+        <div class="leaf-bar">
+          <label>进度 t <input type="range" min="0" max="100" value="40"><output>0.40</output></label>
+          <label><input type="checkbox" checked>叶片</label>
+          <button type="button" class="leaf-reset">重置</button>
+        </div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <script>
+      document.querySelectorAll('.leaf-demo:not([data-viz-ready])').forEach(root => {
+        root.dataset.vizReady = '';
+        const get = s => root.querySelector(s);
+        const svg = get('svg'), pin = get('.leaf-pin'), range = get('[type=range]'), leaf = get('[type=checkbox]');
+        const mix = (a,b,t) => a.map((v,i) => v+(b[i]-v)*t);
+        const quad = (a,b,c,t) => mix(mix(a,b,t),mix(b,c,t),t);
+        const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
+        const initial = [Number(root.dataset.x || .39),Number(root.dataset.y || .145)];
+        let [x,y] = initial;
+        // The leaf is an illustration. Only its upper edge is the curve being studied.
+        function blade(a,b,c,d) {
+          const path = (s,color,width,fill='none') =>
+            '<path d="'+s+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" fill="'+fill+'"/>';
+          const m = mix(b,d,.5), spine = t => quad(a,m,c,t);
+          const shape = (p,q) => 'M'+a+' Q'+p+' '+c+' Q'+q+' '+a+'Z';
+          let ink = path(shape(b,m),'none',0,'#d6eee3') + path(shape(m,d),'#629e89',1,'#e6f4eb');
+          for (const side of [b,d]) {
+            const edge = t => quad(a,side,c,t);
+            let ribs='', texture='';
+            for(let i=1;i<49;i++) {
+              const u = i/50, s = spine(u-.36*u*(1-u)), tip = edge(u);
+              const mid = mix(mix(s,tip,.48),spine(u),.35);
+              const vein = 'M'+s+' Q'+mid+' '+tip;
+              if (i%4) texture += vein;
+              else ribs += vein;
+            }
+            ink += path(texture,'#b0d6c5',.65) + path(ribs,'#629e89',1.3);
+          }
+          return ink + path('M'+mix(a,m,-.12)+' L'+a+' Q'+m+' '+c,'#397d68',2.4);
+        }
+        function render() {
+          const w = svg.clientWidth;
+          if (!w) return;
+          const h = Math.round(clamp(w*.39,270,364)), t = Number(range.value)/100;
+          const a=[w*.09,h*.72], b=[w*x,h*y], c=[w*.91,h*.40], d=[w*.57,h*1.04];
+          const q=mix(a,b,t), r=mix(b,c,t), p=mix(q,r,t);
+          svg.setAttribute('viewBox','0 0 '+w+' '+h);
+          pin.style.left=b[0]+'px';
+          pin.style.top=b[1]+'px';
+          const label = ([cx,cy],s,color='var(--sub)') =>
+            '<text x="'+cx+'" y="'+cy+'" fill="'+color+'" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">'+s+'</text>';
+          const dot = ([cx,cy],color,size) =>
+            '<circle cx="'+cx+'" cy="'+cy+'" r="'+size+'" fill="'+color+'" stroke="white" stroke-width="2"/>';
+          svg.innerHTML = (leaf.checked?blade(a,b,c,d):'')+
+            '<path d="M'+a+' L'+b+' '+c+'" fill="none" stroke="#7c93ae" stroke-width="1.6" stroke-dasharray="6 5"/>'+
+            '<path d="M'+a+' Q'+b+' '+c+'" fill="none" stroke="var(--blue)" stroke-width="3.5"/>'+
+            '<path d="M'+q+' L'+r+'" fill="none" stroke="var(--orange)" stroke-width="1.8"/>'+
+            dot(a,'var(--blue)',6)+dot(c,'var(--blue)',6)+dot(q,'var(--orange)',5)+dot(r,'var(--orange)',5)+
+            '<rect x="'+(p[0]-6)+'" y="'+(p[1]-6)+'" width="12" height="12" fill="var(--blue)" stroke="white" stroke-width="2" transform="rotate(45 '+p+')"/>'+
+            label([a[0],a[1]+31],'起点')+label([c[0],c[1]+31],'终点')+
+            label([b[0],b[1]-20],'控制点','var(--blue)');
+          get('output').textContent=t.toFixed(2);
+          const pct = Math.round(t*100);
+          const description = t===0||t===1 ?
+            (t===0?'起点':'终点')+'处，蓝色菱形与端点重合。' :
+            '从左向右，两个橙点各走完所在虚线的 '+pct+'%，蓝色菱形也走完两点间连线的 '+pct+'%。';
+          if (get('figcaption').textContent!==description) get('figcaption').textContent=description;
+          pin.setAttribute('aria-label','控制点，横向 '+Math.round(x*100)+'%，纵向 '+Math.round(y*100)+'%。方向键移动，回车还原。');
+        }
+        function move(nx,ny) {
+          x=clamp(nx,.18,.78);
+          y=clamp(ny,.14,.40);
+          render();
+        }
+        let drag;
+        pin.onpointerdown = e => {
+          if (!e.isPrimary || e.button!==0) return;
+          drag = {x,y,cx:e.clientX,cy:e.clientY,moved:false};
+          pin.setPointerCapture(e.pointerId);
+        };
+        pin.onpointermove = e => {
+          if (!drag || !pin.hasPointerCapture(e.pointerId)) return;
+          const box=svg.getBoundingClientRect();
+          const dx=e.clientX-drag.cx, dy=e.clientY-drag.cy;
+          if (!drag.moved && Math.hypot(dx,dy)<3) return;
+          drag.moved=true;
+          move(drag.x+dx/box.width,drag.y+dy/box.height);
+        };
+        pin.onkeydown = e => {
+          const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+          if (!delta) return;
+          e.preventDefault();
+          move(x+delta[0]*.01,y+delta[1]*.01);
+        };
+        pin.onclick = e => { if (!drag?.moved || e.detail===0) move(...initial); };
+        get('.leaf-reset').onclick = () => {
+          range.value=range.defaultValue;
+          leaf.checked=leaf.defaultChecked;
+          move(...initial);
+        };
+        range.oninput=leaf.onchange=render;
+        new ResizeObserver(render).observe(svg);
+        render();
+      });
       </script>
     </div>
   </section>
@@ -1091,8 +1360,8 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
       </div>
     </div>
     <script>
-    (() => {
-      const root = document.querySelector('.wave-study');
+    document.querySelectorAll('.wave-study:not([data-viz-ready])').forEach(root => {
+      root.dataset.vizReady = '';
       const svg = root.querySelector('svg');
       const buttons = [...root.querySelectorAll('button')];
       buttons.forEach((button,i)=>button.addEventListener('click',()=>{
@@ -1120,7 +1389,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
             '<text x="'+v+'" y="110">'+(i?'2.5':'0.5')+' 秒</text>').join('');
       }
       new ResizeObserver(([entry])=>{ if(entry.contentRect.width) plot(entry.contentRect.width); }).observe(svg);
-    })();
+    });
     </script>
   </section>
 </main>
@@ -1130,37 +1399,6 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
   <div class="lightbox-stage" id="lightbox-stage"></div>
 </div>
 
-
 <script src="../assets/interactions.js"></script>
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  let state = 0, count = 0;
-  function render(title, message) {
-    $('value').textContent = state;
-    $('count').textContent = count;
-    $('stage-title').textContent = title;
-    $('stage-text').textContent = message;
-  }
-  $('step').addEventListener('click', () => {
-    const before = state;
-    state += 1; count += 1;
-    render('第 ' + count + ' 次状态转移', before + ' + 1 = ' + state + '，新状态已保存。');
-  });
-  $('reset').addEventListener('click', () => {
-    state = 0; count = 0;
-    render('等待开始', '状态初始化为 0。');
-  });
-})();
-</script>
-
-<script>
-// SPECIMEN: visual-scientific
-(()=>{const $=id=>document.getElementById(id); const rpm=$('rpm'), angle=$('angle');function calc(){const r=+rpm.value,a=+angle.value,t=60000/r;$('rpm-label').textContent=r+' RPM';$('angle-label').textContent=a+'°';$('period').textContent=t.toFixed(2)+' ms';$('delay').textContent=(t*a/360).toFixed(2)+' ms';$('avg').textContent=(t/2).toFixed(2)+' ms';$('waitbar').setAttribute('width',355*a/360);$('sweep-group').setAttribute('transform',`rotate(${-a-15} 260 215)`);}rpm.addEventListener('input',calc);angle.addEventListener('input',calc);calc();})();
-// SPECIMEN: visual-interactive
-(()=>{const memory=document.querySelector('#visual-cache-memory'),cache=document.querySelector('#visual-cache-cache'),status=document.querySelector('#visual-cache-status'),note=document.querySelector('#visual-cache-simnote');let line=null,selected=null;const hex=n=>'0x'+n.toString(16).toUpperCase().padStart(2,'0');for(let i=0;i<16;i++){let b=document.createElement('button');b.type='button';b.textContent=hex(i);b.addEventListener('click',()=>access(i));memory.append(b)}function draw(){[...memory.children].forEach((b,i)=>{b.classList.toggle('inblock',line!==null&&i>=line&&i<line+4);b.classList.toggle('chosen',i===selected);b.setAttribute('aria-pressed',String(i===selected))});cache.replaceChildren();for(let k=0;k<4;k++){let cell=document.createElement('div');cell.className='cache-cell'+(line===null?' empty':line+k===selected?' chosen':'');cell.textContent=line===null?'—':hex(line+k);cache.append(cell)}}function access(i){let next=Math.floor(i/4)*4,hit=line===next,old=line;line=next;selected=i;status.textContent=hit?'HIT · 命中':'MISS · 未命中';status.className='simstatus'+(hit?' hit':'');note.textContent=hit?hex(i)+' 已经在 '+hex(line)+'–'+hex(line+3)+' 这一行中，无需再次填充。': '读取 '+hex(i)+'：'+(old===null?'填入':'替换为')+'整个 '+hex(line)+'–'+hex(line+3)+' 块。';draw()}document.querySelector('#visual-cache-reset').addEventListener('click',()=>{line=null;selected=null;status.textContent='尚未访问';status.className='simstatus idle';note.textContent='Cache 已清空。点击任意地址重新开始。';draw()});draw();})();
-// SPECIMEN: visual-mixed
-(()=>{const img=document.getElementById('gallery-drive-photo'),fallback=document.getElementById('gallery-photo-fallback');function failed(){img.hidden=true;fallback.hidden=false;}img.addEventListener('error',failed);if(img.complete&&!img.naturalWidth)failed();})();
-</script>
 </body>
 </html>

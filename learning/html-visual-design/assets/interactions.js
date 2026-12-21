@@ -327,9 +327,11 @@
     });
 
     // Image / diagram lightbox. The shell is created only when a zoomable element exists.
+    var interactive = 'a, button, input, select, textarea, label, summary, [contenteditable], [role="button"], [role="slider"]';
     var zoomables = Array.prototype.slice.call(document.querySelectorAll('main img, [data-zoom]')).filter(function (el) {
-      var owner = el.closest('[data-zoom]');
-      return !(el.matches('img') && owner && owner !== el);
+      // Linked images and images inside controls keep their native action.
+      if (el.parentElement.closest(interactive)) return false;
+      return !el.matches('img') || !el.parentElement.closest('[data-zoom]');
     });
     if (!zoomables.length) return;
 
@@ -423,7 +425,7 @@
       lightboxStage.replaceChildren(clone);
       lightbox.hidden = false;
       document.body.classList.add('lightbox-open');
-      lastFocus = document.activeElement;
+      lastFocus = target;
       lightboxClose.focus();
     }
 
@@ -431,19 +433,22 @@
       lightbox.hidden = true;
       lightboxStage.replaceChildren();
       document.body.classList.remove('lightbox-open');
-      if (lastFocus) lastFocus.focus({ preventScroll: true });
+      if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+      lastFocus = null;
     }
 
     zoomables.forEach(function (el) {
       el.classList.add('zoomable');
       if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
       el.addEventListener('click', function (e) {
-        if (e.target.closest('a, button')) return;
+        var control = e.target.closest(interactive);
+        if (e.defaultPrevented || (control && control !== el)) return;
         e.preventDefault();
         e.stopPropagation();
         openLightbox(el);
       });
       el.addEventListener('keydown', function (e) {
+        if (e.defaultPrevented || e.target !== el || el.matches('button, a')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           openLightbox(el);
@@ -455,7 +460,17 @@
     });
     lightboxClose.addEventListener('click', closeLightbox);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Tab') {
+        var stops = lightbox.querySelectorAll('button:enabled, a[href], [tabindex="0"]');
+        var first = stops[0] || lightboxClose;
+        var last = stops[stops.length - 1] || lightboxClose;
+        if (!lightbox.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
     });
   }
 

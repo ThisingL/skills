@@ -115,6 +115,25 @@ For example, a local rule such as `.wave-study p { max-width: 44em; }` leaves th
 
 **Keep examples portable.** Borrow the matching stylesheet, markup and local script together. Scope selectors and IDs to the new instance, including SVG patterns and markers. Styles needed by a zoomed SVG should also match its clone outside the original container. Move example controls only when the interaction itself serves the content.
 
+### Repeated and draggable figures
+
+The [leaf](components.html#visual-curve) and [binary search](components.html#visual-execution) examples can be reused side by side. Keep each figure's state in its own closure. The gallery section ID is only a link target. Copy the inner example and use a unique anchor for each enclosing section.
+
+```js
+document.querySelectorAll('.example:not([data-viz-ready])').forEach(root => {
+  root.dataset.vizReady = '';
+  const slider = root.querySelector('input');
+  const value = root.querySelector('output');
+  const draw = () => { value.textContent = slider.value; };
+  slider.addEventListener('input', draw);
+  draw();
+});
+```
+
+Run this after the markup is available. In an incremental document, preserve earlier state and initialize any new instances. Each SVG paint server still needs a document-wide unique ID. See [page detail](components.html#visual-detail) for local pattern references.
+
+For direct manipulation, keep the drag target stable while updating the drawing. Capture the pointer, measure displacement in the displayed coordinate system and support arrow keys and reset. In the leaf example the SVG fits its box exactly. For letterboxed or transformed artwork convert pointer coordinates through the inverse screen transform. Keep dragging and zooming on separate targets.
+
 ### Retrieved images and original figures
 
 External images may be loaded directly through valid image URLs. Downloading or embedding them is optional.
@@ -148,7 +167,7 @@ Use actual image and source URLs. Include concise attribution where practical an
 
 ## Interaction requirements
 
-- Content images and diagrams marked `data-zoom` open an in-page modal preview on click or Enter. Close with the close button, backdrop click, or Escape; return focus to the trigger. Use the supplied `.lightbox` styles; the shell is created automatically when absent, so no external library or boilerplate markup is required.
+- Plain content images and diagrams marked `data-zoom` open an in-page preview on click, Enter or Space. Links and nested controls retain their own actions. Tab and Shift+Tab stay inside the preview. Dismiss with the close button, backdrop or Escape to return focus to the trigger. The shared script creates the shell if absent.
 - Every code block gets a click-to-copy button (`.copy-code`, auto-injected into `.code-wrap`). Use the Clipboard API with an `execCommand` fallback for `file://`; check the fallback return value and surface failure instead of showing a success state. Keep horizontal scrolling intact.
 - The progress bar and lightbox labels should match the document language, not leak Chinese into an English page.
 - Motion stays purposeful; autoplay needs a pause control and must not start on page load.
