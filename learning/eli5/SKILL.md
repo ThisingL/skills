@@ -1,8 +1,8 @@
 ---
 name: eli5
-description: "Explain unfamiliar or complex topics in an intuitive, accessible, and technically accurate way through visual explanations. Use when the user invokes ELI5 or wants an approachable introduction to a topic. Do not activate for ordinary explanation, summary, or teaching requests; when uncertain, do not activate this skill."
+description: "Explain unfamiliar or complex topics in an intuitive, accessible, and technically accurate way through visual explanations. Use only when the user explicitly invokes ELI5 or explicitly asks to use this skill. Do not activate merely because the user wants an approachable introduction to a topic, or for ordinary explanation, summary, or teaching requests; when uncertain, do not activate this skill."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # ELI5
@@ -36,5 +36,7 @@ If the required foundation cannot be located or accessed, disclose the limitatio
 ## Delivery
 
 Deliver a standalone introductory HTML explanation using the required HTML foundation. Embed its canonical assets in the final document and keep the explanation focused on the minimum conceptual framework needed for a useful initial understanding.
+
+Before delivery, consider whether the reader could use the explanation to reason about a simple unfamiliar case, and whether any essential conceptual link is still missing. Use this only as an internal completeness check—do not add an exercise or a feedback workflow.
 
 The task is complete once the requested explanation has been delivered.
