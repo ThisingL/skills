@@ -98,7 +98,7 @@
 |:------|:-----|
 | [nuwa-skill](./tools/nuwa-skill/SKILL.md) | 【女娲】 输入人名或模糊需求，自动深度调研并提炼思维框架，生成可运行的人物 Skill |
 | [find-skills](./tools/find-skills/SKILL.md) | 发现和安装 agent skills，寻找可扩展功能时触发 |
-| [writing-skills](./tools/writing-skills/SKILL.md) | 创建、编辑、验证 skills 的元技能，遵循 TDD 流程 |
+| [writing-skills](./tools/writing-skills/SKILL.md) | 创建、编辑、验证 skills 的元技能，遵循 TDD 流程（仅显式点名或明确要求使用时调用） |
 
 ---
 

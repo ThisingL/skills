@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: Use when creating new skills, editing existing skills, or verifying skills work before deployment
+description: "Use only when the user explicitly mentions writing-skills or asks to use this skill. Do not activate just because a task involves creating, editing, or verifying a skill."
 ---
 
 # Writing Skills
