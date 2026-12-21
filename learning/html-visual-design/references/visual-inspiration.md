@@ -4,7 +4,27 @@ A companion guide for exploring expressive visual explanations.
 
 This document expands the visual vocabulary demonstrated in `components.html` through illustration techniques, media choices, composition ideas, and exemplary explanatory works. The gallery supplies concrete specimens and implementation examples; this guide explains broader possibilities.
 
-Borrow techniques and explanatory ideas while preserving the canonical design language of HTML Explainer. Neither the gallery nor this guide defines an exhaustive catalog or mandatory workflow.
+Borrow techniques and explanatory ideas while preserving the canonical design language of HTML Visual Design. Neither the gallery nor this guide defines an exhaustive catalog or mandatory workflow.
+
+## Find an example by relationship
+
+Use the links to view a specimen. In the HTML source, search for its fragment ID without the `#`. The `SPECIMEN` comments identify the markup, local styles or script. Some examples keep a short script next to the markup. Read the matching parts together and adapt the relevant technique.
+
+| What should become visible? | Runnable example | Technique to borrow |
+| --- | --- | --- |
+| Which parts fit together? | [Disk assembly](components.html#visual-engineering) | Cutaway, depth cues and leader lines |
+| Where does a block start and end? | [Cache line](components.html#visual-spatial) | Axonometric blocks and aligned boundaries |
+| How do two parameters affect a result? | [Rotational delay](components.html#visual-scientific) | One calculation drives an angle, a length and a readout |
+| How do two paths differ? | [Read trajectories](components.html#visual-sketch) | Trace the paths in the same coordinate system |
+| What corresponds to the real object? | [Photo and guide](components.html#visual-mixed) | Pair a photograph with an independent annotated drawing |
+| What persists after an action? | [Cache access](components.html#visual-interactive) | Show the changed state and the preceding action together |
+| What stays fixed across scales? | [Page and byte](components.html#visual-detail) | Magnify one region and track its coordinates in two spaces |
+| Why does a formula hold? | [Staircase proof](components.html#visual-math) | Preserve the count as a shape rotates and recombines |
+| How are weights distributed? | [Attention matrix](components.html#visual-matrix) | Select a row to see the same values as weighted links |
+| Why did the next step change? | [Binary search](components.html#visual-execution) | Tie a reversible snapshot to the active code line and its consequence |
+| How much space does the graphic need? | [One wave, two layouts](components.html#layout-study) | Change the plot width while keeping labels at reading size |
+
+For basic HTML patterns use Part I of the [gallery](components.html#type), including [code](components.html#code), [diagram zoom](components.html#diagram) and [controls](components.html#motion). The [design guide](design-system.md) covers markup and shared behaviors.
 
 ## 1. Dimensions of visual expression
 
@@ -108,17 +128,11 @@ Respect usage rights and include a source link where practical; a short attribut
 
 Generated illustrations may also be used when suitable tools are available, particularly for conceptual imagery. Precise technical relationships, numerical values, mathematical structures, and execution states require appropriate verification.
 
-## 5. Composition and readability
+## 5. Local composition
 
-An illustration does not need to be placed inside a uniform figure card.
+Try switching the [wave layout](components.html#layout-study) while watching the peak labels. A wide view makes the distance between peaks easy to scan. A short note alongside can keep the explanation close. The time scale changes on screen, while the labeled values and type size stay stable.
 
-It may occupy the full content width, sit alongside a short explanation, incorporate annotations directly, or form the primary visual focus of a section.
-
-Give complex figures sufficient space for their details and labels. Side-by-side layouts are useful only when both the illustration and the accompanying text remain comfortable to read.
-
-Avoid forcing figures into equal-width columns or repeatedly wrapping them in unnecessary containers.
-
-Visuals, captions, and surrounding prose should form a coherent composition.
+For [page detail](components.html#visual-detail), the selected row and column carry the position directly on the figure. For [binary search](components.html#visual-execution), a changing explanation sits next to the code and outside the copyable text. Both place annotations near the thing they explain. Adapt the proximity and visual weight to the content.
 
 ## 6. Exemplary works
 

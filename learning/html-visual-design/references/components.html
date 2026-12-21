@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML Explainer · 视觉词汇画廊</title>
+<title>HTML Visual Design · 视觉词汇画廊</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
 /* Gallery chrome — demo only, not part of the design system */
@@ -65,6 +65,85 @@ svg.gallery-hdd .mono-text{font-family:var(--mono)} svg.gallery-hdd .hair{stroke
 #visual-interactive .cache-cell{background:var(--greenbg);border-color:#a9d8c7;color:var(--green)} #visual-interactive .cache-cell.empty{background:#f0f3f6;color:var(--sub);border-color:var(--line)}
 #visual-interactive .simstat{display:flex;align-items:center;justify-content:space-between;gap:10px} #visual-interactive .simstatus{font:700 13px/1.5 var(--mono);color:var(--orange)} #visual-interactive .simstatus.hit{color:var(--green)} #visual-interactive .simstatus.idle{color:var(--sub)} #visual-interactive .simnote{min-height:74px;margin:12px 0 0;font-size:14px;color:var(--sub)}
 
+/* Linked diagrams */
+/* SPECIMEN: visual-detail */
+.vm-detail{margin:20px 0 0}
+.vm-detail svg{display:block;width:100%;height:auto}
+.vm-atlas{font:15px system-ui,sans-serif;fill:var(--sub)}
+.vm-atlas .name{font-size:17px;font-weight:650;fill:var(--ink)}
+.vm-atlas .addr{font:700 21px var(--mono)}
+.vm-detail label{display:flex;align-items:center;gap:20px;padding:15px 20px 0;border-top:1px solid var(--line)}
+.vm-detail input{min-width:0;flex:1;accent-color:var(--blue)}
+.vm-detail output{font:600 16px var(--mono);color:var(--blue);min-width:12ch;text-align:right}
+
+/* SPECIMEN: visual-math */
+.sum-proof{margin:16px 0 0}
+.sum-proof svg{display:block;width:100%;height:auto;font:16px system-ui,sans-serif;fill:var(--sub)}
+.sum-proof .sum-copy{transform:translateX(470px);transition:transform .42s ease-in-out .34s}
+.sum-proof .sum-rotate{transform-origin:242px 180px;transition:transform .32s ease-in-out}
+.sum-proof .sum-result{opacity:0;transition:opacity .14s}
+.sum-proof .sum-labels{transition:opacity .2s ease .78s}
+.sum-proof.joined .sum-copy{transform:translateX(0);transition-delay:.34s}
+.sum-proof.joined .sum-rotate{transform:rotate(180deg)}
+.sum-proof.joined .sum-result{opacity:1;transition-delay:.78s}
+.sum-proof.joined .sum-labels{opacity:0;transition-delay:0s}
+.sum-proof:not(.joined) .sum-copy{transition-delay:0s}
+.sum-proof:not(.joined) .sum-rotate{transition-delay:.44s}
+.sum-proof .sum-controls{display:flex;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+.sum-proof label{display:flex;align-items:center;gap:16px;flex:1}
+.sum-proof input{flex:1;accent-color:var(--blue)}
+.sum-proof output{color:var(--blue);font:700 16px var(--mono);width:3ch}
+.sum-proof button{min-width:9em}
+@media(prefers-reduced-motion:reduce){.sum-proof svg g{transition:none}}
+
+/* SPECIMEN: visual-matrix */
+.attention-demo{margin:24px 0 0}
+.attention-demo .att-pair{display:grid;grid-template-columns:1.09fr 1fr;gap:42px;align-items:center}
+.attention-demo table{border-spacing:4px;border-collapse:separate;table-layout:fixed}
+.attention-demo caption{text-align:left;color:var(--sub);font-size:14px;margin:0 0 8px 6px}
+.attention-demo th,.attention-demo td{padding:0;text-align:center;vertical-align:middle;background:transparent;border:0}
+.attention-demo th{font-size:15px;font-weight:500}
+.attention-demo td{height:46px;font:600 14px var(--mono);border-radius:5px}
+.attention-demo th button{border:0;width:100%;height:42px;background:transparent;color:var(--sub);padding:0;font-size:15px}
+.attention-demo th button[aria-pressed=true]{background:var(--bluebg);color:var(--blue)}
+.attention-demo th button[aria-pressed=true]::after{content:" ›"}
+.attention-demo td:hover{outline:2px solid var(--ink);outline-offset:1px}
+.attention-demo svg{display:block;width:100%;height:auto;font:16px system-ui,sans-serif;fill:var(--ink)}
+.attention-demo figcaption{border-top:1px solid var(--line);padding:16px 0 0;margin-top:20px;color:var(--sub)}
+
+/* SPECIMEN: visual-execution */
+.search-demo{margin:18px 0 0}
+.search-demo .trace-controls{display:flex;align-items:center;gap:10px}
+.search-demo select{font:600 15px var(--mono);color:var(--blue);background:white;padding:8px 12px;border:1px solid var(--line);border-radius:7px}
+.search-demo .trace-count{margin-right:auto;color:var(--sub);font-size:14px}
+.search-demo button:disabled{opacity:.45;cursor:default}
+.search-demo ol{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));list-style:none;gap:8px;text-align:center;margin:18px 0 24px;padding:0;font:14px/1.7 var(--mono)}
+.search-demo li{color:var(--sub)}
+.search-demo li b{display:block;padding:12px 0;border-radius:7px;background:var(--bluebg);color:var(--blue);font-size:21px}
+.search-demo li.out b{color:var(--sub);background:#f0f3f7;text-decoration:line-through}
+.search-demo li.mid b{background:var(--blue);color:white}
+.search-demo li.found b{background:var(--green);color:white}
+.search-demo li span{display:block;height:28px;font-weight:700;color:var(--blue);padding-top:4px}
+.search-demo .trace-pair{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;align-items:start}
+.search-demo .code-wrap{margin:0}
+.search-demo .trace-code>span{display:inline-block;min-width:100%}
+.search-demo .trace-code .running{background:#dceafb;box-shadow:-10px 0 #dceafb,inset 3px 0 var(--blue)}
+.search-demo .trace-note{margin-top:22px;border-left:3px solid var(--blue);padding:2px 0 2px 20px}
+.search-demo .trace-note .trace-label{font:600 14px/1.5 var(--mono);color:var(--blue)}
+.search-demo .trace-note h3{font-size:21px;margin:10px 0}
+.search-demo .trace-note p{color:var(--sub)}
+
+/* SPECIMEN: layout-study */
+.wave-study{margin:0}
+.wave-study .wave-tools{display:flex;gap:8px;align-items:center;margin:0 0 24px}
+.wave-study button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.wave-study h3{font-size:25px;line-height:1.4;margin:0 0 12px}
+.wave-study p{max-width:44em;margin:0;color:var(--sub);text-wrap:balance}
+.wave-study svg{width:100%;height:auto;display:block;font:15px system-ui,sans-serif;fill:var(--sub)}
+.wave-study .wave-field{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+.wave-study.side .wave-field{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:34px}
+.wave-study.side .wave-copy{grid-column:2;grid-row:1}
+.wave-study.side svg{grid-column:1;grid-row:1}
 </style>
 </head>
 <body>
@@ -73,7 +152,7 @@ svg.gallery-hdd .mono-text{font-family:var(--mono)} svg.gallery-hdd .hair{stroke
 
 <header class="gallery-top">
   <div class="wrap">
-    <span class="gallery-brand">HTML EXPLAINER <span>/ VISUAL VOCABULARY</span></span>
+    <span class="gallery-brand">HTML VISUAL DESIGN <span>/ VISUAL VOCABULARY</span></span>
     <span class="gallery-meta">NOT A PAGE TEMPLATE</span>
   </div>
 </header>
@@ -82,13 +161,15 @@ svg.gallery-hdd .mono-text{font-family:var(--mono)} svg.gallery-hdd .hair{stroke
 Part II #visual-engineering (structural geometry), #visual-spatial (axonometric blocks),
 #visual-scientific (parametric scientific model), #visual-sketch (annotated sketch),
 #visual-mixed (external image + independent annotated SVG), #visual-interactive (state model).
+#visual-detail (Page detail), #visual-math (Geometric proof), #visual-matrix (Attention weights), #visual-execution (Binary search).
+Part III #layout-study (wide figure and asymmetric text).
 Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy gallery chrome. -->
 <main class="wrap gallery">
   <section class="gallery-intro">
     <div class="kicker">REFERENCE / VISUAL VOCABULARY, NOT PAGE OUTLINE</div>
     <h1>视觉词汇画廊</h1>
-    <p>Part I 展示基础 UI，Part II 展示有知识内容的图解样张。借鉴视觉手法和实现，不复制页面骨架；这些例子不是白名单。</p>
-    <p class="small">图解索引：<a href="#visual-engineering">工程</a> · <a href="#visual-spatial">轴测</a> · <a href="#visual-scientific">科学</a> · <a href="#visual-sketch">白板</a> · <a href="#visual-mixed">混合媒介</a> · <a href="#visual-interactive">交互模型</a></p>
+    <p>Part I 展示基础 UI，Part II 展示知识图解，Part III 比较局部图文排版。借鉴视觉手法和实现，不复制页面骨架；这些例子不是白名单。</p>
+    <p class="small">图解索引：<a href="#visual-engineering">工程</a> · <a href="#visual-spatial">轴测</a> · <a href="#visual-scientific">科学</a> · <a href="#visual-sketch">白板</a> · <a href="#visual-mixed">混合媒介</a> · <a href="#visual-interactive">交互模型</a> · <a href="#visual-detail">局部放大</a> · <a href="#visual-math">几何证明</a> · <a href="#visual-matrix">注意力矩阵</a> · <a href="#visual-execution">二分查找</a> · <a href="#layout-study">图文排版</a></p>
   </section>
 
   <div class="gallery-part"><div class="kicker">PART I / UI COMPONENTS</div><h2>基础 UI 组件</h2><p class="small">基础视觉语言与公共交互的使用参考。</p></div>
@@ -702,6 +783,345 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
       <p class="lead">点击任意地址，观察单行 Cache 的填充、命中与替换。先访问 0x0A，再访问 0x0B，再访问 0x02；模型仅模拟读取和未命中分配。</p>
       <div class="simgrid"><div><strong>主存 · 16 Bytes</strong><p class="small">点击任一地址，执行一次读取。</p><div class="mem-grid" id="visual-cache-memory"></div><div class="legend"><span><i class="dot" style="background:#235caa"></i>请求字节</span><span><i class="dot" style="background:#eaf2ff;border:1px solid #aac9f5"></i>所在块</span></div></div><div><div class="simstat"><strong>Cache · 1 行</strong><span aria-live="polite" class="simstatus idle" id="visual-cache-status">尚未访问</span></div><div class="cache-grid" id="visual-cache-cache"></div><div aria-live="polite" class="simnote" id="visual-cache-simnote">先点击 0x0A，再点击 0x0B，观察第二次读取是否命中。</div><div class="buttons"><button id="visual-cache-reset" type="button">清空 Cache</button></div></div></div>
     </div>
+  </section>
+  <!-- Linked diagrams -->
+  <!-- SPECIMEN: visual-detail | 局部放大 / Page detail -->
+  <section class="specimen visual-specimen" id="visual-detail">
+    <div class="spec-head"><span class="spec-no">15</span><span class="spec-name">局部放大 / Page detail</span><span class="spec-note">页与字节 · 保留偏移</span></div>
+    <div class="spec-body">
+      <p class="lead">把一页缩小到 256 字节。页表将虚拟页 2 映射到物理页框 5。拖动滑块，观察同一个字节在两个地址空间中的位置。</p>
+      <figure class="vm-detail">
+        <div data-zoom role="button" aria-label="放大地址翻译图">
+          <svg class="vm-atlas" viewBox="0 0 954 366" role="img" aria-label="虚拟页 2 映射到物理页框 5，中间按行展开这一页里的 256 个字节" text-anchor="middle">
+            <defs>
+              <pattern id="vm-tile" width="15" height="15" patternUnits="userSpaceOnUse">
+                <rect width="13" height="13" rx="2.5" fill="#e8edf4"/>
+              </pattern>
+            </defs>
+            <text class="name" x="110" y="25">虚拟地址空间</text>
+            <text class="name" x="477" y="25">页内放大 · 每格 1 字节</text>
+            <text class="name" x="844" y="25">物理内存</text>
+            <path d="M189 184 L357 60 V300 L189 236Z" fill="var(--bluebg)" stroke="#96b7df" stroke-dasharray="4 4"/>
+            <path d="M597 60 L765 212 V234 L597 300Z" fill="var(--greenbg)" stroke="#95caba" stroke-dasharray="4 4"/>
+            <g class="bands"></g>
+            <g transform="translate(357 60)">
+              <rect width="240" height="240" fill="url(#vm-tile)"/>
+              <g class="cursor">
+                <rect class="row" width="238" height="13" fill="var(--blue)" opacity=".16"/>
+                <rect class="col" width="13" height="238" fill="var(--green)" opacity=".2"/>
+                <rect class="byte" width="15" height="15" rx="3" fill="var(--orange)" stroke="#fff" stroke-width="2"/>
+                <text class="rowNo" x="-18" fill="var(--blue)"></text>
+                <text class="colNo" y="-7" fill="var(--green)"></text>
+              </g>
+            </g>
+            <text class="addr va" x="110" y="339" fill="var(--blue)"></text>
+            <text class="detail" x="477" y="339"></text>
+            <text class="addr pa" x="844" y="339" fill="var(--green)"></text>
+          </svg>
+        </div>
+        <label>页内偏移 <input type="range" min="0" max="255" value="166" aria-label="页内偏移，单位字节"><output></output></label>
+      </figure>
+      <script>
+      (() => {
+        const root = document.querySelector('.vm-detail');
+        const get = s => root.querySelector(s);
+        const slider = get('input');
+        function band(x, count, index, name, color) {
+          const step = 240 / count;
+          return Array.from({length:count}, (_,i) => {
+            const y = 60 + i * step, on = i === index;
+            return '<rect x="'+x+'" y="'+(y+3)+'" width="158" height="'+(step-6)+'" rx="5" fill="'+(on ? color : '#f0f3f7')+'"/>'+
+              '<text x="'+(x+79)+'" y="'+(y+step/2+5)+'" fill="'+(on ? '#fff' : 'var(--sub)')+'">'+name+' '+i+'</text>';
+          }).join('');
+        }
+        get('.bands').innerHTML = band(31,4,2,'虚拟页','var(--blue)') + band(765,8,5,'页框','var(--green)');
+        function render() {
+          const n = Number(slider.value), row = n >> 4, col = n % 16;
+          const hex = n.toString(16).toUpperCase().padStart(2,'0');
+          get('.row').setAttribute('y', row*15);
+          get('.col').setAttribute('x', col*15);
+          get('.byte').setAttribute('x', col*15-1);
+          get('.byte').setAttribute('y', row*15-1);
+          get('.rowNo').setAttribute('y', row*15+12);
+          get('.colNo').setAttribute('x', col*15+6);
+          get('.rowNo').textContent = row;
+          get('.colNo').textContent = col;
+          get('.va').textContent = '0x02'+hex;
+          get('.pa').textContent = '0x05'+hex;
+          get('.detail').textContent = row+' × 16 + '+col+' = '+n+' 字节';
+          get('output').textContent = n+' / 0x'+hex;
+          get('svg').setAttribute('aria-label','虚拟地址 0x02'+hex+' 映射到物理地址 0x05'+hex+'，偏移 '+n+' 字节');
+        }
+        slider.addEventListener('input',render);
+        render();
+      })();
+      </script>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-math | 几何证明 / Geometric proof -->
+  <section class="specimen visual-specimen" id="visual-math">
+    <div class="spec-head"><span class="spec-no">16</span><span class="spec-name">几何证明 / Geometric proof</span><span class="spec-note">拆分 · 旋转 · 公式联动</span></div>
+    <div class="spec-body">
+      <p class="lead">从 1 加到 n 的和记为 S。拆开矩形，看看两份相同的阶梯如何拼成 n 行、每行 n + 1 格的矩形。</p>
+      <figure class="sum-proof joined">
+        <svg viewBox="0 -12 954 390" role="img" text-anchor="middle" aria-label="两份等大的阶梯拼成一个矩形">
+          <g class="sum-original" fill="var(--blue)"></g>
+          <g class="sum-copy"><g class="sum-rotate" fill="var(--green)"></g></g>
+          <g class="sum-labels" aria-hidden="true">
+            <text x="242" y="348" fill="var(--blue)">原来的阶梯</text>
+            <text x="712" y="348" fill="var(--green)">同样的一份</text>
+          </g>
+          <g class="sum-result">
+            <path class="sum-rule" fill="none" stroke="#91a2b6" stroke-width="1.5"/>
+            <text class="sum-width" x="242" y="22"></text>
+            <text class="sum-height" y="186" text-anchor="end"></text>
+            <g text-anchor="start" transform="translate(502 0)">
+              <text y="87">两份阶梯拼成的矩形</text>
+              <text y="146" fill="var(--ink)" font-size="35" font-family="Georgia,serif">2S = n × (n + 1)</text>
+              <path d="M0 181H366" stroke="var(--line)"/>
+              <text y="230">其中一份占一半</text>
+              <text class="sum-equation" y="288" fill="var(--blue)" font-size="31" font-family="Georgia,serif"></text>
+            </g>
+          </g>
+        </svg>
+        <div class="sum-controls">
+          <label>阶梯层数 n <input type="range" min="2" max="12" value="6"><output>6</output></label>
+          <button type="button" class="primary">拆开两份</button>
+        </div>
+        <figcaption class="small" aria-live="polite" style="margin-top:14px"></figcaption>
+      </figure>
+      <script>
+      (() => {
+        const root = document.querySelector('.sum-proof');
+        const get = s => root.querySelector(s);
+        function draw() {
+          const n = Number(get('input').value), joined = root.classList.contains('joined');
+          // Fit the entire diagonal inside the viewBox even midway through the turn.
+          const step = 380 / Math.hypot(n,n+1);
+          const x = 242-step*(n+1)/2, y = 180-step*n/2;
+          let cells = '', marks = '';
+          for (let row=0; row<n; row++) {
+            for (let col=0; col<=row; col++) {
+              cells += '<rect x="'+(x+col*step+1.5)+'" y="'+(y+row*step+1.5)+'" width="'+(step-3)+'" height="'+(step-3)+'" rx="3"/>';
+              marks += '<circle cx="'+(x+(col+.5)*step)+'" cy="'+(y+(row+.5)*step)+'" r="'+(step*.065)+'" fill="white" opacity=".78"/>';
+            }
+          }
+          get('.sum-original').innerHTML = cells;
+          get('.sum-rotate').innerHTML = cells + marks;
+          get('.sum-rule').setAttribute('d','M'+x+' 37v-6H'+(484-x)+'v6 M'+(x-5)+' '+y+'h-6V'+(360-y)+'h6');
+          get('.sum-height').setAttribute('x',x-20);
+          get('.sum-height').textContent = n+' 行';
+          get('.sum-width').textContent = (n+1)+' 列';
+          get('.sum-equation').textContent = 'S = '+n+' × '+(n+1)+' ÷ 2 = '+n*(n+1)/2;
+          get('output').textContent = n;
+          get('button').textContent = joined ? '拆开两份' : '旋转并拼合';
+          const caption = joined ? '每行都有 '+(n+1)+' 格。带白点的阶梯和原来的阶梯各占 '+n*(n+1)/2+' 格。' :
+            '每份从上到下依次有 1 到 '+n+' 格。把右边的一份转过半圈，正好补上左侧的空缺。';
+          get('figcaption').textContent = caption;
+          get('svg').setAttribute('aria-label',caption);
+        }
+        get('input').addEventListener('input',draw);
+        get('button').addEventListener('click',() => { root.classList.toggle('joined'); draw(); });
+        draw();
+      })();
+      </script>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-matrix | 注意力矩阵 / Attention weights -->
+  <section class="specimen visual-specimen" id="visual-matrix">
+    <div class="spec-head"><span class="spec-no">17</span><span class="spec-name">注意力矩阵 / Attention weights</span><span class="spec-note">热力图 · 连线权重</span></div>
+    <div class="spec-body">
+      <p class="lead">点击行首的词，比较它分给各个词的权重。示例使用手工设定的单头双向注意力权重，每行之和为 100%。</p>
+      <figure class="attention-demo">
+        <div class="att-pair">
+          <table>
+            <caption>行是查询词，列是它关注的词</caption>
+            <thead></thead><tbody></tbody>
+          </table>
+          <svg viewBox="0 0 420 322" role="img" aria-label="当前查询词的注意力分布"></svg>
+        </div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <script>
+      (() => {
+        const root = document.querySelector('.attention-demo');
+        const words = ['小猫','在','窗边','晒','太阳'];
+        // Invented percentages for a single unmasked attention head.
+        const weights = [[42,6,14,26,12],[18,12,54,10,6],[11,38,21,21,9],[32,5,12,7,44],[14,3,11,51,21]];
+        const get = s => root.querySelector(s);
+        get('thead').innerHTML = '<tr><th>查询</th>'+words.map(w=>'<th scope="col">'+w+'</th>').join('')+'</tr>';
+        function cell(v) {
+          const dark = v>=40;
+          const color = 'hsl(213 59% '+Math.max(24, (dark?91:98)-v*1.02)+'%)';
+          return '<td style="background:'+color+';color:'+(dark?'white':'var(--ink)')+'">'+v+'%</td>';
+        }
+        get('tbody').innerHTML = weights.map((row,i)=>
+          '<tr><th scope="row"><button type="button">'+words[i]+'</button></th>'+row.map(cell).join('')+'</tr>').join('');
+        const buttons = [...root.querySelectorAll('button')];
+        function select(i) {
+          const row = weights[i], max = row.indexOf(Math.max(...row));
+          buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+          const bands = row.map((v,k) => {
+            const y=58+55*k, color=k===max?'var(--green)':'var(--blue)';
+            return '<path d="M95 168 C175 168 182 '+y+' 267 '+y+'" fill="none" stroke="'+color+'" stroke-opacity=".65" stroke-width="'+v*.45+'"/>'+
+              '<circle cx="267" cy="'+y+'" r="4" fill="'+color+'"/>'+
+              '<text x="286" y="'+(y+6)+'">'+words[k]+'</text>'+
+              '<text x="400" y="'+(y+6)+'" text-anchor="end" fill="'+color+'" font-weight="700">'+v+'%</text>';
+          });
+          const svg = get('svg');
+          svg.innerHTML = '<text x="13" y="21" fill="var(--sub)" font-size="14">线越粗，分到的权重越大</text>'+
+            bands.join('')+'<rect x="4" y="145" width="92" height="46" rx="23" fill="var(--bluebg)"/>'+
+            '<text x="50" y="174" text-anchor="middle" font-weight="700" fill="var(--blue)">'+words[i]+'</text>';
+          const text='「'+words[i]+'」这一行合计 100%。其中「'+words[max]+'」占比最高，分到 '+row[max]+'%。';
+          svg.setAttribute('aria-label',text);
+          get('figcaption').textContent=text;
+        }
+        buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+        select(3);
+      })();
+      </script>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: visual-execution | 二分查找 / Binary search -->
+  <section class="specimen visual-specimen" id="visual-execution">
+    <div class="spec-head"><span class="spec-no">18</span><span class="spec-name">二分查找 / Binary search</span><span class="spec-note">区间收缩 · 代码旁注</span></div>
+    <div class="spec-body">
+      <p class="lead">每次检查一个中点。用前进和后退观察候选区间、比较结果和代码分支怎样一起变化。</p>
+      <div class="search-demo">
+        <div class="trace-controls">
+          <label>查找 <select aria-label="查找目标"><option>23</option><option>17</option><option>2</option><option>47</option><option>16</option></select></label>
+          <span class="trace-count"></span>
+          <button class="prev" type="button">上一步</button>
+          <button class="next primary" type="button">下一步</button>
+          <button class="reset" type="button">重置</button>
+        </div>
+        <ol aria-label="已排序数组，L 和 R 标出左右边界，M 标出中点"></ol>
+        <div class="trace-pair">
+          <pre data-label="search.py"><code class="trace-code"><span><span class="tok-k">def</span> <span class="tok-f">find</span>(a, target):</span>
+<span>    L, R = 0, len(a) - 1</span>
+<span>    <span class="tok-k">while</span> L &lt;= R:</span>
+<span>        M = (L + R) // 2</span>
+<span>        <span class="tok-k">if</span> a[M] == target:</span>
+<span>            <span class="tok-k">return</span> M</span>
+<span>        <span class="tok-k">if</span> a[M] &lt; target:</span>
+<span>            L = M + 1</span>
+<span>        <span class="tok-k">else</span>:</span>
+<span>            R = M - 1</span>
+<span>    <span class="tok-k">return</span> -1</span></code></pre>
+          <aside class="trace-note" aria-live="polite" aria-atomic="true">
+            <div class="trace-label"></div><h3></h3><p></p>
+          </aside>
+        </div>
+      </div>
+      <script>
+      (() => {
+        const root = document.querySelector('.search-demo');
+        const get = s => root.querySelector(s);
+        const values = [2,5,8,12,16,23,29,38,47];
+        const lines = [...root.querySelectorAll('.trace-code > span')];
+        let frames, index;
+        function trace(target) {
+          const states = [];
+          let L = 0, R = values.length - 1;
+          while (L <= R) {
+            const M = Math.floor((L+R)/2), v = values[M];
+            if (v === target) {
+              states.push({L,R,M,line:6,title:'找到了，返回下标 '+M, note:'中点的值正好是 '+target+'。数组从 0 开始计数，这是第 '+(M+1)+' 个元素。'});
+              return states;
+            }
+            const right = v < target;
+            states.push({L,R,M,line:right?8:10,title:v+(right?' < ':' > ')+target,
+              note:right ? '中点及其左侧的数都小于目标。下一步把左边界 L 移到下标 '+(M+1)+'。' :
+                           '中点及其右侧的数都大于目标。下一步把右边界 R 移到下标 '+(M-1)+'。'});
+            if (right) L = M+1;
+            else R = M-1;
+          }
+          states.push({L,R,M:null,line:11,title:'区间为空，返回 −1',note:'左边界已经越过右边界。所有候选值都已排除，数组中没有 '+target+'。'});
+          return states;
+        }
+        function render() {
+          const {L,R,M,line,title,note} = frames[index];
+          get('ol').innerHTML = values.map((v,i)=>{
+            const cls = i<L || i>R ? 'out' : i===M ? (line===6?'found':'mid') : '';
+            const pointers = [i===L?'L':'', i===M?'M':'', i===R?'R':''].filter(Boolean).join(' · ');
+            return '<li class="'+cls+'">'+i+'<b>'+v+'</b><span>'+pointers+'</span></li>';
+          }).join('');
+          lines.forEach((el,i)=>el.classList.toggle('running',i===line-1));
+          get('.trace-count').textContent = '第 '+(index+1)+' 步';
+          get('.trace-label').textContent = 'L = '+L+'　R = '+R+(M===null?'':'　M = '+M);
+          get('h3').textContent = title;
+          get('.trace-note p').textContent = note;
+          get('.prev').disabled = index===0;
+          get('.next').disabled = index===frames.length-1;
+        }
+        function reset() {
+          frames=trace(Number(get('select').value));
+          index=0;
+          render();
+        }
+        get('select').addEventListener('change',reset);
+        get('.reset').addEventListener('click',reset);
+        get('.prev').addEventListener('click',()=>{ index--; render(); });
+        get('.next').addEventListener('click',()=>{ index++; render(); });
+        reset();
+      })();
+      </script>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: layout-study | 同一内容的两种排版 -->
+  <section class="section-open" id="layout-study">
+    <div class="kicker">PART III / 图文排版</div>
+    <h2>一张图的两种排法</h2>
+    <p class="small">切换布局，留意波峰附近的标注。曲线随可用宽度重绘，文字保持原来的大小。另见<a href="#visual-execution">代码与同步旁注</a>。</p>
+    <div class="wave-study">
+      <div class="wave-tools" role="group" aria-label="切换图文布局">
+        <button type="button" aria-pressed="true">正文与宽图</button>
+        <button type="button" aria-pressed="false">左图与右注</button>
+      </div>
+      <div class="wave-field">
+        <div class="wave-copy">
+          <h3>两个波峰，相隔多久？</h3>
+          <p>这条曲线记录同一个点随时间的起伏。从一个波峰到下一个波峰，恰好过了 2 秒。我们把重复一次所需的时间叫作周期。</p>
+        </div>
+        <svg height="258" role="img" aria-label="两个连续波峰分别出现在 0.5 秒和 2.5 秒，周期是 2 秒" text-anchor="middle"></svg>
+      </div>
+    </div>
+    <script>
+    (() => {
+      const root = document.querySelector('.wave-study');
+      const svg = root.querySelector('svg');
+      const buttons = [...root.querySelectorAll('button')];
+      buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+        root.classList.toggle('side',i===1);
+        buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+      }));
+      // Recompute positions in CSS pixels. The labels keep their original size.
+      function plot(width) {
+        const x = t => 26+(width-58)*t/4;
+        const a = x(.5), b = x(2.5);
+        const path = Array.from({length:241},(_,i)=>{
+          const t = i / 60;
+          return (i?'L':'M')+x(t).toFixed(1)+' '+(140-68*Math.sin(Math.PI*t)).toFixed(1);
+        }).join(' ');
+        const ticks = [0,1,2,3,4].map(t =>
+          '<path d="M'+x(t)+' 62V218" stroke="var(--line)" stroke-dasharray="3 4"/>'+
+          '<text x="'+x(t)+'" y="242">'+t+' 秒</text>').join('');
+        svg.setAttribute('viewBox','0 0 '+width+' 258');
+        svg.innerHTML = ticks+
+          '<path d="M10 140H'+(width-12)+'" stroke="#97a6b7"/>'+
+          '<path d="'+path+'" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round"/>'+
+          '<path d="M'+a+' 65V38H'+b+'V65" fill="none" stroke="var(--green)" stroke-width="1.5"/>'+
+          '<text x="'+((a+b)/2)+'" y="25" fill="var(--green)" font-weight="700">一个周期 · 2 秒</text>'+
+          [a,b].map((v,i)=>'<circle cx="'+v+'" cy="72" r="6" fill="var(--green)" stroke="white" stroke-width="2"/>'+
+            '<text x="'+v+'" y="110">'+(i?'2.5':'0.5')+' 秒</text>').join('');
+      }
+      new ResizeObserver(([entry])=>{ if(entry.contentRect.width) plot(entry.contentRect.width); }).observe(svg);
+    })();
+    </script>
   </section>
 </main>
 

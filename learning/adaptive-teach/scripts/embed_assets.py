@@ -36,17 +36,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('html', type=Path)
     parser.add_argument('--foundation-dir', required=True, type=Path,
-                        help='html-explainer skill directory containing assets/style.css and assets/interactions.js')
+                        help='html-visual-design skill directory containing assets/style.css and assets/interactions.js')
     args = parser.parse_args()
     path = args.html.resolve(strict=True)
     foundation = args.foundation_dir
     if not foundation.is_dir():
-        parser.error(f'html-explainer foundation directory not found: {foundation}')
+        parser.error(f'html-visual-design foundation directory not found: {foundation}')
     foundation = foundation.resolve()
     with path.open('r', encoding='utf-8', newline='') as f:
         html = f.read()
-    css = read_asset(foundation / 'assets' / 'style.css', 'html-explainer CSS')
-    js = read_asset(foundation / 'assets' / 'interactions.js', 'html-explainer JavaScript')
+    css = read_asset(foundation / 'assets' / 'style.css', 'html-visual-design CSS')
+    js = read_asset(foundation / 'assets' / 'interactions.js', 'html-visual-design JavaScript')
     extra = read_asset(ROOT / 'assets' / 'classroom.css', 'adaptive-teach classroom CSS')
     result = embed(html, 'styles', '<style id="adaptive-teach-base">\n' + css + '\n</style>\n<style id="adaptive-teach-classroom">\n' + extra + '\n</style>')
     result = embed(result, 'scripts', '<script id="adaptive-teach-shared">\n' + js + '\n</script>')

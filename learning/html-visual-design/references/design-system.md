@@ -98,7 +98,22 @@ Give figures adequate space according to their complexity. Prefer the full avail
 
 Preserve coherent alignment, spacing, and visual hierarchy with the surrounding document. Content-specific illustrations may introduce their own visual techniques and colors when these serve an explanatory purpose.
 
-See `visual-inspiration.md` for optional visual ideas and references.
+### Local layout choices
+
+These examples apply to a figure or a passage. The surrounding document is free to use a different composition.
+
+| When the reader needs to… | Try | Example |
+| --- | --- | --- |
+| Scan a detailed drawing after reading a paragraph | Constrain the prose alone and let the figure use the full content width | [Wide figure](components.html#layout-study) |
+| Refer back and forth between a graphic and a short note | Give the graphic the larger column. Align the note with the relevant part of the graphic | [Side note](components.html#layout-study) |
+| Find a particular object in a dense view | Place the label at the object or use a leader to an uncluttered margin | [Page detail](components.html#visual-detail) |
+| Trace a branch in source code | Keep the explanation beside the code. Drive the highlighted line and note from the same state | [Execution trace](components.html#visual-execution) |
+
+For example, a local rule such as `.wave-study p { max-width: 44em; }` leaves the neighboring SVG free to expand. A grid with `minmax(0, 1.9fr) minmax(0, 1fr)` gives a short note less space than the plot. Adjust these values to the actual text. Look for awkward short final lines, wide gaps between related elements and accidental changes to the left margin. Keep custom spacing local to the passage.
+
+**Check final size.** An SVG with a 960-unit viewBox displayed at 600px scales a 16-unit label to 10px under uniform width scaling. Inspect at normal zoom. For a transformed SVG text element, its font size times `Math.hypot(ctm.c, ctm.d)` using `getScreenCTM()` estimates the on-screen em height in CSS pixels. If labels are hard to read, widen the figure, move a note into HTML or redraw the geometry at the available width. The wave example uses the last approach. Keep zoom for inspecting detail.
+
+**Keep examples portable.** Borrow the matching stylesheet, markup and local script together. Scope selectors and IDs to the new instance, including SVG patterns and markers. Styles needed by a zoomed SVG should also match its clone outside the original container. Move example controls only when the interaction itself serves the content.
 
 ### Retrieved images and original figures
 
@@ -148,5 +163,5 @@ Use actual image and source URLs. Include concise attribution where practical an
 - [ ] Unique IDs, including cloned SVG definitions, matching internal anchors, no remaining placeholders or broken controls.
 - [ ] Core document: embedded canonical CSS and JS, usable without essential network dependencies. External visual resources are allowed.
 - [ ] Images/diagrams open the modal preview and close via button, backdrop, and Escape; every code block copies successfully, and a failed copy reports failure.
-- [ ] Desktop Chrome inspected at 1440×900 (no mobile check by design); any implemented interactions tested, including reset and boundaries where applicable.
+- [ ] Desktop Chrome inspected at 1440×900 and 1280px wide. Check normal-size figures, adjacent text and transitions between surfaces. Exercise interactions, including reset, boundaries and intermediate frames where applicable.
 - [ ] User receives the real HTML file and any meaningful limitations.

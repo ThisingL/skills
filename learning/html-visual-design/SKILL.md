@@ -1,0 +1,60 @@
+---
+name: html-visual-design
+description: "Create or update explanatory HTML documents, visual walkthroughs, interactive learning artifacts and classrooms. Use directly or as the shared HTML foundation for another skill. Supplies the Crazy OS design language, visual examples, reusable CSS and JavaScript, and standalone delivery for desktop Chrome."
+metadata:
+  version: "1.5.0"
+---
+
+# HTML Visual Design
+
+Make knowledge visible in HTML while keeping a consistent visual identity across subjects. Let the material guide the composition, from a paragraph with one annotation to an interactive scientific figure.
+
+## Ownership
+
+When another skill supplies the scope, narrative, depth, publication boundary, output path or update policy, keep those decisions. Preserve deliberately withheld answers. A request for a new illustration or an addition to a classroom stays within that scope.
+
+When invoked directly, use the user's brief to decide what to explain and deliver. Respect explicit requests to depart from the visual defaults. There is no required page outline, teaching sequence, component list or illustration count.
+
+Use the requested language for headings, body, metadata, captions, diagram labels, controls and feedback. Keep technical names, quotations, code and paths intact. Set `<html lang>` correctly. Shared controls support Chinese and English. For other languages, use the `data-ui-*` overrides in the design guide.
+
+## Visual principles
+
+- **Keep a recognizable reading environment.** Use the supplied cool gray canvas, white reading surfaces, Kalam and LXGW WenKai GB Screen prose with system fallbacks, restrained borders, semantic accents and light code panels. Reserve decorative gradients for the serif hero title and reading progress. Avoid ornamental effects, heavy shadows, glass, neon and decorative motion.
+- **Keep the page quiet.** A hero is optional. For multiple sections, the sticky horizontal navigation is the default and the only page chrome above the content. Keep labels short. Omit sidebars, brand bars and second headers. Preserve the built-in scroll and overflow behavior.
+- **Let relationships shape the figure.** Look for something the reader could see, trace, compare or manipulate more easily than they could infer from prose. Draw the actual geometry, dependency, distribution or change when a set of labeled boxes would hide it. Let prose stand alone when it does the job.
+- **Compose freely.** Borrow, combine or invent visual techniques within the design language. Preserve a clear hierarchy, comfortable line lengths and consistent alignment across the page. Use `.section-open` for an open surface with the same content alignment as a white section. Give detailed figures the space their labels need, even when the surrounding text is narrower.
+- **Keep the representation honest.** Show meaningful changes in response to controls. Keep labels, geometry, numbers and explanations in sync. Identify illustrative data, simplifications and changes of scale where readers could mistake them for measurements. Use additional colors or gradients inside a figure when they encode information. Provide cues beyond color.
+
+Choose the medium that best shows the relationship. Draw, generate, retrieve or combine visuals as useful. Search for existing material when it would show the subject better. Direct image URLs, embedded resources and local files are allowed. Check relevance and usage rights, preserve important labels and include a source link where practical. Never invent a URL or attribution.
+
+## Resources
+
+For a new document or substantial visual work, read the actual [design guide](references/design-system.md) and inspect the relevant implementation before making visual decisions. For a small edit, inspect the affected content and its existing conventions.
+
+| Need | Where to look |
+| --- | --- |
+| Visual identity, component markup, language overrides and checks | [Design system](references/design-system.md) |
+| Available representations, techniques and worked examples | [Visual inspiration](references/visual-inspiration.md) |
+| Runnable UI, figure and interaction examples | [Component gallery](references/components.html) |
+| Exact visual defaults and shared behavior | [Stylesheet](assets/style.css) and [interaction script](assets/interactions.js) |
+
+For substantive figures or interactions, use the inspiration guide and inspect relevant gallery specimens. Search the gallery source for the specimen ID and its associated styles and script. Read only the useful examples. The gallery's frames, headings, order and demo labels belong to the gallery. Adapt the technique to the current subject.
+
+## Implementation
+
+**New document.** Obtain the complete canonical CSS and JavaScript from the asset files with file tools and embed each exactly once in the final HTML. Use the caller's embedding helper if it already does this. A remembered style or truncated preview cannot substitute for the files. The assets govern exact values and behavior if a reference differs.
+
+- Keep the core page usable locally without a build, framework, CDN, remote font or installed skill directory. External images, source links and intentional local references remain allowed.
+- Scope document-specific styles and scripts to the relevant content. Use unique IDs for anchors and SVG definitions. Let the shared script handle progress, navigation, code highlighting, copy and preview.
+- Supply escaped code in `<pre data-label="example.js"><code>…</code></pre>`. The script builds the light editor panel, labels and copy button. Use a filename or `data-lang` for highlighting. Keep horizontal overflow inside the panel.
+- Content images in `main` support preview automatically. For a zoomable diagram, put `data-zoom` on the graphic or its non-interactive wrapper and provide an accessible name. Keep live controls outside the preview trigger.
+- Use native controls and semantic headings, visible focus, meaningful labels and accessible descriptions. Make motion purposeful and user-controlled. Keep the information available without animation.
+
+**Existing document.** Inspect its embedded assets, links, identifiers, component conventions and working interactions first. Modify the requested region and its local behavior. Preserve compatible assets, existing anchors and unrelated content. Migrate an older visual baseline only when explicitly requested or required for this task, after checking compatibility.
+
+## Verification and delivery
+
+- For new pages, verify that the requested content is present, both shared assets are complete and shared behavior runs once. Check internal links and resource references.
+- For new pages and significant visual changes, inspect the rendered result in desktop Chrome when available at 1440×900 and 1280px wide. Check hierarchy, alignment, whitespace and legibility at normal zoom. Fix clipped labels, crossings, accidental overflow or details that only become readable in the lightbox. Desktop only. Omit mobile breakpoints and mobile testing.
+- Exercise the interactions used, including relevant boundary states, reset, keyboard operation, zoom dismissal and code copy. Check that the displayed result still matches the mechanism. See the design guide's checklist for specifics.
+- For a small text-only edit, check the affected text and links. Report any missing tools, assets or unverified behavior accurately. Deliver the actual HTML path or follow the caller's delivery convention.

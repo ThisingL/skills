@@ -13,9 +13,9 @@ Treat the reader as someone who lacks domain knowledge, not intellectual ability
 
 ## Required HTML Foundation
 
-`html-explainer` is the required visual and HTML foundation for this skill.
+`html-visual-design` is the required visual and HTML foundation for this skill.
 
-Before generating the HTML document, locate and read the actual `html-explainer/SKILL.md`. Follow its visual expression, design system, canonical asset, HTML implementation, and delivery guidelines.
+Before generating the HTML document, locate and read the actual `html-visual-design/SKILL.md`. Follow its visual expression, design system, canonical asset, HTML implementation, and delivery guidelines.
 
 Do not merely mention or imitate the foundation. Actually obtain and use the required guidance and assets.
 

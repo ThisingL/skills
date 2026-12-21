@@ -1,4 +1,4 @@
-# HTML Explainer
+# HTML Visual Design
 
 一套面向知识讲解的 HTML 视觉设计 Skill。源于 Crazy OS 讲解文档，旨在让不同模型生成的学习材料拥有一致的审美，同时保留各自的表达能力与创造力。
 
@@ -10,7 +10,7 @@
 
 ## 共享 HTML 表达底座
 
-html-explainer 既可以独立生成 HTML 知识解释，也可以作为其他 Skill 的共享视觉表达底座。它统一设计语言、视觉构图、知识图示、交互形式与基础 HTML 实现，但不接管上层 Skill 的教学策略、解释深度、学习状态和内容发布时机。
+html-visual-design 既可以独立生成 HTML 知识解释，也可以作为其他 Skill 的共享视觉表达底座。它统一设计语言、视觉构图、知识图示、交互形式与基础 HTML 实现，但不接管上层 Skill 的教学策略、解释深度、学习状态和内容发布时机。
 
 共享发生在生成阶段。最终 HTML 内嵌必要的公共资产，不依赖 Skill 的安装目录即可运行其核心内容。
 
@@ -69,10 +69,26 @@ html-explainer 既可以独立生成 HTML 知识解释，也可以作为其他 S
 
 **Visual freedom enables creativity. Examples encourage it. Explanatory value guides it.**
 
+## 按需查找图解与排版示例（v1.5）
+
+主指令保留职责边界、审美原则和 HTML 交付要求。具体组件的写法见[设计指南](references/design-system.md)，视觉参数与公共交互由资产文件维护。上层 Skill 决定讲什么、讲到哪里，模型根据实际内容安排全文。独立调用时以用户的要求为准。
+
+可以从[视觉参考索引](references/visual-inspiration.md)按想表达的关系找到画廊里的示例。读源码时搜索对应的 ID，连同关联样式和脚本一起看。比如要说明一次比较如何改变候选范围，可以直接查找 `visual-execution`。
+
+| 示例 | 可以借鉴的做法 |
+| --- | --- |
+| [页内放大](references/components.html#visual-detail) | 放大单页，联动更新虚拟地址、物理地址和字节坐标 |
+| [阶梯求和](references/components.html#visual-math) | 旋转和拼合两份阶梯，让格子数量与公式对应 |
+| [注意力矩阵](references/components.html#visual-matrix) | 用同一行数据驱动热力图和带权连线 |
+| [二分查找](references/components.html#visual-execution) | 让代码行、当前区间和旁注跟随步骤前进或回退 |
+| [图文排版](references/components.html#layout-study) | 在正文配宽图和非对称双栏之间切换，重算图形位置，保留标注字号 |
+
+最后一项只演示一段文字和一幅图的局部关系。正文行宽、分栏比例和切换按钮都属于这个示例，公共样式与其他页面不受影响。
+
 ## 项目结构
 
 ```text
-html-explainer/
+html-visual-design/
 ├── README.md                    # 项目理念、设计取舍与维护原则
 ├── SKILL.md                     # 面向模型的执行指令
 ├── assets/
@@ -80,7 +96,7 @@ html-explainer/
 │   └── interactions.js          # 公共交互的 canonical implementation
 └── references/
     ├── design-system.md         # 设计指南与组件使用规范
-    ├── components.html          # 视觉词汇画廊（UI 与知识图解）
+    ├── components.html          # 视觉词汇画廊（UI、知识图解、局部图文排版）
     └── visual-inspiration.md     # 视觉灵感与优秀作品
 ```
 
@@ -94,13 +110,13 @@ html-explainer/
 
 ## 使用方式
 
-在支持该 Skill 的模型环境中安装 `html-explainer/`，然后直接提出 HTML 讲解或页面更新需求。例如：
+在支持该 Skill 的模型环境中安装 `html-visual-design/`，然后直接提出 HTML 讲解或页面更新需求。例如：
 
-> 使用 html-explainer，帮我讲解虚拟内存的地址翻译机制，生成一份独立 HTML 学习文档。
+> 使用 html-visual-design，帮我讲解虚拟内存的地址翻译机制，生成一份独立 HTML 学习文档。
 
-> 用 html-explainer 讲解这段源码，结合图示与必要的交互，让我理解它的运行机制。
+> 用 html-visual-design 讲解这段源码，结合图示与必要的交互，让我理解它的运行机制。
 
-> 用 html-explainer 更新我现有的 HTML 文档，在「…」一节补充图示，保留已有布局、嵌入资产和其他内容。
+> 用 html-visual-design 更新我现有的 HTML 文档，在「…」一节补充图示，保留已有布局、嵌入资产和其他内容。
 
 这个 Skill 既支持新建文档，也支持在已有文档上做增量更新。更新时先核对已有内容、嵌入资产、组件约定和交互，保留兼容资产、稳定标识与有效链接，只修改当前任务所需的区域。公共底座的更新不会自动替换已有文档的设计系统；迁移必须在当前任务明确要求或确有需要时，检查兼容性后进行。
 
@@ -125,6 +141,8 @@ html-explainer/
 | 公共 CSS/JS 作为 canonical 来源 | 参考页面共享公共实现，避免重复维护和旧样式、旧 Bug 回流。 |
 
 ## 验证与当前状态
+
+v1.5 在桌面 Chrome 的 1440×900 和 1280×900 下检查了画廊和五份独立示例，覆盖页内偏移边界、阶梯拆合、矩阵权重、查找命中与落空、图文切换和标注尺寸。图文示例的绘图区从 954px 缩到约 603px 时，标注仍为 15px。这里验证的是示例实现，尚未比较不同模型使用新旧指令生成页面的效果。
 
 在设计探索阶段，曾使用虚拟内存与等差数列两个主题进行生成测试。前者以地址翻译架构图为中心，后者以交互阶梯图与公式推导为中心。等差数列还保留了统一卡片（A）与有序混合（C）两种构图实例，作为对齐与容器设计的对照，而不是生成模板。
 

@@ -28,7 +28,7 @@ metadata:
 | --- | --- |
 | `project-learning` | 规划项目认知主线、定义学习单元、生成可交接的学习计划、管理实践边界与项目级学习状态 |
 | `adaptive-teach` | 根据学习计划和实际认知状态自主组织教学、局部校准、引导思考、维护 Living Classroom、学习证据与教学断点 |
-| `html-explainer` | 共享的 HTML 视觉表达与实现底座；也可直接用于独立图解、可视化和交互式实验页面。 |
+| `html-visual-design` | 共享的 HTML 视觉表达与实现底座；也可直接用于独立图解、可视化和交互式实验页面。 |
 | Agent 的工程能力 | 阅读源码、配置环境、构建原型、实现功能、运行实验与测试 |
 
 ### 基于学习计划的交接
@@ -51,9 +51,9 @@ metadata:
 
 ### HTML 与工程能力协作
 
-正式教学沿用 adaptive-teach 的 Living Classroom，由 adaptive-teach 按自身规则加载并使用 html-explainer 共享表达底座。project-learning 不重复组织视觉资产加载，不另造平行课堂，也不干预具体教学构图。
+正式教学沿用 adaptive-teach 的 Living Classroom，由 adaptive-teach 按自身规则加载并使用 html-visual-design 共享表达底座。project-learning 不重复组织视觉资产加载，不另造平行课堂，也不干预具体教学构图。
 
-当需要独立图解、模拟器页面、源码流程演示等具有独立使用价值的产物时，可以直接使用 html-explainer，并将产物链接至当前课堂或计划。
+当需要独立图解、模拟器页面、源码流程演示等具有独立使用价值的产物时，可以直接使用 html-visual-design，并将产物链接至当前课堂或计划。
 
 教学期间可以根据计划和实际认知反馈开展代码阅读、原型构建、增量实现、运行实验与测试。具体工程活动遵守已约定的实践分工、实现边界和用户授权，不要求每次工程活动都重新调用 project-learning。
 
