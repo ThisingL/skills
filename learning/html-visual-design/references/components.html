@@ -13,7 +13,7 @@
 .gallery-brand span{color:var(--faint);font-weight:400}
 .gallery-meta{font:10px/1 var(--mono);letter-spacing:.1em;color:var(--faint)}
 .gallery{padding:40px 24px 64px}
-.gallery-intro{max-width:760px;margin:0 0 34px;background:transparent;border:0;border-radius:0;padding:0;scroll-margin-top:90px}
+.gallery-intro{max-width:760px;margin:0 0 34px;scroll-margin-top:90px}
 .gallery-intro .kicker{margin-bottom:12px}
 .gallery-intro h1{font-size:44px;line-height:1.2;letter-spacing:-.04em;margin:0 0 14px}
 .gallery-intro p{font-size:16px;line-height:1.8;color:var(--sub);margin:0}
@@ -184,14 +184,14 @@ For a complete passage with an interactive figure, see reading.html#exception.
 MathML examples live in math.html (#secant, #derivation, #notation).
 Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy gallery chrome. -->
 <main class="wrap gallery">
-  <section class="gallery-intro">
+  <header class="gallery-intro">
     <div class="kicker">REFERENCE / VISUAL VOCABULARY, NOT PAGE OUTLINE</div>
     <h1>视觉词汇画廊</h1>
     <p class="small">图文阅读　<a href="#diagram">绕路过河</a> · <a href="reading.html#exception">查答卷时跳过了哪一步？</a></p>
     <p class="small">数学排版　<a href="math.html#secant">图与分式</a> · <a href="math.html#derivation">分步推导</a> · <a href="math.html#notation">矩阵与求和</a></p>
     <p>Part I 展示基础 UI，Part II 展示知识图解，Part III 比较局部图文排版。借鉴视觉手法和实现，不复制页面骨架；这些例子不是白名单。</p>
     <p class="small">图解索引：<a href="#visual-engineering">工程</a> · <a href="#visual-spatial">轴测</a> · <a href="#visual-scientific">科学</a> · <a href="#visual-sketch">白板</a> · <a href="#visual-mixed">混合媒介</a> · <a href="#visual-interactive">交互模型</a> · <a href="#visual-detail">局部放大</a> · <a href="#visual-math">几何证明</a> · <a href="#visual-matrix">注意力矩阵</a> · <a href="#visual-execution">二分查找</a> · <a href="#visual-curve">曲线拖拽</a> · <a href="#layout-study">图文排版</a></p>
-  </section>
+  </header>
 
   <div class="gallery-part"><div class="kicker">PART I / UI COMPONENTS</div><h2>基础 UI 组件</h2><p class="small">基础视觉语言与公共交互的使用参考。</p></div>
   <section class="specimen" id="chrome">
@@ -1390,7 +1390,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
   </section>
 
   <!-- SPECIMEN: layout-study | 同一内容的两种排版 -->
-  <section class="section-open" id="layout-study">
+  <section id="layout-study">
     <div class="kicker">PART III / 图文排版</div>
     <h2>一张图的两种排法</h2>
     <p class="small">切换布局，留意波峰附近的标注。曲线随可用宽度重绘，文字保持原来的大小。另见<a href="#visual-execution">代码与同步旁注</a>。</p>

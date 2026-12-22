@@ -1,6 +1,6 @@
 # Design reference · Crazy OS visual teaching style
 
-This design system was extracted from the original Crazy OS guide (the reference page is not bundled). The stylesheet is the source of truth; these notes explain how to use it. Preserve the visual identity while freely adapting composition to the subject. All component recipes are optional examples, not a required page structure or teaching method.
+This design system was extracted from the original Crazy OS guide (the reference page is not bundled). The stylesheet is the source of truth. Keep the outer reading surface consistent and choose the components inside it to suit the content.
 
 ## Palette
 
@@ -36,8 +36,7 @@ The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0
 | Introduction | `header.hero > .wrap > .eyebrow, h1, p` | Optional introduction on the page canvas: 48px serif gradient H1 with optional eyebrow and short lead; tighter vertical padding than a section |
 | Table of contents | `nav.nav > .wrap > a[href="#id"]` | Anchor navigation; the only page chrome. Its surface and rule stay hidden until the bar docks at the top |
 | Progress | `#progress` | 3px fixed reading bar, gradient; auto-created if omitted |
-| Reading area | `main.wrap > section[id]` | Optional section surface |
-| Open section | `section.section-open` | Transparent surface with the same padding/baseline as a carded section |
+| Reading area | `main.wrap > section` | One pure white card per main section, with an `id` for navigation targets |
 | Heading | `.kicker`, `h2`, `p.lead` | Optional kicker, heading and lead treatments |
 | Comparison | `.grid2` / `.grid3 > .panel` | Two/three-column layouts |
 | Tinted card | `.panel.blue` / `.green` / `.orange` / `.violet` | Meaningful semantic distinction |
@@ -55,6 +54,8 @@ The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0
 | State / output | `.proc`, `.regs`, `.reg`, `.ins.next`, `.terminal[data-empty]` | Optional stateful teaching components; `data-empty` supplies localized empty text |
 | Self-test | `details > summary + .answer` | Expandable content |
 | References | `.source`, `footer` | Reference/link styling |
+
+Place every main passage on the shared white section surface. Keep its subtle border, rounded corners, and inset. A short page can use a single section for all its text and illustrations. Leave the optional hero on the cool gray page canvas. Use headings, paragraphs and figures within the section to avoid nesting cards around each item.
 
 Reusable behavior lives in `assets/interactions.js` (progress, nav highlight, nav docking, nav auto-scroll, code copy, lightbox); gallery chrome is demo-only and not part of the design system.
 

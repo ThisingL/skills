@@ -2,7 +2,7 @@
 name: html-visual-design
 description: "Create or update explanatory HTML documents, visual walkthroughs, interactive learning artifacts and classrooms. Use directly or as the shared HTML foundation for another skill. Supplies the Crazy OS design language, visual examples, reusable CSS and JavaScript, and standalone delivery for desktop Chrome."
 metadata:
-  version: "1.8.0"
+  version: "1.8.1"
 ---
 
 # HTML Visual Design
@@ -23,7 +23,8 @@ Use the requested language for headings, body, metadata, captions, diagram label
 - **Keep the page quiet.** A hero is optional. For multiple sections, the sticky horizontal navigation is the default and the only page chrome above the content. Keep labels short. Omit sidebars, brand bars and second headers. Preserve the built-in scroll and overflow behavior.
 - **Design for continuous reading.** Favor the feel of an illustrated article. Keep related prose, figures and controls close so the reader can follow one idea without repeatedly switching between panels, tables and callouts. Let prose stand alone when it does the job.
 - **Let relationships shape the figure.** Draw the object, geometry, dependency or change the reader needs to see. Avoid generic rows of labeled boxes joined by arrows. For a detour, show which step gets skipped. For an interaction, let the reader act on the object itself when practical.
-- **Compose freely.** Borrow, combine or invent visual techniques within the design language. Preserve a clear hierarchy, comfortable line lengths and consistent alignment across the page. Use `.section-open` for an open surface with the same content alignment as a white section. Give detailed figures the space their labels need, even when the surrounding text is narrower.
+- **Keep the reading surface consistent.** On new pages, wrap each main content section in one pure white (`#fff`) card using `main.wrap > section`. A short explanation can fit in a single card. Keep the page canvas and optional hero cool gray (`#f7f8fa`).
+- **Compose freely inside each card.** Align prose and illustrations, use comfortable line lengths, and give detailed figures the width their labels need. Group related content with spacing and typography. Use inner panels only when they help explain something.
 - **Keep the representation honest.** Show meaningful changes in response to controls. Keep labels, geometry, numbers and explanations in sync. Identify illustrative data, simplifications and changes of scale where readers could mistake them for measurements. Use additional colors or gradients inside a figure when they encode information. Provide cues beyond color.
 
 Choose the medium that best shows the relationship. Draw, generate, retrieve or combine visuals as useful. Search for existing material when it would show the subject better. Direct image URLs, embedded resources and local files are allowed. Check relevance and usage rights, preserve important labels and include a source link where practical. Never invent a URL or attribution.
@@ -59,7 +60,7 @@ For substantive figures or interactions, use the inspiration guide and inspect r
 ## Verification and delivery
 
 - For new pages, verify that the requested content is present, both shared assets are complete and shared behavior runs once. Check internal links and resource references.
-- Read a passage in context. Can the reader follow the idea from the prose into the illustration and back? Simplify competing highlights and remove components that merely repeat the prose.
+- Check that every main section on a new page has a white background. Read a passage in context. Can the reader follow the idea from the prose into the illustration and back? Simplify competing highlights and remove components that merely repeat the prose.
 - For new pages and significant visual changes, inspect the rendered result in desktop Chrome when available at 1440×900 and 1280px wide. Check hierarchy, alignment, whitespace and legibility at normal zoom. Fix clipped labels, crossings, accidental overflow or details that only become readable in the lightbox. Desktop only. Omit mobile breakpoints and mobile testing.
 - Exercise the interactions used, including relevant boundary states, reset, keyboard operation, zoom dismissal and code copy. Check the result against the mechanism. If a figure repeats, operate the second copy and check that the first stays independent unless intentionally linked.
 - For a small text-only edit, check the affected text and links. Report any missing tools, assets or unverified behavior accurately. Deliver the actual HTML path or follow the caller's delivery convention.
