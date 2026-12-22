@@ -46,11 +46,11 @@
 
 ### Learning · 学习
 
-专注学习、自适应伴学、一次讲透、项目驱动实践、代码库理解、个性化学习、引导教学与 HTML 视觉设计。
+专注学习、自适应伴学、快速看懂、项目驱动实践、代码库理解、个性化学习、引导教学与 HTML 视觉设计。
 
 | Skill | 说明 |
 |:------|:-----|
-| [eli5](./learning/eli5/SKILL.md) | 【一次讲透】 用一份自包含的可视化讲解，为陌生主题建立直观且准确的心智模型；不预设教学流程（需显式调用，依赖 html-visual-design） |
+| [eli5](./learning/eli5/SKILL.md) | 【快速看懂】 用一页独立 HTML 把难懂的原话拆开讲清，或帮你对陌生概念有个直观印象。看懂眼前的问题就停（需显式调用，依赖 html-visual-design） |
 | [project-learning](./learning/project-learning/SKILL.md) | 【项目驱动学习】 以真实项目、课程 Lab、源码与论文复现为载体，规划认知主线与学习单元，生成可独立启动教学的单元计划，支持与 adaptive-teach 手动或自动交接 |
 | [adaptive-teach](./learning/adaptive-teach/SKILL.md) | 【自适应教学】 带着学课程、教材、数学证明、论文、知识主题或已有学习计划；按目标与反馈切换讲解、演示、实验和引导，支持快读、连讲与续课 |
 | [html-visual-design](./learning/html-visual-design/SKILL.md) | 【HTML 视觉设计】 为知识讲解提供统一的视觉风格、图文排版示例、交互图解和可复用的 CSS 与 JavaScript，可独立使用或供其他学习技能调用，面向桌面 Chrome |

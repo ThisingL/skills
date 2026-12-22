@@ -1,40 +1,35 @@
 ---
 name: eli5
-description: "Explain unfamiliar or complex topics in an intuitive, accessible, and technically accurate way through visual explanations. Use only when the user explicitly invokes ELI5 or explicitly asks to use this skill. Do not activate merely because the user wants an approachable introduction to a topic, or for ordinary explanation, summary, or teaching requests; when uncertain, do not activate this skill."
+description: "Quickly unpack a difficult passage in plain language or give an intuitive first picture of an unfamiliar idea in one standalone HTML page. Use only when the user explicitly invokes ELI5 or explicitly asks to use this skill. Do not activate merely because the user wants an approachable introduction to a topic, or for ordinary explanation, summary, or teaching requests; when uncertain, do not activate this skill."
 metadata:
-  version: "1.3.0"
+  version: "1.4.1"
 ---
 
 # ELI5
 
-Help an intelligent beginner build an intuitive and accurate mental model of an unfamiliar topic.
+Help the reader get the gist quickly and get back to what they were doing. Every ELI5 invocation delivers a standalone HTML page. Use the page to make a difficult idea inviting and easy to follow. Match the scope to the question, even when the subject runs deep.
 
-Treat the reader as someone who lacks domain knowledge, not intellectual ability. Reconstruct the missing conceptual framework rather than replacing technical vocabulary with childish language.
+Treat each request as self-contained. Use the current conversation for context, but never require a project, prior lesson, or saved progress. Do not create a learning workspace, plan, or progress log.
 
 ## Plan the explanation
 
-Before reading `html-visual-design` or choosing a layout, work out a coherent explanation. Decide what mental model the reader should build, which example can carry the reasoning, how each step leads to the next, and where to stop. Identify any relationships the reader would benefit from seeing, comparing, or manipulating.
+Before reading `html-visual-design` or choosing a layout, identify what is hard to grasp and work out a coherent explanation. Keep planning internal. No outline, approval step, or fixed structure is required.
 
-Keep this planning internal by default. No outline file, approval step, prescribed draft format, or fixed section structure is required.
+- **For a difficult passage or snippet**, say what it means in everyday language first. Unpack only the phrases, references, or jumps in reasoning that block understanding. Show how they fit together so the reader can go back to the original and follow it.
+- **For an unfamiliar concept**, give a quick picture of what it is, why it matters, and the central relationship that makes it work. A familiar situation, a worked example, or a small diagram may be enough.
 
-- Establish the context, concepts, and relationships needed for understanding.
-- Preserve technical accuracy. Retain essential terminology and explain it naturally when introduced.
-- Simplify without distorting the underlying mechanism.
-- Prefer direct explanations, concrete examples, and meaningful diagrams. Use analogies only when they genuinely aid understanding.
-- Minimize the effort required to understand, rather than the amount of information presented.
+Respect the reader's intelligence. Use a natural voice and explain essential terms where they appear. Preserve the author's intended point while briefly flagging any error or hidden assumption that would change the takeaway. Leave related topics and deeper derivations for an explicit request.
 
 ## Required HTML Foundation
 
 Once the explanation is coherent, locate and read the required `html-visual-design/SKILL.md`. Follow its design and implementation guidelines, consult relevant examples as needed, and use the actual canonical assets.
 
-ELI5 owns the explanation's scope, narrative, depth, and completion. Let visual design improve the explanation while preserving its teaching goal, accuracy, and intended depth. Avoid expanding the lesson just to showcase visual components.
+Put the main idea in the opening lines of the page. Use spacing, type, and illustrations to make it easy to start reading. Show a tricky relationship directly when a picture or interaction saves the reader mental effort. Keep the main point visible without requiring clicks. A few sentences and a well-chosen illustration can be the whole page.
 
 If the required foundation cannot be located or accessed, disclose the limitation. Do not silently substitute an invented visual system or claim that the required foundation was used.
 
 ## Delivery
 
-Deliver a standalone introductory HTML explanation using the required HTML foundation. Embed its canonical assets in the final document and keep the explanation focused on the minimum conceptual framework needed for a useful initial understanding.
+Stop expanding the content once the reader can follow the original passage or picture the core idea. Skip assessments, exercises, and prompts to continue.
 
-Before delivery, check the finished HTML against the original teaching goal. Could the reader use the intended mental model to reason about a simple unfamiliar case? Check for missing links in the text and visuals. Keep this review internal and omit exercises or feedback workflows.
-
-The task is complete once the requested explanation has been delivered.
+Check that the prose and visuals agree and that the original question is answered accurately. Embed the canonical assets in the finished HTML. Link to the page in a brief chat reply.
