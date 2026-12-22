@@ -90,7 +90,7 @@
 | Skill | 说明 |
 |:------|:-----|
 | [subagent-driven-development](./tools/subagent-driven-development/SKILL.md) | 在当前会话中按计划分派独立任务给子代理，并审查实现结果 |
-| [test-driven-development](./tools/test-driven-development/SKILL.md) | 实现功能或修复缺陷时遵循先写失败测试、再实现、再重构的 TDD 流程 |
+| [test-driven-development](./tools/test-driven-development/SKILL.md) | 实现功能或修复缺陷时遵循先写失败测试、再实现、再重构的 TDD 流程（仅显式点名或明确要求使用时调用） |
 
 #### 技能发现与创建
 
