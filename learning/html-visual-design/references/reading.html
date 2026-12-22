@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二份得了 0 分，第三份呢？ · Python 异常</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* SPECIMEN: exception. Keep the prose measure independent of the illustration. */
+.score-story{padding:46px 60px 30px}
+.score-story h1{font-size:36px;letter-spacing:0;line-height:1.35;margin:0 0 18px}
+.score-story p{font-size:18px;line-height:1.95;max-width:38em;text-wrap:pretty}
+.score-story .kicker{font-size:14px;letter-spacing:.065em;margin-bottom:12px}
+.scores{margin:30px 0 32px;display:grid;grid-template-columns:496px 1fr;align-items:center;gap:14px 32px}
+.scores .desk{display:flex;align-items:center;gap:8px}
+.scores button{padding:0;border:0;background:transparent;border-radius:8px;width:160px;min-width:0}
+.scores button svg{display:block;width:100%;height:auto;overflow:visible}
+.scores button .label{display:inline-block;padding:4px 9px 3px;color:var(--sub);border-bottom:2px solid transparent;font-weight:600;font-size:16px}
+.scores button:hover .label,.scores button[aria-pressed=true] .label{color:var(--blue);border-color:var(--blue)}
+.scores button:hover{filter:none}
+.scores button[aria-pressed=true] .missing{stroke:var(--blue)}
+.scores .trace{border-left:1px solid var(--line);padding-left:28px}
+.scores .trace svg{display:block;width:100%;height:auto;max-width:350px;overflow:visible}
+.scores .trace text{font-family:inherit;fill:var(--ink);font-size:18px}
+.scores .trace .note{font-size:15px;fill:var(--sub)}
+.scores .trace .dim text{fill:#687889}
+.scores .trace .dim .value{font-weight:400}
+.scores .trace .value{font-weight:700}
+.scores .trace .active .value{fill:var(--blue)}
+.scores figcaption{font-size:14px;color:var(--sub);text-align:center;grid-column:1;margin:0}
+.score-story>p{margin-bottom:15px}
+.score-story>p:last-of-type{margin-bottom:24px}
+.score-story code{font-size:.91em;background:none;color:var(--blue);padding-inline:2px}
+.score-story details{border:0;border-top:1px solid var(--line);padding:14px 0 0;border-radius:0}
+.score-story summary{font-weight:500;color:var(--blue)}
+.score-story details p{font-size:16px;margin:12px 0 0;max-width:42em}
+.score-story .source{margin-top:14px}
+.scores .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+<!-- SPECIMEN: exception. Select the object itself and follow the path beside it. -->
+<section id="exception" class="score-story">
+<div class="kicker">Python　 /　 软件异常</div>
+<h1>第二份得了 0 分，第三份呢？</h1>
+<p>老师录入了两份成绩，86 分和 0 分。查第三份时，能不能也给个 0？</p>
+<figure class="scores">
+  <div class="desk" role="group" aria-label="选一份答卷查询成绩">
+      <button type="button" aria-pressed="false" aria-label="查第 1 份，86 分"><svg viewBox="0 0 160 190" aria-hidden="true">
+<g transform="rotate(-5 80 95)">
+<path d="M18 15H143V177H18Z" fill="#e3eaf2" transform="translate(2,3)"/>
+<path d="M18 14H142V176H18Z" fill="#fffefd" stroke="#a4b5cb" stroke-width="1.4"/>
+<g fill="none" stroke="#d6e1ee" stroke-width="1.1"><path d="M28 66H132 M28 90H132 M28 114H132 M28 138H132 M28 162H132"/>
+<path d="M35 60V166" stroke-dasharray="2 3"/></g>
+<g stroke="#91a7c2" stroke-linecap="round"><path d="M30 35H56M30 46H66" stroke-width="3"/><path d="M30 52H70"/></g>
+<g stroke="#bacadd" stroke-linecap="round" stroke-width="2"><path d="M46 78H81m4 0h10M46 102H72m5 0h13M46 126H60m5 0h30M46 150H83"/></g>
+<g stroke="#c45b33" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-8 104 44)" stroke-width="2.9">
+<path d="M98 37C102 28 88 25 86 34C84 42 103 43 99 52C95 62 79 53 87 45C91 40 95 42 98 37ZM121 30C112 26 105 43 106 51C107 60 120 56 120 48C120 38 110 40 106 48"/>
+<path d="M84 61Q99 59 124 59" stroke-width="1.6"/></g>
+<g stroke-width="2.2">
+<path transform="translate(107 78)" d="M0 0L6 6Q12 -3 21 -10"/><path transform="translate(109 102)" d="M0 0L6 6Q12 -3 21 -10"/><path transform="translate(111 126)" d="M3 -6L15 6M15 -7L2 6"/><path transform="translate(107 150)" d="M0 0L6 6Q12 -3 21 -10"/>
+</g></g></g></svg><span class="label">查第 1 份</span></button>
+      <button type="button" aria-pressed="false" aria-label="查第 2 份，0 分"><svg viewBox="0 0 160 190" aria-hidden="true">
+<g transform="rotate(3 80 95)">
+<path d="M18 15H143V177H18Z" fill="#e3eaf2" transform="translate(2,3)"/>
+<path d="M18 14H142V176H18Z" fill="#fffefd" stroke="#a4b5cb" stroke-width="1.4"/>
+<g fill="none" stroke="#d6e1ee" stroke-width="1.1"><path d="M28 66H132 M28 90H132 M28 114H132 M28 138H132 M28 162H132"/>
+<path d="M35 60V166" stroke-dasharray="2 3"/></g>
+<g stroke="#91a7c2" stroke-linecap="round"><path d="M30 35H56M30 46H66" stroke-width="3"/><path d="M30 52H70"/></g>
+<g stroke="#bacadd" stroke-linecap="round" stroke-width="2"><path d="M46 78H81m4 0h10M46 102H72m5 0h13M46 126H60m5 0h30M46 150H83"/></g>
+<g stroke="#c45b33" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-8 104 44)" stroke-width="2.9">
+<path d="M110 30C101 27 94 39 95 49C96 60 107 58 111 49C115 40 115 29 108 30"/>
+<path d="M84 61Q99 59 124 59" stroke-width="1.6"/></g>
+<g stroke-width="2.2">
+<path transform="translate(107 78)" d="M3 -6L15 6M15 -7L2 6"/><path transform="translate(109 102)" d="M3 -6L15 6M15 -7L2 6"/><path transform="translate(111 126)" d="M3 -6L15 6M15 -7L2 6"/><path transform="translate(107 150)" d="M3 -6L15 6M15 -7L2 6"/>
+</g></g></g></svg><span class="label">查第 2 份</span></button>
+      <button type="button" aria-pressed="true" aria-label="查第 3 份，没有记录">
+        <svg viewBox="0 0 160 190" aria-hidden="true">
+          <rect class="missing" x="18" y="14" width="124" height="162" rx="5" fill="#f7fafe" stroke="#a3b6d1" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <path d="M64 80C63 61 98 57 99 77C100 92 80 91 80 106" fill="none" stroke="#6387b6" stroke-linecap="round" stroke-width="4.5"/>
+          <circle cx="80" cy="119" r="3.4" fill="#6387b6"/>
+        </svg><span class="label">查第 3 份</span>
+      </button>
+  </div>
+  <div class="trace" aria-hidden="true">
+    <svg viewBox="0 0 348 224">
+      <g fill="none" stroke="#d4deea" stroke-width="2"><path d="M56 30V110"/></g>
+      <path class="route" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+      <path class="tip" fill="none" stroke="var(--blue)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <g transform="translate(56 30)">
+        <circle r="6" fill="var(--blue)" stroke="white" stroke-width="2"/>
+        <text x="22" y="1" font-weight="600" class="lookup"></text>
+        <text x="22" y="26" class="note result"></text>
+      </g>
+      <g class="display" transform="translate(56 110)">
+        <circle r="6" stroke="white" stroke-width="2"/>
+        <text x="22" y="6" class="value"></text>
+        <path class="strike" d="M18 0H100" stroke="#738197" stroke-width="1.5"/>
+        <text x="131" y="6" class="note skipped">跳过这一步</text>
+      </g>
+      <g class="handle" transform="translate(56 190)">
+        <circle r="6" stroke="white" stroke-width="2"/>
+        <text x="22" y="6" class="value">提示「没有这份答卷」</text>
+      </g>
+    </svg>
+  </div>
+  <div role="status" class="sr-only"></div>
+  <figcaption>点一下第 2 份，再查第 3 份，看看蓝线怎么走。</figcaption>
+</figure>
+<p>真给第三份也算上 0 分，平均分就从 43 掉到了约 28.7。可谁也没多交一张卷子。</p>
+<p>查第三份时，Python 在列表里找不到这一项，就抛出一个叫 <code>IndexError</code> 的异常。顺着蓝线看，程序跳过了「显示分数」，直接去执行我们写好的异常处理代码，告诉你没有这份答卷。</p>
+<p>抛出异常，程序就退出了吗？试着再查一下第一份。<strong>停下来的是这一次取分数的操作，查分程序还在运行。</strong></p>
+<details>
+  <summary>如果没有写处理这个异常的代码呢？</summary>
+  <p>Python 会沿着函数调用的顺序往回找，看哪里能处理这个异常。假如一路找回去都没人接住，在命令行里直接运行的这个脚本就会打印错误信息并结束。</p>
+  <div class="source"><a href="https://docs.python.org/zh-cn/3/tutorial/errors.html#handling-exceptions">Python 文档 · 异常处理</a></div>
+</details>
+</section>
+</main>
+<script>
+document.querySelectorAll('.scores:not([data-viz-ready])').forEach(figure => {
+ figure.dataset.vizReady = '';
+ const get=selector=>figure.querySelector(selector);
+ const scores=[86,0];
+ const sheets=[...figure.querySelectorAll('button')];
+ function select(i){
+   const missing=i>=scores.length;
+   sheets.forEach((button,k)=>button.setAttribute('aria-pressed',String(k===i)));
+   get('.lookup').textContent='读取第 '+(i+1)+' 份的成绩';
+   get('.result').textContent=missing?'找不到第 3 份':'读到 '+scores[i]+' 分';
+   get('.display .value').textContent=missing?'显示分数':'显示 '+scores[i]+' 分';
+   get('.strike').style.display=get('.skipped').style.display=missing?'':'none';
+   for(const name of ['display','handle']){
+     const on=missing===(name==='handle'),g=get('.'+name);
+     g.classList.toggle('active',on);g.classList.toggle('dim',!on);
+     g.querySelector('circle').setAttribute('fill',on?'var(--blue)':'#c5d1e2');
+   }
+   get('.route').setAttribute('d',missing?'M56 30C-3 56 -2 164 45 185':'M56 30V96');
+   get('.tip').setAttribute('d',missing?'M35 186L46 185L42 175':'M49 88L56 97L63 88');
+   get('[role=status]').textContent=get('.lookup').textContent+'。'+(missing?'抛出异常，跳过显示分数，提示没有这份答卷。':get('.display .value').textContent+'。');
+ }
+ sheets.forEach((button,k)=>button.addEventListener('click',()=>select(k)));
+ select(2);
+});
+</script>
+<script src="../assets/interactions.js"></script>
+</body>
+</html>

@@ -180,12 +180,14 @@ Part II #visual-engineering (structural geometry), #visual-spatial (axonometric 
 #visual-detail (Page detail), #visual-math (Geometric proof), #visual-matrix (Attention weights), #visual-execution (Binary search),
 #visual-curve (direct manipulation with a draggable control point).
 Part III #layout-study (wide figure and asymmetric text).
+For a complete passage with an interactive figure, see reading.html#exception.
 MathML examples live in math.html (#secant, #derivation, #notation).
 Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy gallery chrome. -->
 <main class="wrap gallery">
   <section class="gallery-intro">
     <div class="kicker">REFERENCE / VISUAL VOCABULARY, NOT PAGE OUTLINE</div>
     <h1>视觉词汇画廊</h1>
+    <p class="small">图文阅读　<a href="#diagram">绕路过河</a> · <a href="reading.html#exception">查答卷时跳过了哪一步？</a></p>
     <p class="small">数学排版　<a href="math.html#secant">图与分式</a> · <a href="math.html#derivation">分步推导</a> · <a href="math.html#notation">矩阵与求和</a></p>
     <p>Part I 展示基础 UI，Part II 展示知识图解，Part III 比较局部图文排版。借鉴视觉手法和实现，不复制页面骨架；这些例子不是白名单。</p>
     <p class="small">图解索引：<a href="#visual-engineering">工程</a> · <a href="#visual-spatial">轴测</a> · <a href="#visual-scientific">科学</a> · <a href="#visual-sketch">白板</a> · <a href="#visual-mixed">混合媒介</a> · <a href="#visual-interactive">交互模型</a> · <a href="#visual-detail">局部放大</a> · <a href="#visual-math">几何证明</a> · <a href="#visual-matrix">注意力矩阵</a> · <a href="#visual-execution">二分查找</a> · <a href="#visual-curve">曲线拖拽</a> · <a href="#layout-study">图文排版</a></p>
@@ -209,7 +211,7 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
     <div class="spec-head"><span class="spec-no">02</span><span class="spec-name">Top navigation</span><span class="spec-note">可选；条目数按内容定</span></div>
     <div class="spec-body flush">
       <nav class="nav" aria-label="组件示例目录"><div class="wrap">
-        <a href="#chrome">01 Hero</a><a href="#nav">02 Nav</a><a href="#type">03 Type</a><a href="#callout">04 Callout</a><a href="#data">05 Data</a><a href="#code">06 Code</a><a href="#diagram">07 Diagram</a><a href="#motion">08 Motion</a>
+        <a href="#chrome">01 Hero</a><a href="#nav">02 Nav</a><a href="#type">03 Type</a><a href="#callout">04 Callout</a><a href="#data">05 Data</a><a href="#code">06 Code</a><a href="#diagram">07 Illustration</a><a href="#motion">08 Motion</a>
       </div></nav>
     </div>
   </section>
@@ -259,24 +261,68 @@ Read relevant SPECIMEN blocks and their local styles/scripts; no need to copy ga
     </div>
   </section>
 
+  <!-- SPECIMEN: diagram | A static illustration in a reading passage, with optional zoom. -->
   <section class="specimen" id="diagram">
-    <div class="spec-head"><span class="spec-no">07</span><span class="spec-name">Diagram</span><span class="spec-note">SVG；点击放大</span></div>
+    <div class="spec-head"><span class="spec-no">07</span><span class="spec-name">图文阅读 / Illustrated passage</span><span class="spec-note">静态插图 · 点击放大</span></div>
     <div class="spec-body">
-      <div class="diagram" data-zoom tabindex="0" role="button" aria-label="放大查看图示">
-        <svg viewBox="0 0 600 170" role="img" aria-label="从输入到状态的示意图">
-          <defs>
-        <marker id="arrow-gallery" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-        <path d="M0 0L6 3L0 6Z" fill="#708198"/>
-        </marker>
-        </defs>
-          <rect x="24" y="40" width="190" height="90" rx="12" fill="#eaf2ff" stroke="#aac9f5"/>
-          <text x="119" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#235caa">输入</text>
-          <path d="M220 85 H380" fill="none" stroke="#708198" stroke-width="2" marker-end="url(#arrow-gallery)"/>
-          <rect x="388" y="40" width="188" height="90" rx="12" fill="#e6f5ef" stroke="#a9d8c7"/>
-          <text x="482" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#167764">状态</text>
-        </svg>
-        <div class="caption">图注可选；点击图示可放大。</div>
-      </div>
+      <article style="max-width:860px;margin:14px auto">
+        <h2>图书馆就在对岸，为什么还得绕这么远？</h2>
+        <p style="max-width:38em">从家里望出去，隔着河就能看见图书馆。可要走过去，得先找到桥。</p>
+        <figure style="margin:20px 0">
+          <div data-zoom role="button" tabindex="0" aria-label="放大查看过河路线">
+            <svg viewBox="0 0 840 286" width="100%" style="display:block" role="img" aria-label="家和图书馆分处河的两岸。连接两点的虚线横穿河面，步行路线沿河向上绕到桥的另一头，再回到图书馆。">
+              <defs>
+                <g id="route-tree" stroke="#528374" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+                  <path d="M0 4C-19 4 -13 -18 -5 -26Q1 -32 7 -22C17 -4 11 4 0 4Z" fill="#def1e7"/>
+                  <path d="M0 11V-18M0 -3l6 -7M0 -8l-5 -5" fill="none"/>
+                </g>
+              </defs>
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path d="M448 8C374 88 469 112 405 204Q388 234 420 278" fill="none" stroke="#d9ecfc" stroke-width="59" stroke-linecap="butt"/>
+                <path d="M421 151q7 4 14 0M407 180q9 4 16 0M390 218q7 4 14 0M428 121q8 4 16 0M406 259q6 4 13 0" fill="none" stroke="#88bdda" stroke-width="1.6"/>
+                <g stroke="#95734d" fill="#ffefd6" stroke-width="2">
+                  <path d="M359 62H489V98H359Z"/>
+                  <path d="M369 62V98M381 62V98M393 62V98M405 62V98M417 62V98M429 62V98M441 62V98M453 62V98M465 62V98M477 62V98" stroke-width="1.2" opacity=".56"/>
+                  <path d="M356 61H492M356 99H492M363 56V65M485 56V65M363 94V104M485 94V104" stroke-width="3"/>
+                </g>
+                <g>
+                  <use href="#route-tree" transform="translate(80 103) scale(.9)"/>
+                  <use href="#route-tree" transform="translate(110 91) scale(1.25)"/>
+                  <use href="#route-tree" transform="translate(309 180) scale(1.2)"/>
+                  <use href="#route-tree" transform="translate(332 182) scale(.8)"/>
+                  <use href="#route-tree" transform="translate(544 251)"/>
+                  <use href="#route-tree" transform="translate(569 261) scale(1.25)"/>
+                  <use href="#route-tree" transform="translate(735 86) scale(1.15)"/>
+                  <use href="#route-tree" transform="translate(761 90) scale(.8)"/>
+                </g>
+                <g stroke="#4e6582" stroke-width="2.4">
+                  <path d="M79 210V171L105 149L131 171V210Z" fill="#fff6e8"/>
+                  <path d="M71 175L105 144L139 175L134 180L105 155L76 180Z" fill="#f2b589"/>
+                  <path d="M88 210V187H101V210M110 184H122V196H110Z" fill="#c7ddef"/>
+                  <path d="M692 160L732 139L772 160V165H692Z" fill="#d7e9fa"/>
+                  <path d="M698 165H766V204H698Z" fill="#eef5fb"/>
+                  <path d="M703 169V200M718 169V200M732 169V200M746 169V200M761 169V200" stroke-width="4"/>
+                  <path d="M692 204H772V210H692Z" fill="#d7e9fa"/>
+                  <path d="M63 210H145M687 210H779" fill="none"/>
+                </g>
+                <path d="M164 210H670" stroke="#77879b" stroke-width="2.4" stroke-dasharray="6 7"/>
+                <path d="M164 210C219 208 222 130 275 102Q308 80 359 80H489C618 80 567 202 670 210" stroke="var(--blue)" stroke-width="5" fill="none"/>
+                <g fill="white" stroke="var(--blue)" stroke-width="4">
+                  <circle cx="164" cy="210" r="6"/><circle cx="670" cy="210" r="6"/>
+                </g>
+                <path d="M233 65Q254 67 261 95" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+              </g>
+              <g text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="600" stroke="white" stroke-width="6" paint-order="stroke">
+                <text x="105" y="243">家</text><text x="732" y="243">图书馆</text>
+                <text x="190" y="68" fill="var(--blue)">步行路线</text>
+                <text x="424" y="42" fill="#79502b">桥</text>
+                <text x="417" y="243" fill="var(--sub)">直线距离</text>
+              </g>
+            </svg>
+          </div>
+        </figure>
+        <p style="max-width:38em">想象一下，把桥挪到虚线上。你能少走一大段路，家和图书馆之间的直线距离却一点也没变。</p>
+      </article>
     </div>
   </section>
 

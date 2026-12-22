@@ -43,7 +43,6 @@ The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0
 | Tinted card | `.panel.blue` / `.green` / `.orange` / `.violet` | Meaningful semantic distinction |
 | Inline labels | `.tags` + `.tag` | Status, attribute, or category pills for prose and cards |
 | Illustration / diagram | `.diagram`, `figure`, custom compositions | Optional figure surfaces; SVG, images, HTML/CSS, and other suitable media |
-| Flow | `.flow > .panel + .arr + .panel` | Few high-level stages |
 | Important distinction | `.callout` / `.callout.warn` | Accent surface for emphasized text |
 | Numbered sequence | `.steps > .item > div` | Numbered sequence with CSS counters |
 | Data comparison | `.scroll > table` | Horizontal overflow if needed |
@@ -102,7 +101,7 @@ The canonical design language defines the surrounding document, not the geometry
 
 Visuals may use engineering linework, spatial arrangements, scientific graphics, annotated sketches, photographs, original figures, interactive models, or other content-specific representations.
 
-Use geometry, linework, color, and visual emphasis according to the relationships being represented. Neutral containers, pastel blocks, and restrained arrows remain useful treatments, but are not mandatory building blocks for illustrations.
+Use geometry, linework, color, and visual emphasis to show what happens to the subject. A connector should express a specific relationship such as a path, dependency or transfer. Avoid turning a list of steps into a row of cards with arrows.
 
 When drawing SVG diagrams, choose a viewBox appropriate to the content. Preserve readable labels, adequate spacing, clear relationships, and unique IDs for definitions and markers. Avoid unnecessary overlaps, ambiguous connections, and arrows crossing text. Typical neutral arrow stroke is `#708198`; use explicit arrowheads where direction matters.
 
@@ -114,9 +113,7 @@ Refer to Part II of `components.html` for concrete implementation ideas and `vis
 
 ### Figure composition
 
-Figures may use the standard `.diagram` surface, a transparent or custom composition, or be integrated directly into the surrounding content.
-
-The standard diagram component is a visual default, not a required container for every illustration.
+Let an illustration sit directly in the reading surface when the surrounding space already groups it with the prose. Use a distinct `.diagram` surface when it helps separate the workspace from the text. Keep labels and controls with the objects they describe.
 
 Give figures adequate space according to their complexity. Prefer the full available content width when a large illustration contains substantial structural detail, labels, or annotations. Side-by-side compositions remain valid when both text and visuals retain comfortable reading sizes.
 
@@ -128,6 +125,8 @@ These examples apply to a figure or a passage. The surrounding document is free 
 
 | When the reader needs to… | Try | Example |
 | --- | --- | --- |
+| Follow a change without losing their place | Keep the object stable and vary the visible path or state beside it | [Exam papers](reading.html#exception) |
+| Compare a possible route with an impossible shortcut | Draw both over the same terrain with distinct line styles | [River crossing](components.html#diagram) |
 | Scan a detailed drawing after reading a paragraph | Constrain the prose alone and let the figure use the full content width | [Wide figure](components.html#layout-study) |
 | Refer back and forth between a graphic and a short note | Give the graphic the larger column. Align the note with the relevant part of the graphic | [Side note](components.html#layout-study) |
 | Find a particular object in a dense view | Place the label at the object or use a leader to an uncluttered margin | [Page detail](components.html#visual-detail) |
@@ -200,7 +199,7 @@ Use actual image and source URLs. Include concise attribution where practical an
 
 - [ ] Canonical visual tokens and stylesheet retained; decorative color gradients are limited to the reading bar and hero H1. Functional navigation masks and content-driven figure treatments are allowed.
 - [ ] Visual identity remains consistent across existing and newly created components; no forced lesson outline.
-- [ ] Important visual opportunities have been considered; significant structures, mechanisms, or relationships are not unnecessarily reduced to prose or generic UI cards.
+- [ ] Read the passage at normal size. Keep a clear focus, make the key relationship visible, and remove redundant UI or repeated explanations.
 - [ ] Visuals use appropriate forms, media, and sufficient space, and are legible without color alone.
 - [ ] Facts and source links checked where applicable.
 - [ ] Unique IDs, including cloned SVG definitions, matching internal anchors, no remaining placeholders or broken controls.

@@ -12,6 +12,8 @@ Use the links to view a specimen. In the HTML source, search for its fragment ID
 
 | What should become visible? | Runnable example | Technique to borrow |
 | --- | --- | --- |
+| Which action changes the outcome? | [Two exam papers](reading.html#exception) | Turn the illustrated objects into controls and trace the skipped step beside them |
+| Why does a route take a detour? | [Crossing a river](components.html#diagram) | Draw the obstacle and compare two paths on the same map |
 | Which parts fit together? | [Disk assembly](components.html#visual-engineering) | Cutaway, depth cues and leader lines |
 | Where does a block start and end? | [Cache line](components.html#visual-spatial) | Axonometric blocks and aligned boundaries |
 | How do two parameters affect a result? | [Rotational delay](components.html#visual-scientific) | One calculation drives an angle, a length and a readout |
@@ -46,7 +48,7 @@ These perspectives are independent and may be combined freely. They are not exha
 
 Look for relationships that are hard to appreciate through prose alone: internal structures, spatial arrangements, changing states, parallel processes, transformations, and mathematical relationships. Ask what the reader should be able to see, compare, trace, or manipulate that is not immediately apparent from text.
 
-Explore appropriate visual representations before defaulting to familiar UI components. A generic flow diagram may be sufficient, but it is only one possible solution. Inspect relevant specimens in Part II of `components.html` and adapt their techniques, not their shapes or layouts.
+For a process, look for the part that changes the outcome. A short sequence may read best as a sentence. If a step can be skipped, a state persists, or two paths diverge, make that distinction visible in the drawing.
 
 ## 2. Illustration approaches
 
@@ -131,6 +133,8 @@ Respect usage rights and include a source link where practical; a short attribut
 Generated illustrations may also be used when suitable tools are available, particularly for conceptual imagery. Precise technical relationships, numerical values, mathematical structures, and execution states require appropriate verification.
 
 ## 5. Local composition
+
+In [the exam paper passage](reading.html#exception), the column widens for the drawing. Select the second paper, then the missing one. The objects and labels stay in place while the execution path changes. The paragraph below explains the consequence. Borrow the connection between the picture and the prose wherever useful.
 
 Try switching the [wave layout](components.html#layout-study) while watching the peak labels. A wide view makes the distance between peaks easy to scan. A short note alongside can keep the explanation close. The time scale changes on screen, while the labeled values and type size stay stable.
 
