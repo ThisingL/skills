@@ -132,12 +132,23 @@
       }
       if (!navSections.length) return;
       var current = navSections[0];
-      if (max > 0 && window.scrollY >= max - 2) {
-        current = navSections[navSections.length - 1];
+      // Match the browser's anchor landing position, including fractional CSS pixels.
+      var barHeight = chromeNav ? chromeNav.getBoundingClientRect().height : 0;
+      function landingLine(section) {
+        var margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+        return Math.max(barHeight, margin);
+      }
+      if (window.scrollY >= max - 1) {
+        // Multiple short final sections can share the same maximum scroll position.
+        var target = document.querySelector(':target');
+        if (navSections.indexOf(target) !== -1 && target.getBoundingClientRect().top >= landingLine(target) - 1) {
+          current = target;
+        } else if (max > 0) {
+          current = navSections[navSections.length - 1];
+        }
       } else {
-        var threshold = window.innerHeight * 0.4;
         navSections.forEach(function (section) {
-          if (section.getBoundingClientRect().top <= threshold) current = section;
+          if (section.getBoundingClientRect().top <= landingLine(section) + 1) current = section;
         });
       }
       navLinks.forEach(function (a) {
@@ -156,6 +167,7 @@
     }
 
     window.addEventListener('scroll', updateReadingState, { passive: true });
+    window.addEventListener('hashchange', updateReadingState);
     window.addEventListener('resize', updateReadingState);
     updateReadingState();
 

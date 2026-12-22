@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原生数学排版 · HTML Visual Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* SPECIMEN: secant — the diagram and fraction share a signed displacement. */
+.secant{margin:18px 0 0}
+.secant .pair{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:38px;align-items:center}
+.secant svg{display:block;width:100%;height:auto;fill:var(--sub);font:15px system-ui,sans-serif}
+.secant .readout{min-width:0}
+.secant .measure{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.secant .measure button{font-size:15px;display:flex;gap:8px;align-items:center}
+.secant .measure button::before{content:"";width:18px;border-top:3px solid var(--blue)}
+.secant .measure .rise::before{border-top:3px dashed var(--green)}
+.secant .measure [aria-pressed=true]{color:var(--blue);background:var(--bluebg);border-color:var(--blue)}
+.secant .measure .rise[aria-pressed=true]{color:var(--green);background:var(--greenbg);border-color:var(--green)}
+.secant .rise.math-focus{color:var(--green);background:var(--greenbg)}
+.secant .equation{font-size:27px;margin:0}
+.secant.at-zero .definition{display:none}
+.secant .readout p{min-height:3.6em;color:var(--sub);margin:0}
+.secant .controls{display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+.secant .controls label{display:flex;align-items:center;gap:16px;flex:auto;white-space:nowrap}
+.secant input{min-width:0;flex:auto;accent-color:var(--blue)}
+.secant output{font:600 16px var(--mono);width:6ch;color:var(--blue);text-align:right}
+.secant .dot-label{font-weight:700;stroke:white;stroke-width:4px;paint-order:stroke}
+/* SPECIMEN: derivation — one intact math tree per step, with a matching note. */
+.derive .steps-bar{display:flex;gap:8px;align-items:center;margin:23px 0 18px}
+.derive .steps-bar button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.derive .step{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;min-height:124px}
+.derive .step[hidden]{display:none}
+.derive .step p{padding-left:21px;border-left:3px solid var(--blue);margin:0}
+.derive .equation{font-size:25px;margin:0}
+.derive .step math .cancel{color:var(--green);background:var(--greenbg)}
+/* SPECIMEN: notation — local layout only. */
+.notation .example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:32px;align-items:center;padding:17px 0;border-top:1px solid var(--line)}
+.notation .example p{color:var(--sub)}
+.notation .example:first-of-type{margin-top:24px}
+.notation .example:last-child{padding-bottom:0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">HTML Visual Design　 /　 MathML</div>
+  <h1>数学排版与图形联动</h1>
+  <p>两组微积分示例和一组常用记号。每组可单独使用，公式由浏览器直接排版。</p>
+</div></header>
+<nav class="nav" aria-label="示例目录"><div class="wrap">
+  <a href="#secant">图与分式</a><a href="#derivation">分步推导</a><a href="#notation">常用记号</a>
+</div></nav>
+<main class="wrap">
+<!-- SPECIMEN: secant -->
+<section id="secant">
+  <h2>让第二个点靠近 A</h2>
+  <p>在曲线 <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math> 上固定一点 A (1, 1)。先把 B 放在 (2, 4)。从 A 到 B，向右走 1，向上走 3。连接两点的直线叫割线，斜率是 3。</p>
+  <figure class="secant">
+    <div class="pair">
+      <svg viewBox="0 0 480 358" role="img" aria-label="抛物线和经过 A、B 的割线">
+        <g class="grid" fill="none" stroke="#e4eaf2"></g>
+        <path d="M15 305H466m-6 -4 6 4-6 4M195 340V14m-4 6 4-6 4 6" stroke="#8295ac" stroke-width="1.4" fill="none"/>
+        <g text-anchor="middle">
+          <text x="475" y="310" font-style="italic">x</text><text x="180" y="19" font-style="italic">y</text>
+          <text x="181" y="325">0</text><text x="261" y="325">1</text><text x="327" y="325">2</text>
+          <text x="179" y="244">1</text><text x="179" y="178">2</text><text x="179" y="112">3</text><text x="179" y="46">4</text>
+          <text x="129" y="325">−1</text><text x="63" y="325">−2</text>
+        </g>
+        <path d="M56.4 13.94 Q195 596.06 333.6 13.94" fill="none" stroke="var(--ink)" stroke-width="3"/>
+        <text x="25" y="123" fill="var(--ink)">y = x²</text>
+        <path class="line" fill="none" stroke="var(--orange)" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="run-line" fill="none" stroke="var(--blue)" stroke-linecap="round"/>
+        <path class="rise-line" fill="none" stroke="var(--green)" stroke-dasharray="6 4"/>
+        <circle cx="261" cy="239" r="5.5" fill="var(--ink)" stroke="white" stroke-width="2"/>
+        <text x="242" y="230" class="dot-label" fill="var(--ink)">A</text>
+        <g class="moving">
+          <circle r="6" fill="var(--orange)" stroke="white" stroke-width="2"/>
+          <text class="dot-label" x="12" y="4" fill="var(--orange)">B</text>
+        </g>
+        <g transform="translate(355 271)"><path d="M0 0h27" stroke="var(--orange)" stroke-width="2.6"/><text class="line-name" x="35" y="5" fill="var(--orange)">割线</text></g>
+      </svg>
+      <div class="readout">
+        <div class="small">选一个量，看它在图中和分式里的位置</div>
+        <div class="measure">
+          <button type="button" class="run" aria-pressed="true">横向变化 Δx</button>
+          <button type="button" class="rise" aria-pressed="false">纵向变化 Δy</button>
+        </div>
+        <div class="equation start">
+          <math display="block">
+            <mrow class="definition">
+              <mi>m</mi><mo>=</mo>
+              <mfrac><mrow class="rise"><mi>Δ</mi><mi>y</mi></mrow><mrow class="run"><mi>Δ</mi><mi>x</mi></mrow></mfrac>
+              <mo>=</mo>
+            </mrow>
+            <mfrac><mrow class="rise dy"></mrow><mrow class="run dx"></mrow></mfrac>
+            <mrow class="slope"></mrow>
+          </math>
+        </div>
+        <p aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="controls">
+      <label>横向位移 <math><mi>h</mi></math><input type="range" aria-label="横向位移 h" min="-1" max="1" step="0.01" value="1"><output>1.00</output></label>
+      <button type="button" class="zero">两点重合</button>
+      <button type="button" class="reset">重置</button>
+    </div>
+    <figcaption class="small" style="margin-top:14px">向左拖动，比较 h 为 0.1 和 −0.1 时的斜率。负号表示 B 在 A 的左边。</figcaption>
+  </figure>
+  <script>
+  document.querySelectorAll('.secant:not([data-viz-ready])').forEach(root => {
+    root.dataset.vizReady = '';
+    const get = s => root.querySelector(s);
+    const slider = get('input');
+    const ns = 'http://www.w3.org/1998/Math/MathML';
+    function token(type,text) {
+      const el = document.createElementNS(ns,type);
+      el.textContent = text;
+      return el;
+    }
+    function number(value) {
+      const digits = token('mn',Math.abs(value));
+      return value < 0 ? [token('mo','−'),digits] : [digits];
+    }
+    let part = 'run';
+    get('.grid').innerHTML = [1,2,3,4].map(i =>
+      '<path d="M15 '+(305-66*i)+' H462 M'+(63+66*(i-1))+' 14 V338"/>').join('')+
+      '<path d="M327 14V338 M393 14V338"/>';
+    function render() {
+      const n = Math.round(slider.valueAsNumber*100), h = n/100;
+      // Use integer hundredths to avoid rounding a small nonzero difference to zero.
+      const dy = n*(200+n)/10000, slope = (200+n)/100;
+      const x = 261+66*h, y = 239-66*dy;
+      const start = 261-96/slope, end = Math.min(462,261+225/slope);
+      get('.line').setAttribute('d','M'+start+' 335 L'+end+' '+(239-slope*(end-261)));
+      root.classList.toggle('at-zero',n===0);
+      get('.line-name').textContent = n ? '割线' : '切线';
+      get('.moving').setAttribute('transform','translate('+x+' '+y+')');
+      get('.moving').setAttribute('visibility',n?'visible':'hidden');
+      // Keep both points visible as their separation falls below a marker diameter.
+      get('.moving circle').setAttribute('r',Math.abs(n)<9?3:6);
+      get('.run-line').setAttribute('d',n?'M261 239 H'+x:'');
+      get('.rise-line').setAttribute('d',n?'M'+x+' 239 V'+y:'');
+      get('.dx').replaceChildren(...number(h));
+      get('.dy').replaceChildren(...number(dy));
+      get('.slope').replaceChildren(...(n?[token('mo','='),token('mn',slope)]:[]));
+      get('output').textContent = h.toFixed(2).replace('-','−');
+      for (const key of ['run','rise']) {
+        const selected = key===part;
+        get('button.'+key).setAttribute('aria-pressed',String(selected));
+        get('.'+key+'-line').setAttribute('stroke-width',selected?4:2);
+        root.querySelectorAll('math .'+key).forEach(el=>el.classList.toggle('math-focus',selected));
+      }
+      get('.readout p').textContent = n ?
+        (part==='run'?'分母是横向位移 '+h:'分子是纵向变化 '+dy)+'。这条割线的斜率是 '+slope+'。' :
+        '两点重合，0 除以 0 没有定义。橙线切换为切线，它的斜率 2 来自附近割线的极限。';
+      get('svg').setAttribute('aria-label',n?'A 固定在 (1, 1)，横向位移 '+h+'，纵向变化 '+dy+'，割线斜率 '+slope:'A 与 B 重合，图中显示斜率为 2 的切线');
+    }
+    get('button.run').onclick = () => { part='run'; render(); };
+    get('button.rise').onclick = () => { part='rise'; render(); };
+    get('.zero').onclick = () => { slider.value='0'; render(); };
+    get('.reset').onclick = () => { slider.value=slider.defaultValue; part='run'; render(); };
+    slider.oninput = render;
+    render();
+  });
+  </script>
+</section>
+<!-- SPECIMEN: derivation -->
+<section class="section-open" id="derivation">
+  <h2>为什么可以约掉 h？</h2>
+  <p>把这条曲线写成 <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>。只要 B 还没与 A 重合，横向位移 <math><mi>h</mi><mo>≠</mo><mn>0</mn></math>。把这时的割线斜率记作 <math><mi>m</mi><mo>(</mo><mi>h</mi><mo>)</mo></math>。</p>
+  <div class="derive">
+    <div class="steps-bar" role="group" aria-label="选择推导步骤">
+      <button type="button" aria-pressed="true">1　写出变化量</button>
+      <button type="button" aria-pressed="false">2　展开平方</button>
+      <button type="button" aria-pressed="false">3　约去公因子</button>
+      <button type="button" aria-pressed="false">4　取极限</button>
+    </div>
+    <div aria-live="polite">
+      <div class="step">
+        <div class="equation start">
+          <math display="block">
+            <mrow><mi>m</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo>
+            <mfrac>
+              <mrow class="math-focus"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mn>1</mn><mn>2</mn></msup></mrow>
+              <mi>h</mi>
+            </mfrac>
+          </math>
+        </div>
+        <p>横坐标从 1 变到 1 + h。分子用 B 的纵坐标减去 A 的纵坐标，分母是横坐标的变化量。</p>
+      </div>
+      <div class="step">
+        <div class="equation start">
+          <math display="block">
+            <mrow><mi>m</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo>
+            <mfrac><mrow><mn class="math-focus">1</mn><mo>+</mo><mn>2</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn class="math-focus">1</mn></mrow><mi>h</mi></mfrac>
+            <mo>=</mo><mfrac><mrow><mn>2</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac>
+          </math>
+        </div>
+        <p>展开平方后，分子开头的 1 和末尾的 −1 抵消。剩下的两项都含有 h。</p>
+      </div>
+      <div class="step">
+        <div class="equation start">
+          <math display="block">
+            <mrow><mi>m</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo>
+            <mfrac><mrow><mi class="cancel">h</mi><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mi class="cancel">h</mi></mfrac>
+            <mo>=</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>,</mo><mspace width=".6em"/><mi>h</mi><mo>≠</mo><mn>0</mn>
+          </math>
+        </div>
+        <p>分子提取出公因子 h。因为此时 h 非零，分子和分母可以同时除以 h。原式在 h = 0 处仍然没有定义。</p>
+      </div>
+      <div class="step">
+        <div class="equation start">
+          <math display="block">
+            <mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo>
+            <munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder>
+            <mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo><mn class="math-focus">2</mn>
+          </math>
+        </div>
+        <p>h 从正、负两侧接近 0 时，2 + h 都接近 2。这个共同的极限就是 A 点的切线斜率，记作 <math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo></math>。</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  document.querySelectorAll('.derive:not([data-viz-ready])').forEach(root => {
+    root.dataset.vizReady = '';
+    const buttons = [...root.querySelectorAll('.steps-bar button')];
+    const steps = [...root.querySelectorAll('.step')];
+    function select(i) {
+      buttons.forEach((button,k)=>button.setAttribute('aria-pressed',String(i===k)));
+      steps.forEach((step,k)=>{ step.hidden = i!==k; });
+    }
+    buttons.forEach((button,i)=>{ button.onclick=()=>select(i); });
+    select(0);
+  });
+  </script>
+</section>
+<!-- SPECIMEN: notation -->
+<section id="notation" class="notation">
+  <h2>常用数学记号</h2>
+  <p>行内的 <math><msub><mi>x</mi><mi>i</mi></msub></math> 表示第 <math><mi>i</mi></math> 个分量。分式、求和与矩阵可以独占一行，保留上下标和分组关系。</p>
+  <div class="example">
+    <div><h3>矩阵乘向量</h3><p>第一行的两个数分别乘以 3 和 4，再相加，得到第一个分量 11。</p></div>
+    <div class="equation">
+      <math display="block">
+        <mo>[</mo><mtable>
+          <mtr><mtd><mn class="math-focus">1</mn></mtd><mtd><mn class="math-focus">2</mn></mtd></mtr>
+          <mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr>
+        </mtable><mo>]</mo>
+        <mo>[</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo>
+        <mo>=</mo>
+        <mo>[</mo><mtable><mtr><mtd><mn class="math-focus">11</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo>
+      </math>
+    </div>
+  </div>
+  <div class="example">
+    <div><h3>向量的长度</h3><p>把各个分量的平方加起来，再对整个和开平方。向量 (3, 4) 的长度是 5。</p></div>
+    <div class="equation">
+      <math display="block">
+        <msub><mrow><mo>‖</mo><mi>x</mi><mo>‖</mo></mrow><mn>2</mn></msub><mo>=</mo>
+        <msqrt><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup></msqrt>
+      </math>
+    </div>
+  </div>
+</section>
+</main>
+<script src="../assets/interactions.js"></script>
+</body>
+</html>

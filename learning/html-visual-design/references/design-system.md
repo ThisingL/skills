@@ -48,6 +48,7 @@ The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0
 | Numbered sequence | `.steps > .item > div` | Numbered sequence with CSS counters |
 | Data comparison | `.scroll > table` | Horizontal overflow if needed |
 | Code panel | `.code-wrap` + `.code-head` + `pre` | Labeled editor panel: filename, copy, automatic token colors |
+| Math | Inline `math` or `.equation > math[display="block"]` | Native notation, local horizontal overflow and optional `.math-focus` on a term |
 | Inline code | `code`, `tt` | `#f9f2f4` fill, `#c7254e` text, 3px radius, no border, nowrap; resets inside `pre` |
 | Code copy | `.code-wrap` + `.copy-code` | Auto-injected copy button, file:// fallback |
 | Image / diagram zoom | `main img`, `[data-zoom]` | Click to open an in-page preview; lightbox shell is auto-created if absent |
@@ -60,6 +61,8 @@ Reusable behavior lives in `assets/interactions.js` (progress, nav highlight, na
 
 The page-chrome nav keeps its links on the page canvas and starts without background or rule, so the introduction area has no stray separator. Once the bar docks at the top it regains its surface and hairline (180ms). Only the `body`-level nav is affected; demo navs inside specimens keep their static styling, and pages without a hero start docked.
 
+The active link follows the section reaching its anchor offset, using its scroll margin and the navigation height. Test a short section between longer ones in both directions. Near the bottom two links may land at the same scroll position. The selected anchor should remain active even when only the URL fragment changes.
+
 When the nav overflows horizontally, the newly active entry is centered at each active-section change so the neighbouring entries stay visible. The bar keeps its manual horizontal scroll between changes and never moves the page vertically; a nav without overflow is left untouched.
 
 The native scrollbar is hidden and each edge fades over 32px only while that side still hides entries, so the cut-off text never ends on a hard edge. Reaching either end removes that side's fade, and a nav without overflow shows neither scrollbar nor fade. Trackpad panning and Shift+wheel still scroll the bar.
@@ -71,6 +74,27 @@ The copy button and auto-created lightbox follow the document language: Chinese 
 Code panels use header `#eef3f9`, body `#f7f9fc`, border `#dce3eb`, and restrained token colors: keyword `#235caa`, string `#167764`, number `#aa5a16`, comment `#7b8a99`, function `#6d4a9c`. The header carries the filename/language label, the copy button, and three iOS system-color dots (`#ff3b30`, `#ffcc00`, `#34c759`); do not fall back to a bare dark `pre` rectangle. Inline `code`/`tt` use the pink `#f9f2f4` chip with `#c7254e` text and no border; inside `pre` the chip fill, text color, padding, and nowrap reset.
 
 Tokens are produced automatically from `data-lang` or the extension in `data-label` for c/cpp, js/ts, python, shell, go, rust, java, and json. A block whose language is unrecognized, or that already carries hand-written `tok-*` spans, is left exactly as authored; the tokenizer is a visual aid, not a parser, so template and metaprogramming edge cases may be approximated.
+
+## Mathematical notation
+
+Use native MathML for structured expressions in desktop Chrome. It works directly in the HTML. A short symbol can sit in prose. For a display equation use the shared wrapper below. Add `start` for left alignment beside a diagram. Preserve the existing `.formula` style for simple text where appropriate.
+
+```html
+<div class="equation">
+  <math display="block">
+    <mi>m</mi><mo>=</mo>
+    <mfrac>
+      <mrow class="math-focus"><mi>Δ</mi><mi>y</mi></mrow>
+      <mrow><mi>Δ</mi><mi>x</mi></mrow>
+    </mfrac>
+  </math>
+</div>
+```
+
+- [Notation](math.html#notation) uses `mi` for identifiers, `mn` for numbers, `mo` for operators and `mtable` for matrices. Group multi-token operands with `mrow`. Keep the parentheses of a short function call inside its own group so they do not stretch to the height of a neighboring fraction.
+- [Derivation](math.html#derivation) pairs each transformation with its justification. Keep original domain restrictions visible after simplification. The controls are optional. Static lines work well when readers need to compare adjacent steps.
+- [Linked terms](math.html#secant) shares one parameter between geometry, numbers and the caption. Toggle the relevant term with a native button and pair color with labels or line style. Use `document.createElementNS` with the MathML namespace for dynamic tokens. Handle undefined values before division.
+- Check normal-size fractions, roots, limits and signs. Keep the entire expression reachable inside its own scroll area. For a long derivation prefer a break at a meaningful equality. Avoid shrinking the entire page, unrendered TeX delimiters, remote typesetters and screenshots of formulas.
 
 ## Illustration and diagram conventions
 

@@ -2,7 +2,7 @@
 name: html-visual-design
 description: "Create or update explanatory HTML documents, visual walkthroughs, interactive learning artifacts and classrooms. Use directly or as the shared HTML foundation for another skill. Supplies the Crazy OS design language, visual examples, reusable CSS and JavaScript, and standalone delivery for desktop Chrome."
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # HTML Visual Design
@@ -36,6 +36,7 @@ For a new document or substantial visual work, read the actual [design guide](re
 | Visual identity, component markup, language overrides and checks | [Design system](references/design-system.md) |
 | Available representations, techniques and worked examples | [Visual inspiration](references/visual-inspiration.md) |
 | Runnable UI, figure and interaction examples | [Component gallery](references/components.html) |
+| Native MathML, linked terms and stepwise derivations, when needed | [Math examples](references/math.html) |
 | Exact visual defaults and shared behavior | [Stylesheet](assets/style.css) and [interaction script](assets/interactions.js) |
 
 For substantive figures or interactions, use the inspiration guide and inspect relevant gallery specimens. Search the gallery source for the specimen ID and its associated styles and script. Read only the useful examples. The gallery's frames, headings, order and demo labels belong to the gallery. Adapt the technique to the current subject.
@@ -47,6 +48,7 @@ For substantive figures or interactions, use the inspiration guide and inspect r
 - Keep the core page usable locally without a build, framework, CDN, remote font or installed skill directory. External images, source links and intentional local references remain allowed.
 - Scope styles, state and controls to each figure. When a visual repeats, initialize each instance once and keep SVG IDs unique across the document. Let the shared script handle progress, navigation, code highlighting, copy and preview.
 - Supply escaped code in `<pre data-label="example.js"><code>…</code></pre>`. The script builds the light editor panel, labels and copy button. Use a filename or `data-lang` for highlighting. Keep horizontal overflow inside the panel.
+- For structured formulas use native MathML. Keep long expressions inside `.equation`. Check notation, domain restrictions and any link between terms and figures. Read only the relevant math specimen.
 - Content images in `main` support preview automatically. For a zoomable diagram, put `data-zoom` on the graphic or its non-interactive wrapper and provide an accessible name. Keep live controls outside the preview trigger.
 - Use native controls and semantic headings, visible focus, meaningful labels and accessible descriptions. Make motion purposeful and user-controlled. Keep the information available without animation.
 

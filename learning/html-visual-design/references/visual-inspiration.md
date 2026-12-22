@@ -20,6 +20,9 @@ Use the links to view a specimen. In the HTML source, search for its fragment ID
 | What persists after an action? | [Cache access](components.html#visual-interactive) | Show the changed state and the preceding action together |
 | What stays fixed across scales? | [Page and byte](components.html#visual-detail) | Magnify one region and track its coordinates in two spaces |
 | Why does a formula hold? | [Staircase proof](components.html#visual-math) | Preserve the count as a shape rotates and recombines |
+| Which distance does each term measure? | [Secant slope](math.html#secant) | Select the numerator or denominator to trace the corresponding interval |
+| Which algebraic change needs justification? | [Difference quotient](math.html#derivation) | Highlight the affected terms and keep the condition for cancellation visible |
+| How are expressions grouped? | [Math notation](math.html#notation) | Keep indices, matrix rows and the scope of a radical explicit |
 | How are weights distributed? | [Attention matrix](components.html#visual-matrix) | Select a row to see the same values as weighted links |
 | Why did the next step change? | [Binary search](components.html#visual-execution) | Tie a reversible snapshot to the active code line and its consequence |
 | How does moving one point reshape a whole object? | [Bézier leaf](components.html#visual-curve) | Drag a control point directly, then hide the illustration to inspect the construction |
