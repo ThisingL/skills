@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>login 到底建立了什么？ · 一句课件里的 session</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* Keep the explanation in one column and anchor the note to its phrase. */
+main.wrap{max-width:1004px;padding:38px 24px 28px}
+#reading{padding:clamp(38px,4vw,57px) 82px 37px}
+#reading .kicker{font-size:14px;letter-spacing:.09em;margin:0 0 12px}
+#reading h1{font-size:37px;line-height:1.4;letter-spacing:0;margin:0 0 24px}
+#reading p{font-size:18.5px;line-height:1.92;max-width:41em;text-wrap:pretty;margin:0 0 17px}
+#reading .phrase{font:23px/1.6 Georgia,'Times New Roman',serif;letter-spacing:-.01em;margin:0 0 54px;color:#364963}
+#reading .phrase span{display:inline-block;position:relative;white-space:nowrap;font-style:italic;color:var(--blue);font-weight:600}
+#reading .phrase svg{position:absolute;display:block;left:-5%;width:110%;top:89%;height:33px;overflow:visible}
+#reading .phrase small{position:absolute;display:block;left:73%;top:calc(100% + 13px);color:#3864a1;white-space:nowrap;font:17px/1.3 "Kalam","LXGW WenKai GB Screen",system-ui,sans-serif;transform:rotate(-2deg)}
+#reading .plain{font-size:20px;line-height:1.8;margin-bottom:15px}
+#reading .subject{color:var(--blue);font-weight:700}
+#reading .case{padding:3px 0 0}
+#reading .finish{margin:21px 0 22px}
+#reading footer{border-top:1px solid var(--line);padding:14px 0 0;line-height:1.9;color:var(--sub);font-size:14px}
+#reading footer a{text-underline-offset:3px;text-decoration:underline;text-decoration-color:#b9cee6}
+</style>
+</head>
+<body>
+<main class="wrap"><section id="reading">
+<div class="kicker">终端登录　/　读懂课件里的一句话</div>
+<h1>login 到底建立了什么？</h1>
+<blockquote class="phrase" lang="en">The login program is used to establish <span>a new session<svg aria-hidden="true" viewBox="0 0 160 33" preserveAspectRatio="none"><path d="M3 7Q79 1 157 5M9 10Q60 5 126 6M72 10Q72 27 95 25M88 20L96 25L90 30" stroke="#5182bc" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><small lang="zh-CN" aria-hidden="true">一次新的登录</small></span> with the system.</blockquote>
+<p class="plain">你在终端输完密码，看见提示符 <strong>$</strong>，可以敲命令了。这就算开始了一次登录。</p>
+<p>可在操作系统课里，<em>session</em> 还有个更具体的意思。内核把一组进程归到一个会话里，给它们同一个会话编号，叫 <strong>SID</strong>。那我刚刚登录成功，内核也一定新建了一个会话吗？</p>
+<p><strong>单凭这句英文还看不出来。</strong>想弄明白，跟着一个进程走几步就行。</p>
+<p class="case">假设 5271 号进程原本属于 4242 号会话。它用 <span class="subject">exec</span> 把自己正在运行的程序换成 shell，也就是接下来等你敲命令的程序。程序换了，进程还在原来的会话里，SID 仍是 4242。</p>
+<p>现在把时间倒回去，让它先成功调用一次 <span class="subject">setsid()</span>。这一步会新建一个会话，用进程自己的编号 5271 作为 SID。接下来再换成 shell，它就待在 5271 号会话里了。</p>
+<p class="finish">两次屏幕上都可以出现同一个 <strong>$</strong>。所以读到 <em>establish a new session</em>，可以把它译成「让用户开始一次新的登录」。至于哪个进程在什么时候建了内核会话，得看具体的登录程序怎么写。</p>
+<footer><a href="https://github.com/util-linux/util-linux/blob/v2.41/login-utils/login.c#L1083-L1103">util-linux 2.41 的 login 子进程</a>就会调用 setsid()。文中编号仅作示意。<br>延伸核对　<a href="https://man7.org/linux/man-pages/man1/login.1.html">login 的用途</a>　·　<a href="https://man7.org/linux/man-pages/man7/credentials.7.html">进程号和会话编号</a>　·　<a href="https://man7.org/linux/man-pages/man2/setsid.2.html">创建新会话的条件</a></footer>
+</section></main>
+<script src="../assets/interactions.js"></script>
+</body></html>

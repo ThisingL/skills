@@ -2,6 +2,31 @@
 
 This design system was extracted from the original Crazy OS guide (the reference page is not bundled). The stylesheet is the source of truth. Keep the outer reading surface consistent and choose the components inside it to suit the content.
 
+## Reading first
+
+Inside a section, start with plain paragraphs on white. A shared left edge, a readable line length and a little space between paragraphs usually supply all the structure a passage needs. Use emphasis where the meaning turns. Let the reader continue down the page without decoding a new layout for each thought.
+
+- In the [annotated sentence](annotation.html#reading), the reader can see exactly which words the translation applies to. The explanation carries on immediately below. Ordinary prose works on its own when no mark is needed.
+- In the [bridge passage](bridge.html#passage), the sentence gives the loading rule. The illustration lets the reader vary a load and the limit independently. The next paragraph connects that observation to the claim being explained. Preserve this connection when adapting a figure.
+- If a paragraph already says what stays the same, a badge for each value and a second summary in a panel make the reader compare three versions of the same claim. Keep the clearest version. Use aligned columns only when readers need to look back and forth between genuinely different values.
+
+### Reading structure
+
+Use one white card per main heading, regardless of page length. Retain the shared border, rounded corners and inset. Leave the optional hero on the cool gray canvas. A [single passage](reading.html#exception) can stand alone in one card without navigation.
+
+With multiple main headings, use sibling sections and a sticky table of contents as in the [math example](math.html). Place both the navigation and the main wrapper directly under `body`. Link to each section's ID in order. Keep subheadings, paragraphs and illustrations together inside the corresponding section.
+
+```html
+<nav class="nav" aria-label="目录"><div class="wrap">
+  <a href="#slope">斜率</a>
+  <a href="#limit">极限</a>
+</div></nav>
+<main class="wrap">
+  <section id="slope"><h2>两点之间有多陡？</h2>…</section>
+  <section id="limit"><h2>两点靠近时会怎样？</h2>…</section>
+</main>
+```
+
 ## Palette
 
 | Token | Hex | Purpose |
@@ -29,33 +54,7 @@ Typography uses `Kalam` then `LXGW WenKai GB Screen` ahead of the system sans st
 
 The hero H1 is fixed at 48px/700 with `line-height: 1.24` and `letter-spacing: 0`; it does not follow the global `h1` clamp. It sizes to its own text (`width: max-content`, capped at the wrapper width) so short and long titles both show the full ramp, carries a little bottom padding so the clipped gradient covers descenders, wraps naturally on long titles, and prints as solid `--ink` text instead of transparent glyphs.
 
-## Component recipes
-
-| Component | Markup / classes | Usage |
-|---|---|---|
-| Introduction | `header.hero > .wrap > .eyebrow, h1, p` | Optional introduction on the page canvas: 48px serif gradient H1 with optional eyebrow and short lead; tighter vertical padding than a section |
-| Table of contents | `nav.nav > .wrap > a[href="#id"]` | Anchor navigation; the only page chrome. Its surface and rule stay hidden until the bar docks at the top |
-| Progress | `#progress` | 3px fixed reading bar, gradient; auto-created if omitted |
-| Reading area | `main.wrap > section` | One pure white card per main section, with an `id` for navigation targets |
-| Heading | `.kicker`, `h2`, `p.lead` | Optional kicker, heading and lead treatments |
-| Comparison | `.grid2` / `.grid3 > .panel` | Two/three-column layouts |
-| Tinted card | `.panel.blue` / `.green` / `.orange` / `.violet` | Meaningful semantic distinction |
-| Inline labels | `.tags` + `.tag` | Status, attribute, or category pills for prose and cards |
-| Illustration / diagram | `.diagram`, `figure`, custom compositions | Optional figure surfaces; SVG, images, HTML/CSS, and other suitable media |
-| Important distinction | `.callout` / `.callout.warn` | Accent surface for emphasized text |
-| Numbered sequence | `.steps > .item > div` | Numbered sequence with CSS counters |
-| Data comparison | `.scroll > table` | Horizontal overflow if needed |
-| Code panel | `.code-wrap` + `.code-head` + `pre` | Labeled editor panel: filename, copy, automatic token colors |
-| Math | Inline `math` or `.equation > math[display="block"]` | Native notation, local horizontal overflow and optional `.math-focus` on a term |
-| Inline code | `code`, `tt` | `#f9f2f4` fill, `#c7254e` text, 3px radius, no border, nowrap; resets inside `pre` |
-| Code copy | `.code-wrap` + `.copy-code` | Auto-injected copy button, file:// fallback |
-| Image / diagram zoom | `main img`, `[data-zoom]` | Click to open an in-page preview; lightbox shell is auto-created if absent |
-| Lab | `.stepper`, `.buttons`, `button.primary`, `.stage`, `.log` | Optional interactive control styling |
-| State / output | `.proc`, `.regs`, `.reg`, `.ins.next`, `.terminal[data-empty]` | Optional stateful teaching components; `data-empty` supplies localized empty text |
-| Self-test | `details > summary + .answer` | Expandable content |
-| References | `.source`, `footer` | Reference/link styling |
-
-Place every main passage on the shared white section surface. Keep its subtle border, rounded corners, and inset. A short page can use a single section for all its text and illustrations. Leave the optional hero on the cool gray page canvas. Use headings, paragraphs and figures within the section to avoid nesting cards around each item.
+## Shared behavior
 
 Reusable behavior lives in `assets/interactions.js` (progress, nav highlight, nav docking, nav auto-scroll, code copy, lightbox); gallery chrome is demo-only and not part of the design system.
 
@@ -110,7 +109,7 @@ Technical illustrations should preserve factual and structural relationships. Di
 
 Use captions and accessible descriptions where appropriate. Inspect illustrations at their actual rendered size, and give complex figures sufficient width.
 
-Refer to Part II of `components.html` for concrete implementation ideas and `visual-inspiration.md` for additional techniques and references.
+For a specific technique, find its specimen ID in [visual inspiration](visual-inspiration.md) and inspect just that example in the gallery.
 
 ### Figure composition
 
@@ -183,6 +182,34 @@ Use semantic `figure`, `img`, and `figcaption` elements with meaningful alternat
 
 Use actual image and source URLs. Include concise attribution where practical and respect applicable usage rights. Reuse `.wrap img`, `.caption`, and `.source` where they already exist; no new CSS class is required for this pattern.
 
+## Component lookup
+
+Use these recipes on demand. The presence of a class in the shared stylesheet is no reason to add an element.
+
+| Component | Markup / classes | Usage |
+|---|---|---|
+| Introduction | `header.hero > .wrap > .eyebrow, h1, p` | Optional introduction on the page canvas: 48px serif gradient H1 with optional eyebrow and short lead; tighter vertical padding than a section |
+| Table of contents | `nav.nav > .wrap > a[href="#id"]` | Anchor navigation; the only page chrome. Its surface and rule stay hidden until the bar docks at the top |
+| Progress | `#progress` | 3px fixed reading bar, gradient; auto-created if omitted |
+| Reading area | `main.wrap > section` | One pure white card per main section, with an `id` for navigation targets |
+| Heading | `.kicker`, `h2`, `p.lead` | Optional kicker, heading and lead treatments |
+| Comparison | `.grid2` / `.grid3 > .panel` | Align comparable values on the same criteria |
+| Tinted card | `.panel.blue` / `.green` / `.orange` / `.violet` | Reserve for a distinction the reader must track |
+| Inline labels | `.tags` + `.tag` | Compact status indicators for controls |
+| Illustration / diagram | `.diagram`, `figure`, custom compositions | Optional figure surfaces; SVG, images, HTML/CSS, and other suitable media |
+| Important distinction | `.callout` / `.callout.warn` | A warning or exception that changes the reader's next action |
+| Numbered sequence | `.steps > .item > div` | Steps the reader needs to identify by number |
+| Data comparison | `.scroll > table` | Horizontal overflow if needed |
+| Code panel | `.code-wrap` + `.code-head` + `pre` | Labeled editor panel: filename, copy, automatic token colors |
+| Math | Inline `math` or `.equation > math[display="block"]` | Native notation, local horizontal overflow and optional `.math-focus` on a term |
+| Inline code | `code`, `tt` | `#f9f2f4` fill, `#c7254e` text, 3px radius, no border, nowrap; resets inside `pre` |
+| Code copy | `.code-wrap` + `.copy-code` | Auto-injected copy button, file:// fallback |
+| Image / diagram zoom | `main img`, `[data-zoom]` | Click to open an in-page preview; lightbox shell is auto-created if absent |
+| Lab | `.stepper`, `.buttons`, `button.primary`, `.stage`, `.log` | Optional interactive control styling |
+| State / output | `.proc`, `.regs`, `.reg`, `.ins.next`, `.terminal[data-empty]` | Optional stateful teaching components; `data-empty` supplies localized empty text |
+| Self-test | `details > summary + .answer` | Expandable content |
+| References | `.source`, `footer` | Reference/link styling |
+
 ## Layout and accessibility
 
 - Keep reading width comfortable (1080px overall; narrower lead text), consistent section spacing, moderate line lengths. The nav bar is the only chrome: no left sidebar, no brand header. Use native semantic headings, links, buttons and details. Use descriptive link text, visible keyboard focus, meaningful labels, and aria-live for dynamic feedback where appropriate.
@@ -200,7 +227,9 @@ Use actual image and source URLs. Include concise attribution where practical an
 
 - [ ] Canonical visual tokens and stylesheet retained; decorative color gradients are limited to the reading bar and hero H1. Functional navigation masks and content-driven figure treatments are allowed.
 - [ ] Visual identity remains consistent across existing and newly created components; no forced lesson outline.
-- [ ] Read the passage at normal size. Keep a clear focus, make the key relationship visible, and remove redundant UI or repeated explanations.
+- [ ] Each main `h2` has its own white `main.wrap > section`. For multiple main headings, verify one sticky link per card in the same order. A single white section containing several peer `h2` headings fails this check.
+- [ ] With the inner framing stripped away, can the reader still follow the passage? Keep essential figures and their references together.
+- [ ] What becomes easier to see, compare or do with each visual element restored? Remove redundant panels, repeated labels and summaries.
 - [ ] Visuals use appropriate forms, media, and sufficient space, and are legible without color alone.
 - [ ] Facts and source links checked where applicable.
 - [ ] Unique IDs, including cloned SVG definitions, matching internal anchors, no remaining placeholders or broken controls.

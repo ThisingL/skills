@@ -2,7 +2,7 @@
 
 A companion guide for exploring expressive visual explanations.
 
-This document expands the visual vocabulary demonstrated in `components.html` through illustration techniques, media choices, composition ideas, and exemplary explanatory works. The gallery supplies concrete specimens and implementation examples; this guide explains broader possibilities.
+Start from the relationship a reader needs to see. If a sentence is clear on its own, keep it in the flow of the article. A mark beside a difficult phrase can be the only illustration on a page.
 
 Borrow techniques and explanatory ideas while preserving the canonical design language of HTML Visual Design. Neither the gallery nor this guide defines an exhaustive catalog or mandatory workflow.
 
@@ -12,6 +12,8 @@ Use the links to view a specimen. In the HTML source, search for its fragment ID
 
 | What should become visible? | Runnable example | Technique to borrow |
 | --- | --- | --- |
+| Where does the interpretation change? | [One sentence](annotation.html#reading) | Attach a short gloss to the exact words in context |
+| Does one successful case guarantee every case? | [Truck at a bridge](bridge.html#passage) | Keep the truck in place and change either the cargo or the weight limit |
 | Which action changes the outcome? | [Two exam papers](reading.html#exception) | Turn the illustrated objects into controls and trace the skipped step beside them |
 | Why does a route take a detour? | [Crossing a river](components.html#diagram) | Draw the obstacle and compare two paths on the same map |
 | Which parts fit together? | [Disk assembly](components.html#visual-engineering) | Cutaway, depth cues and leader lines |

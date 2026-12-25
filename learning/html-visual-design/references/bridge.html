@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桥头的秤，什么时候能撤？ · verified 的直觉</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+main.wrap {padding:36px 24px}
+#passage {padding:42px 62px 36px}
+#passage .kicker{font-size:14px;letter-spacing:.09em;margin-bottom:9px}
+#passage h1{font-size:37px;line-height:1.36;margin:0 0 17px;letter-spacing:0}
+#passage p{font-size:18px;line-height:1.84;max-width:44em;text-wrap:pretty;margin:0 0 13px}
+#passage p:last-child{margin-bottom:0}
+#passage .example{margin:15px 0 17px}
+#passage .landscape{position:relative}
+#passage .landscape svg{display:block;width:100%;height:auto;overflow:visible}
+#passage .landscape text{font-family:inherit}
+#passage .landscape button{position:absolute;background:none;padding:0;border:0;line-height:1;cursor:pointer}
+#passage .landscape button:hover{filter:none}
+#passage .landscape button:hover svg,#passage .landscape button:focus-visible svg{transform:translateY(-3px)}
+/* Position native controls in the 900 × 290 illustration. */
+#passage .landscape .load{top:34.48276%;width:7.33333%;height:22.75862%;left:calc((166 + var(--slot)*72) / 900 * 100%);border-radius:4px}
+#passage .landscape .sign{left:65.55556%;top:26.55172%;width:8.44444%;height:26.2069%;border-radius:100%}
+#passage .load[aria-pressed=true] .vacant,#passage .load[aria-pressed=false] .loaded{display:none}
+#passage .conclusion{margin:5px 0 0;font-size:18px;min-height:66px;line-height:1.8;text-wrap:pretty;max-width:45em}
+#passage .conclusion strong{color:var(--green)}
+#passage .example[data-state=check] strong{color:var(--blue)}
+#passage .example[data-state=stop] strong{color:var(--orange)}
+#passage .example[data-state=stop] #meter{fill:var(--orange)}
+#passage .back{padding-top:21px;border-top:1px solid var(--line);margin-top:19px}
+</style></head>
+<body><main class="wrap">
+<section id="passage">
+<div class="kicker">ELI5　/　形式化验证</div>
+<h1>桥头的秤，什么时候能撤？</h1>
+<p>一辆空车重 4 吨，车上只有三个货位，每个货位最多放一箱，每箱重 2 吨。桥起初限重 10 吨。只看这些条件，能不能保证这辆车每趟都能过？</p>
+<figure class="example" data-state="safe">
+<div class="landscape">
+<svg viewBox="0 0 900 290" role="img" aria-label="一辆三货位卡车停在桥前，路牌标着桥的限重。按下货位按钮可以装卸箱子，按下路牌可以切换限重。">
+<defs>
+<g id="load-crate" stroke-linejoin="round">
+<rect x="1" y="1" width="64" height="64" rx="4" fill="#efc383" stroke="#906334" stroke-width="2"/>
+<path d="M7 7H59V59H7Z" fill="#f9dda6" stroke="#bf8b4e" stroke-width="1.5"/>
+<path d="M8 11L54 58H59V52L14 7H8Z" fill="#ebba77" stroke="#c79555" stroke-width="1.25"/>
+<path d="M15 21H51V45H15Z" fill="#fff5da" stroke="#c79864" stroke-width="1"/>
+<path d="M5 5h.1M61 5h.1M5 61h.1M61 61h.1" stroke-linecap="round" stroke-width="2" stroke="#84552b"/>
+<text text-anchor="middle" x="33" y="39" fill="#63411c" font-size="17" font-weight="700" font-family="inherit">2 吨</text></g>
+<g id="load-vacant" stroke="#507da5"><rect x="1" y="1" width="64" height="64" rx="4" stroke-dasharray="5 4" stroke-width="1.8" fill="#f3f8ff"/><path d="M24 33H42M33 24V42" stroke-width="2.6" stroke-linecap="round"/></g>
+
+<g id="poplar">
+  <path d="M0 1Q-20 -1 -14 -29Q-7 -65 0 -64Q8 -66 15 -29Q20 -4 0 1Z" stroke="#699682" fill="#d5ebdd" stroke-width="1.6"/>
+  <path d="M0 10V-42M0 -14L8 -24M0 -27L-6 -35" fill="none" stroke="#608d78" stroke-width="1.8"/>
+</g>
+<g id="tire">
+  <circle r="22" fill="#30475e"/><circle r="17.5" fill="none" stroke="#587087" stroke-width="1.6"/>
+  <circle r="12" fill="#f5f9fa" stroke="#1e3850" stroke-width="1.5"/><circle r="6.5" fill="#a4bed3" stroke="#56748b" stroke-width="1.5"/>
+  <path d="M0 -9.4h.1M0 9.4h.1M-9.4 0h.1M9.4 0h.1" stroke="#47647c" stroke-width="2.3"/>
+</g>
+<g id="house" stroke="#9a7767" stroke-width="1.5"><path d="M0 0V-28L18 -43L36 -28V0" fill="#fff4df"/><path d="M-3 -26L18 -45L39 -26" fill="none" stroke="#b9775b" stroke-width="4"/><path d="M7 -21H15V-12H7ZM22 -18H29V0H22Z" fill="#91bbcf" stroke="#6a8798"/></g>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<!-- The river and the bridge -->
+<path d="M365 186Q419 138 495 146C573 155 588 83 670 114Q704 130 744 114Q804 80 873 164L881 212H365Z" fill="#eff5f9"/>
+<path d="M31 217Q65 145 110 175T200 161Q269 125 321 172Q420 146 444 186Q524 144 576 172Q607 152 672 165Q717 171 765 152Q827 126 875 172L879 224H31Z" fill="#e3f1e8"/>
+<use href="#house" transform="translate(777 169) scale(.88)"/><use href="#house" transform="translate(811 170) scale(.62)"/>
+<use href="#poplar" transform="translate(856 184) scale(.94)"/><use href="#poplar" transform="translate(748 180) scale(.65)"/>
+<path d="M517 220Q580 166 690 174Q808 166 886 186L882 222Z" fill="#cee7dc"/>
+<path d="M35 219Q80 182 124 206T190 204L178 224H35" fill="#c9e3d3"/>
+<use href="#poplar" transform="translate(77 209) scale(1.44)"/><use href="#poplar" transform="translate(119 214) scale(.94)"/>
+<g stroke="#92acbd" fill="none" stroke-width="1.65"><path d="M493 79q7 -2 11 5q4 -8 12 -7M531 58q6 -2 9 4q4 -6 10 -6M808 45q6 -1 9 4q3 -6 9 -6"/></g>
+<path d="M606 246Q694 238 795 244Q834 246 875 252Q858 261 829 261Q766 279 682 272L587 266Z" fill="#deeff8"/>
+<path d="M642 260h52m10 0h10m37 -7h54m6 0h10m-104 14h45m22 -5h18" stroke="#8dbad2" stroke-width="1.8"/>
+<path d="M24 221H880" stroke="#506b81" stroke-width="2.7"/>
+<path d="M32 228H555Q574 228 591 249L607 260H649L648 226H31Z" fill="#e3eee9"/>
+<path d="M38 229H568M63 237h48m-19 6h35m382 -5h28" stroke="#9ab9af" fill="none" stroke-width="1.6"/>
+<path d="M597 222H878V230H856V254H818Q809 231 740 231Q670 231 661 254H615V230H597Z" fill="#c1d1de" stroke="#66849b" stroke-width="2"/>
+<path d="M616 230H656M824 230H855M626 239h16m187 -1h19M638 244h10" fill="none" stroke="#91abbe" stroke-width="2"/>
+<path d="M668 220V194H876V220M668 201H876M700 194v25m36 0V194m36 0v25m36 0V194m36 0v25" fill="none" stroke="#7191a8" stroke-width="2.7"/>
+<path d="M628 123V219" stroke="#405d70" stroke-width="6"/><path d="M629 130V216" stroke="#aec1ce" stroke-width="2"/>
+<!-- Lorry -->
+<path d="M151 220H520" stroke="#8197a6" stroke-width="3"/>
+<path d="M166 180V198H482V170Z" fill="#47627a" stroke="#34516c" stroke-width="2"/>
+<rect x="150" y="166" width="247" height="15" rx="3" fill="#7ba4c8" stroke="#345d83" stroke-width="2"/>
+<path d="M155 172H389" stroke="#c1dcf1" stroke-width="2"/>
+<path d="M154 185h11v8h-11z" fill="#dd7254" stroke="#ad543f"/>
+<path d="M390 184V99Q390 92 397 92H452Q466 92 471 105L490 144L498 149Q504 153 504 164V195H485C480 166 433 166 428 195L397 195Q390 195 390 184Z" fill="#518bc5" stroke="#284f78" stroke-width="2.5"/>
+<path d="M398 86H447Q453 86 455 92H396Z" fill="#9ec5e1" stroke="#345e83" stroke-width="2"/>
+<path d="M407 105H457L476 144H407Z" fill="#e1f1fa" stroke="#295479" stroke-width="2.5"/>
+<path d="M418 140L442 109M431 141L455 110" stroke="#fff" stroke-width="5"/>
+<path d="M404 152v32h21M410 156h12M476 139l8 -5v-10" fill="none" stroke="#294e72" stroke-width="2"/>
+<rect x="480" y="116" width="9" height="15" rx="3" fill="#3d5b74"/>
+<path d="M492 164h12v10h-12z" fill="#ffe59e" stroke="#685e4b" stroke-width="1.6"/>
+<rect x="485" y="186" width="24" height="11" rx="3" fill="#d1deea" stroke="#3d5c72" stroke-width="2"/>
+<rect x="312" y="187" width="54" height="21" rx="5" fill="#ccdbe6" stroke="#526e85" stroke-width="2"/>
+<path d="M324 189v17m29 -17v17" stroke="#89a1b5" stroke-width="3"/>
+<use href="#tire" x="199" y="199"/><use href="#tire" x="252" y="199"/><use href="#tire" x="457" y="199"/>
+<path d="M194 37q-45 9 -33 46m-6 -7l6 7 4 -9M721 50q-47 -1 -65 30m0 -9v9l9 -3" stroke="#758d9f" stroke-width="1.7" fill="none"/>
+<text x="205" y="42" fill="#435f78" font-size="17">点货位，装一箱或卸一箱</text>
+<text x="731" y="54" fill="#435f78" font-size="17">点路牌，改限重</text>
+<text id="meter" x="329" y="257" text-anchor="middle" font-size="20" fill="#234e75" font-weight="700">这趟 8 吨　/　满载 10 吨</text>
+</g>
+</svg>
+<button type="button" class="load" style="--slot:0" aria-pressed="true" aria-label="第 1 个货位，货箱重 2 吨">
+<svg viewBox="0 0 66 66" aria-hidden="true">
+<use href="#load-crate" class="loaded"/><use href="#load-vacant" class="vacant"/>
+</svg></button>
+<button type="button" class="load" style="--slot:1" aria-pressed="true" aria-label="第 2 个货位，货箱重 2 吨">
+<svg viewBox="0 0 66 66" aria-hidden="true">
+<use href="#load-crate" class="loaded"/><use href="#load-vacant" class="vacant"/>
+</svg></button>
+<button type="button" class="load" style="--slot:2" aria-pressed="false" aria-label="第 3 个货位，货箱重 2 吨">
+<svg viewBox="0 0 66 66" aria-hidden="true">
+<use href="#load-crate" class="loaded"/><use href="#load-vacant" class="vacant"/>
+</svg></button>
+<button type="button" class="sign" aria-label="桥梁限重 10 吨，点击切换为 9 吨">
+<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="#fff" stroke="#c3543e" stroke-width="5.5"/><text x="38" y="47" font-size="25" font-family="inherit" fill="#172d42" font-weight="bold" text-anchor="middle">10 t</text></svg>
+</button>
+</div>
+<figcaption class="conclusion" aria-live="polite" aria-atomic="true"><strong>每趟都能过。</strong>哪怕三个货位都装满，整车也只有 4 ＋ 3 × 2 ＝ 10 吨。只要这些条件一直成立，这辆车每次过桥都可以免称。</figcaption>
+</figure>
+<p class="back">把每种装法想成程序的一种输入。测试一次，好比让今天这辆车过秤。证明要<strong>覆盖所有允许的装法</strong>，却不用把每种都试一遍。连满载都能过，少装几箱当然也能过。</p>
+<p>程序经过形式化验证（<em>verified</em>）也一样。只要证明的前提成立，专门检查这类错误的步骤就可能省掉。可限重从 10 吨改成 9 吨，车没变，原来的保证就失效了。</p>
+</section>
+</main>
+<script src="../assets/interactions.js"></script>
+<script>
+(function () {
+  const bridge = document.querySelector('#passage .example');
+  const slots = [...bridge.querySelectorAll('.load')];
+  const sign = bridge.querySelector('.sign');
+  const meter = bridge.querySelector('#meter');
+  const caption = bridge.querySelector('figcaption');
+  const emptyWeight = 4, boxWeight = 2;
+  const maximum = emptyWeight + slots.length * boxWeight;
+  let limit = 10;
+
+  function renderBridge() {
+    const count = slots.filter(slot => slot.getAttribute('aria-pressed') === 'true').length;
+    const total = emptyWeight + count * boxWeight;
+    const nextLimit = limit === 10 ? 9 : 10;
+    meter.textContent = `这趟 ${total} 吨　/　满载 ${maximum} 吨`;
+    sign.querySelector('text').textContent = limit + ' t';
+    sign.setAttribute('aria-label', `桥梁限重 ${limit} 吨，点击切换为 ${nextLimit} 吨`);
+
+    const lead = document.createElement('strong');
+    let explanation;
+    if (maximum <= limit) {
+      bridge.dataset.state = 'safe';
+      lead.textContent = '每趟都能过。';
+      explanation = '哪怕三个货位都装满，整车也只有 4 ＋ 3 × 2 ＝ 10 吨。只要这些条件一直成立，这辆车每次过桥都可以免称。';
+    } else if (total <= limit) {
+      bridge.dataset.state = 'check';
+      lead.textContent = '这趟能过，但满载就不行了。';
+      explanation = `现在是 ${total} 吨，没超过 ${limit} 吨。可三个货位全装满就有 ${maximum} 吨。只知道这次的重量，没法保证下一趟也安全。`;
+    } else {
+      bridge.dataset.state = 'stop';
+      lead.textContent = '这趟超重了。';
+      explanation = `装满三箱是 ${total} 吨，超过了桥的 ${limit} 吨限重。只要有这一种装法过不了桥，就不能保证每趟都能过。卸掉一箱再看看。`;
+    }
+    caption.replaceChildren(lead, document.createTextNode(explanation));
+  }
+
+  for (const slot of slots) {
+    slot.addEventListener('click', () => {
+      slot.setAttribute('aria-pressed', String(slot.getAttribute('aria-pressed') !== 'true'));
+      renderBridge();
+    });
+  }
+  sign.addEventListener('click', () => {
+    limit = limit === 10 ? 9 : 10;
+    renderBridge();
+  });
+  renderBridge();
+})();
+</script>
+</body></html>
