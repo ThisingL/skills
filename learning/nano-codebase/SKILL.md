@@ -10,6 +10,7 @@ allowed-tools:
   - Grep
   - Agent
   - AskUserQuestion
+disable-model-invocation: true
 ---
 
 # Nano-Codebase: Understand a Codebase by Distilling It

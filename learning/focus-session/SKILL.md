@@ -1,6 +1,7 @@
 ---
 name: focus-session
 description: Use when a user wants a focused study session (开始专注学习、随机学习提醒), controls this project's study timer, requests the current session's timeline, or wants to recall and check what they just learned. Not for general tutoring, long-term study planning, or automatic review after every task.
+disable-model-invocation: true
 ---
 
 # 专注学习

@@ -2,6 +2,7 @@
 name: ustc-se-thesis
 description: 中国科学技术大学软件学院专业硕士学位论文撰写、排版、UML 建模与自查一体化指南（2026版）。综合《论文撰写规范》《组织与内容示例》《培训会记录》《问题与修改明细》《工作安排》及 UML 建模规范，供撰写、修改、审校、答辩全流程使用。
 allowed-tools: Read, Glob, Grep, Write, Edit
+disable-model-invocation: true
 ---
 
 # 中国科学技术大学软件学院专业硕士学位论文撰写 Skill（2026版）

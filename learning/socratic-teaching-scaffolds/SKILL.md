@@ -1,6 +1,7 @@
 ---
 name: socratic-teaching-scaffolds
 description: Use when teaching complex concepts (technical, scientific, philosophical), helping learners discover insights through guided questioning rather than direct explanation, correcting misconceptions by revealing contradictions, onboarding new team members through scaffolded learning, mentoring through problem-solving question frameworks, designing self-paced learning materials, or when user mentions "teach me", "help me understand", "explain like I'm", "learning path", "guided discovery", or "Socratic method".
+disable-model-invocation: true
 ---
 
 # Socratic Teaching Scaffolds

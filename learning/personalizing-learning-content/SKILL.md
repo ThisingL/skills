@@ -1,6 +1,7 @@
 ---
 name: personalizing-learning-content
 description: Use when a user wants pasted text, Markdown, plain-text files, or PDFs adapted against their own knowledge base, especially to reduce repeated material, surface knowledge differences, or personalize explanations.
+disable-model-invocation: true
 ---
 
 # Personalizing Learning Content

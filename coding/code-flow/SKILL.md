@@ -14,6 +14,7 @@ allowed-tools:
   - Grep
   - Agent
   - AskUserQuestion
+disable-model-invocation: true
 ---
 
 # Code-Flow: Structured Development Workflow

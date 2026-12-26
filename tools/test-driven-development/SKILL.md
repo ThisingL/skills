@@ -1,6 +1,7 @@
 ---
 name: test-driven-development
 description: "Use only when the user explicitly mentions test-driven-development or explicitly asks to use TDD/test-driven development. Do not activate just because a task involves implementing features, fixing bugs, refactoring, or adding tests."
+disable-model-invocation: true
 ---
 
 # Test-Driven Development (TDD)

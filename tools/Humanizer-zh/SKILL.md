@@ -12,6 +12,7 @@ allowed-tools:
 metadata:
   trigger: 用户明确要求去 AI 味 / 人味化 / 点名 Humanizer-zh
   source: 翻译自 blader/humanizer，参考 hardikpandya/stop-slop
+disable-model-invocation: true
 ---
 
 # Humanizer-zh: 去除 AI 写作痕迹

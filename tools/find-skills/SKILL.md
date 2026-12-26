@@ -1,6 +1,7 @@
 ---
 name: find-skills
 description: Use only when the user explicitly wants to find or install an agent skill. Triggers on "find a skill", "is there a skill for X", "install a skill", "/find-skills", or an explicit request to extend capabilities with a skill. Do not use for ordinary questions phrased as "how do I do X" or "is there a way to Y". When uncertain, do not activate this skill.
+disable-model-invocation: true
 ---
 
 # Find Skills

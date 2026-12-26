@@ -9,6 +9,7 @@ allowed-tools:
   - Read
   - Glob
   - Grep
+disable-model-invocation: true
 ---
 
 # Diff-Review: Deep Staged Changes Review
